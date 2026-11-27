@@ -104,25 +104,69 @@ const bootstrap = [
   '/* inlined modules/registry.js */',
   registrySrc.trim(),
   '',
-  '/* every module page is embedded below as base64; this turns each entry into a',
-  '   blob: URL the iframes can load without any sibling file. */',
+  '/* Every page of the demo is embedded below as base64 and rendered with',
+  '   iframe.srcdoc — no blob:, no data:, no sibling file. Two reasons:',
+  '     - srcdoc survives every browser when the file is opened from disk',
+  '       (blob: iframes are blocked by some of them on a file:// origin);',
+  '     - nothing can 404, because nothing is fetched. */',
   'window.__DEMO_ASSETS__ = {',
   Object.entries(assets).map(([k, v]) => '  ' + JSON.stringify(k) + ': ' + JSON.stringify(v)).join(',\n'),
   '};',
   '(function () {',
-  '  var data = window.__DEMO_ASSETS__, urls = {};',
-  '  function blobUrl(b64) {',
+  '  var data = window.__DEMO_ASSETS__, cache = {};',
+  '  function decode(b64) {',
   '    var bin = atob(b64), n = bin.length, u8 = new Uint8Array(n);',
   '    for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);',
-  '    return URL.createObjectURL(new Blob([u8], { type: "text/html;charset=utf-8" }));',
+  '    return new TextDecoder("utf-8").decode(u8);',
   '  }',
-  '  window.__demoAssetUrl = function (path) {',
-  '    if (!data[path]) return path;',
-  '    if (!urls[path]) urls[path] = blobUrl(data[path]);',
-  '    return urls[path];',
+  '  window.__demoAssetHtml = function (path) {',
+  '    if (!data[path]) return null;',
+  '    if (!cache[path]) cache[path] = decode(data[path]);',
+  '    return cache[path];',
   '  };',
-  '  Object.keys(window.MODULE_PAGES || {}).forEach(function (k) {',
-  '    window.MODULE_PAGES[k] = window.__demoAssetUrl(window.MODULE_PAGES[k]);',
+  '',
+  '  /* <iframe data-demo-page="modules/x.html"> -> its HTML, inline. */',
+  '  function hydrate() {',
+  '    var frames = document.querySelectorAll("iframe[data-demo-page]:not([data-hydrated])");',
+  '    for (var i = 0; i < frames.length; i++) {',
+  '      var f = frames[i], html = window.__demoAssetHtml(f.getAttribute("data-demo-page"));',
+  '      if (html == null) continue;',
+  '      f.setAttribute("data-hydrated", "1");',
+  '      f.srcdoc = html;',
+  '    }',
+  '  }',
+  '  window.__demoHydrate = hydrate;',
+  '  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hydrate);',
+  '  else hydrate();',
+  '  new MutationObserver(hydrate).observe(document.documentElement, { childList: true, subtree: true });',
+  '',
+  '  /* user-flow / architecture: shown in a full-screen sheet inside this file.',
+  '     A new tab would need a URL to load — there is none — and popups are',
+  '     blocked in half the browsers. */',
+  '  var sheet = null;',
+  '  function ensureSheet() {',
+  '    if (sheet) return sheet;',
+  '    sheet = document.createElement("div");',
+  '    sheet.id = "demo-sheet";',
+  '    sheet.innerHTML = "<div class=\\"demo-sheet-bar\\"><span id=\\"demo-sheet-title\\"></span>" +',
+  '      "<span class=\\"demo-sheet-sp\\"></span><button type=\\"button\\">Close</button></div>" +',
+  '      "<iframe></iframe>";',
+  '    document.body.appendChild(sheet);',
+  '    sheet.querySelector("button").addEventListener("click", closeSheet);',
+  '    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });',
+  '    return sheet;',
+  '  }',
+  '  function closeSheet() { if (sheet) sheet.style.display = "none"; }',
+  '  document.addEventListener("click", function (e) {',
+  '    var a = e.target && e.target.closest ? e.target.closest("[data-open-page]") : null;',
+  '    if (!a) return;',
+  '    e.preventDefault();',
+  '    var html = window.__demoAssetHtml(a.getAttribute("data-open-page"));',
+  '    if (html == null) return;',
+  '    var el = ensureSheet();',
+  '    el.querySelector("iframe").srcdoc = html;',
+  '    el.querySelector("#demo-sheet-title").textContent = a.textContent.trim();',
+  '    el.style.display = "flex";',
   '  });',
   '})();',
   '</script>',
@@ -130,14 +174,19 @@ const bootstrap = [
 
 once('<script src="modules/registry.js"></script>', bootstrap, 'registry script tag');
 
-/* 3b. the two references hard-coded inside JS strings */
+/* 3b. iframes: src="page" -> data-demo-page="page" (hydrated to srcdoc at runtime) */
 once('src="modules/lh-copilot-workspace.html"',
-     'src="\' + window.__demoAssetUrl(\'modules/lh-copilot-workspace.html\') + \'"',
+     'data-demo-page="modules/lh-copilot-workspace.html"',
      'copilot workspace iframe');
 
+once('\'<iframe class="module-frame" src="\' + esc(src) + \'"',
+     '\'<iframe class="module-frame" data-demo-page="\' + esc(src) + \'"',
+     'module iframe');
+
+/* 3c. explainer links: no URL left to open, hydrate them by hand */
 for (const page of ['user-flow.html', 'architecture.html']) {
   once('href="' + page + '"',
-       'href="\' + window.__demoAssetUrl(\'' + page + '\') + \'"',
+       'href="#" data-open-page="' + page + '"',
        page + ' topbar link');
 }
 
@@ -146,6 +195,24 @@ for (const page of ['user-flow.html', 'architecture.html']) {
 for (const leftover of ['src="modules/', 'href="user-flow.html', 'href="architecture.html', '<script src="modules/']) {
   if (html.includes(leftover)) fail('leftover external reference: ' + leftover);
 }
+
+/* If the file is opened somewhere that never runs scripts (a mail client's
+   preview, Quick Look, a PDF-ish viewer) every module page stays blank — say
+   so instead of leaving an empty pane. */
+const sheetCss = '<style>#demo-sheet{position:fixed;inset:0;z-index:9000;background:#fff;display:none;flex-direction:column}' +
+  '#demo-sheet .demo-sheet-bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;height:36px;padding:0 12px;' +
+  'background:#F9FAFC;border-bottom:1px solid #E2E6EC;font:600 12px/1 Roboto,Arial,sans-serif;color:#303844}' +
+  '#demo-sheet .demo-sheet-sp{flex:1 1 auto}' +
+  '#demo-sheet button{height:24px;padding:0 10px;border:1px solid #E2E6EC;border-radius:4px;background:#fff;' +
+  'font:600 11.5px Roboto,Arial,sans-serif;cursor:pointer}' +
+  '#demo-sheet iframe{flex:1 1 auto;min-height:0;width:100%;border:0}</style>';
+
+const noscript = '<noscript><div style="position:fixed;left:0;right:0;top:0;z-index:9999;' +
+  'padding:10px 16px;background:#FFF8DB;color:#8A5A00;font:600 13px/1.4 Roboto,Arial,sans-serif;' +
+  'border-bottom:1px solid #F3E1B4">This page needs JavaScript. If you are seeing empty module ' +
+  'pages, open the file in Chrome (double-click it) rather than a preview pane.</div></noscript>';
+html = html.replace('</body>', sheetCss + noscript + '</body>');
+if (!html.includes('<noscript>')) fail('could not add the noscript banner (no </body>)');
 
 const stamp = new Date().toISOString().slice(0, 10);
 html = html.replace('<title>', '<!-- Middle-Mile Optimization · standalone build ' + stamp +
