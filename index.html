@@ -126,7 +126,7 @@ input, select, textarea { font-family: inherit; }
 .topbar-right { display: flex; align-items: center; gap: 10px; }
 .user-pill { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 4px 6px; border-radius: var(--radius-md); }
 .user-pill:hover { background: rgba(0,0,0,0.04); }
-.topbar-link { display: inline-flex; align-items: center; gap: 5px; color: var(--color-grey-7); font-size: 12.5px; text-decoration: none; padding: 5px 8px; border-radius: var(--radius-md); }
+.topbar-link { display: inline-flex; align-items: center; gap: 5px; color: var(--color-grey-7); font-size: 12.5px; text-decoration: none; padding: 5px 8px; border-radius: var(--radius-md); white-space: nowrap; }
 .topbar-link:hover { color: var(--color-brand); background: rgba(0,0,0,0.04); }
 .demo-chip {
   display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px; border-radius: 10px;
@@ -171,7 +171,7 @@ input, select, textarea { font-family: inherit; }
 .b-info2 { color: var(--color-info2); background: var(--color-info2-bg); }
 .b-info3 { color: var(--color-info3); background: var(--color-info3-bg); }
 .b-neutral { color: var(--color-grey-7); background: var(--color-grey-2); }
-.tag-type { display: inline-flex; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 12px; color: var(--color-grey-8); background: var(--color-grey-2); border: 1px solid var(--color-grey-4); white-space: nowrap; }
+.tag-type { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 12px; color: var(--color-grey-8); background: var(--color-grey-2); border: 1px solid var(--color-grey-4); white-space: nowrap; }
 .tag-app { display: inline-flex; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 12px; color: var(--color-info); background: var(--color-info-bg); margin-right: 4px; white-space: nowrap; }
 
 .card { background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 20px; }
@@ -310,8 +310,8 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .closed-note { font-size: 13px; color: var(--color-grey-6); }
 
 /* Toast */
-#toast-root { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 300; display: flex; flex-direction: column; gap: 8px; align-items: center; }
-.toast { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--radius-md); font-size: 14px; box-shadow: var(--shadow-dropdown); opacity: 0; transform: translateY(-8px); transition: var(--transition-slow); }
+#toast-root { position: fixed; bottom: 24px; right: 24px; z-index: 300; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; max-width: 420px; }
+.toast { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--radius-md); font-size: 14px; box-shadow: var(--shadow-dropdown); opacity: 0; transform: translateY(8px); transition: var(--transition-slow); }
 .toast.show { opacity: 1; transform: translateY(0); }
 .toast span { color: var(--color-grey-8); }
 .toast-success { background: var(--color-success-bg); }
@@ -332,7 +332,7 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .ph { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
 .ph-title { font-size: 20px; font-weight: 500; letter-spacing: -.1px; }
 .ph-desc { font-size: 12.5px; color: var(--color-grey-7); margin-top: 5px; max-width: 860px; line-height: 1.55; }
-.ph-actions { display: flex; align-items: center; gap: 8px; }
+.ph-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .btn-sm { height: 26px; padding: 0 10px; font-size: 12px; border-radius: var(--radius-md); }
 .input-sm { height: 26px; font-size: 11.5px; padding: 0 8px; }
 
@@ -346,7 +346,7 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
 .kpi-label {
   font-size: 10px; font-weight: 600; color: var(--color-grey-7); text-transform: uppercase;
-  letter-spacing: .55px; line-height: 1.35;
+  letter-spacing: .55px; line-height: 1.35; min-height: 27px;
 }
 .kpi-chip {
   display: inline-flex; align-items: center; gap: 4px; height: 17px; padding: 0 6px; border-radius: 3px;
@@ -364,7 +364,7 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .kpi-sub { margin-top: auto; padding-top: 8px; font-size: 10.5px; color: var(--color-grey-7); line-height: 1.4; }
 
 /* Two-column Data Gov layout */
-.gov-grid { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.gov-grid { display: grid; grid-template-columns: 368px minmax(0, 1fr); gap: 16px; align-items: stretch; }
 .panel { background: #fff; border: 1px solid var(--color-grey-4); border-radius: var(--radius-md); min-width: 0; display: flex; flex-direction: column; }
 .panel-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--color-grey-3); flex: none; }
 .panel-title { font-size: 13.5px; font-weight: 600; color: var(--color-grey-8); }
@@ -394,9 +394,9 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .gov-table th {
   position: sticky; top: 0; z-index: 1; background: #fff; text-align: left;
   font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--color-grey-7);
-  padding: 9px 12px; border-bottom: 1px solid var(--color-grey-4); white-space: nowrap;
+  padding: 9px 9px; border-bottom: 1px solid var(--color-grey-4); white-space: nowrap;
 }
-.gov-table td { padding: 10px 12px; border-bottom: 1px solid var(--color-grey-3); font-size: 12px; vertical-align: middle; }
+.gov-table td { padding: 10px 9px; border-bottom: 1px solid var(--color-grey-3); font-size: 12px; vertical-align: middle; }
 .gov-table tbody tr { cursor: pointer; }
 .gov-table tbody tr:hover { background: var(--color-grey-1); }
 .gov-table tbody tr.hl { background: var(--color-brand-bg); }
@@ -406,7 +406,7 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .ds-id { font-size: 10.5px; color: var(--color-grey-6); margin-top: 2px; font-variant-numeric: tabular-nums; }
 .ds-apps { display: flex; gap: 3px; flex-wrap: nowrap; }
 .ds-app { font-size: 9.5px; padding: 1px 5px; border-radius: 2px; background: var(--color-info-bg); color: var(--color-info); white-space: nowrap; font-weight: 500; }
-.owner-cell-sm { display: flex; align-items: center; gap: 6px; font-size: 11.5px; }
+.owner-cell-sm { display: flex; align-items: center; gap: 6px; font-size: 11.5px; white-space: nowrap; }
 .gov-foot { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-top: 1px solid var(--color-grey-3); font-size: 11px; color: var(--color-grey-7); flex: none; }
 
 /* Affected-dataset strip (ticket -> dataset link) */
@@ -416,6 +416,86 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .af-k { font-size: 10.5px; font-weight: 600; color: var(--color-brand); font-variant-numeric: tabular-nums; }
 .af-name { font-size: 12px; font-weight: 600; color: var(--color-grey-8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .af-meta { font-size: 10.5px; color: var(--color-grey-7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* =====================================================================
+   Validation method: by calculation (rules) or by human approval (sign-off)
+   ===================================================================== */
+/* dataset table — validation cell: status badge + method line */
+.vcell { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.vmode { display: inline-flex; align-items: center; gap: 3px; font-size: 9.5px; line-height: 1.3; color: var(--color-grey-6); white-space: nowrap; }
+.vmode .ico { flex: none; }
+.vmode b { font-weight: 600; color: var(--color-grey-7); }
+.vmode.ok .ico { color: var(--color-success); }
+.vmode.bad, .vmode.bad b { color: var(--color-error); font-weight: 600; }
+.tk-apv { display: inline-flex; align-items: center; color: var(--color-info2); flex: none; }
+
+/* segmented control (validation method switch) */
+.seg { display: inline-flex; gap: 2px; padding: 2px; background: var(--color-grey-2); border: 1px solid var(--color-grey-4); border-radius: var(--radius-md); }
+.seg-item {
+  height: 30px; padding: 0 13px; border: 0; background: none; border-radius: 3px;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font: 500 12.5px/1 var(--font-family); color: var(--color-grey-7);
+}
+.seg-item:hover { color: var(--color-grey-8); }
+.seg-item .ico { color: var(--color-grey-6); }
+.seg-item.active { background: #fff; color: var(--color-grey-8); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.seg-item.active .ico { color: var(--color-brand); }
+
+.valmode { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 15px 18px; margin-bottom: 16px; }
+.valmode-t { font-size: 13.5px; font-weight: 600; color: var(--color-grey-8); }
+.valmode-d { font-size: 12px; color: var(--color-grey-7); margin-top: 4px; max-width: 680px; line-height: 1.55; }
+
+/* approval request card */
+.apv { background: #fff; border: 1px solid var(--color-grey-4); border-radius: var(--radius-md); box-shadow: var(--shadow-card); margin-bottom: 16px; }
+.apv-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding: 15px 18px 12px; border-bottom: 1px solid var(--color-grey-3); }
+.apv-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; font-weight: 600; color: var(--color-grey-8); }
+.apv-sla { font-size: 10.5px; font-weight: 600; color: var(--color-grey-7); background: var(--color-grey-2); border-radius: 3px; padding: 3px 7px; letter-spacing: .2px; }
+.apv-meta { font-size: 11.5px; color: var(--color-grey-7); margin-top: 6px; line-height: 1.55; }
+.apv-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.apv-prog { padding: 14px 18px 0; }
+.apv-prog-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--color-grey-7); }
+.apv-prog-top b { font-size: 13px; font-weight: 600; color: var(--color-grey-8); }
+.apv-breach { font-size: 10.5px; font-weight: 600; color: var(--color-error); background: var(--color-error-bg); border-radius: 3px; padding: 2px 7px; }
+.apv-bar { height: 6px; border-radius: 3px; background: var(--color-grey-3); margin-top: 8px; overflow: hidden; }
+.apv-bar i { display: block; height: 100%; border-radius: 3px; background: var(--color-success); transition: width var(--transition-slow); }
+.apv-bar i.part { background: var(--color-info2); }
+.apv-bar i.bad { background: var(--color-error); }
+.apv-list { padding: 4px 10px 8px; }
+.apv-row { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid var(--color-grey-3); }
+.apv-row:last-child { border-bottom: 0; }
+.apv-who { flex: 1; min-width: 0; }
+.apv-name { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--color-grey-8); }
+.apv-sub { font-size: 10.5px; color: var(--color-grey-6); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.apv-due { font-size: 10.5px; color: var(--color-grey-7); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.apv-due.bad { color: var(--color-error); font-weight: 600; }
+.apv-due.warn { color: #B87D00; }
+.apv-act { display: flex; gap: 6px; flex: none; }
+.btn-xs { height: 24px; padding: 0 9px; font-size: 11.5px; border-radius: 3px; }
+.apv-foot { display: flex; align-items: flex-start; gap: 7px; padding: 10px 18px 13px; border-top: 1px solid var(--color-grey-3); font-size: 11px; color: var(--color-grey-7); line-height: 1.55; }
+.apv-foot .ico, .apv-note .ico { flex: none; margin-top: 1px; }
+.apv-done { display: flex; align-items: flex-start; gap: 9px; margin: 14px 18px 0; padding: 11px 13px; border-radius: var(--radius-md); background: var(--color-success-bg); border: 1px solid #BFE9CD; font-size: 12px; color: #106B38; line-height: 1.55; }
+.apv-done .ico { color: var(--color-success); flex: none; margin-top: 1px; }
+.apv-rej { display: flex; align-items: flex-start; gap: 9px; margin: 14px 18px 0; padding: 11px 13px; border-radius: var(--radius-md); background: var(--color-error-bg); border: 1px solid #FFC5CC; font-size: 12px; color: #B0182F; line-height: 1.55; }
+.apv-rej .ico { color: var(--color-error); flex: none; margin-top: 1px; }
+.apv-empty { padding: 34px 24px; text-align: center; }
+.apv-empty-ic { width: 46px; height: 46px; border-radius: 50%; background: var(--color-grey-2); color: var(--color-grey-6); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+.apv-note { display: flex; align-items: flex-start; gap: 7px; padding: 9px 11px; border-radius: var(--radius-md); background: var(--color-grey-1); font-size: 11.5px; color: var(--color-grey-7); line-height: 1.55; }
+.apv-pick {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; max-height: 208px; overflow: auto;
+  border: 1px solid var(--color-grey-4); border-radius: var(--radius-md); padding: 8px;
+}
+.apv-pick label { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 3px; font-size: 13px; cursor: pointer; }
+.apv-pick label:hover { background: var(--color-grey-1); }
+.apv-pick .avatar { pointer-events: none; }
+.apv-pick input { accent-color: var(--color-brand); }
+.myapr-row { display: flex; align-items: center; gap: 10px; padding: 12px 2px; border-bottom: 1px solid var(--color-grey-3); }
+.myapr-row:last-child { border-bottom: 0; }
+.btn .cnt {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px;
+  padding: 0 4px; margin-left: 2px; border-radius: 8px; background: var(--color-brand); color: #fff;
+  font-size: 9.5px; font-weight: 700;
+}
+@media (max-width: 640px) { .apv-pick { grid-template-columns: 1fr; } }
 
 /* =====================================================================
    LH Copilot — ported 1:1 from proj-copilot/demo/components:
@@ -638,6 +718,7 @@ var ICON = {
   play: '<polygon points="5 3 19 12 5 21 5 3"/>',
   clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
   user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  userCheck: '<path d="M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="16.5 11.5 18.5 13.5 22 10"/>',
   doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
   save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
   history: '<path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/>',
@@ -697,7 +778,15 @@ var VALID = {
   'Passed': { label: 'Passed', cls: 'b-success' },
   'Failed': { label: 'Failed', cls: 'b-error' },
   'Running': { label: 'Running', cls: 'b-info' },
+  'In progress': { label: 'In progress', cls: 'b-info2' },
+  'Approved': { label: 'Approved', cls: 'b-success' },
+  'Rejected': { label: 'Rejected', cls: 'b-error' },
   'Not configured': { label: 'Not configured', cls: 'b-neutral' }
+};
+var APRSTAT = {
+  'Pending': { label: 'Pending', cls: 'b-info2' },
+  'Approved': { label: 'Approved', cls: 'b-success' },
+  'Rejected': { label: 'Rejected', cls: 'b-error' }
 };
 var SEV = { 'High': { label: 'High', cls: 'b-error' }, 'Medium': { label: 'Medium', cls: 'b-info2' }, 'Low': { label: 'Low', cls: 'b-neutral' } };
 var TSTATUS = {
@@ -764,6 +853,7 @@ function switchHTML(id, on, cls) {
 
 var NOW = Date.now();
 function ISO(minsAgo) { return new Date(NOW - minsAgo * 60000).toISOString(); }
+function FUT(minsAhead) { return new Date(NOW + minsAhead * 60000).toISOString(); }
 
 var PEOPLE = [
   { name: 'Lena Wang', color: '#EE4D2D' },
@@ -971,6 +1061,16 @@ var DATA = {
 
   tickets: [
     {
+      id: 'TKT-2044', title: 'Sign-off overdue — Route Cost Master validation blocked', dsId: 'ds_lh_007', priority: 'High', assignee: 'Qiang Wang',
+      status: 'Open', creator: 'System', createdAt: ISO(180), updatedAt: ISO(175), resolutionNote: '', approvalId: 'APR-5018',
+      timeline: [
+        { time: ISO(180), actor: 'System', text: 'SLA breach — 2 of 3 approvers still pending after 24h' },
+        { time: ISO(180), actor: 'System', text: 'Ticket created and auto-assigned to Qiang Wang (dataset owner PIC)' },
+        { time: ISO(175), actor: 'System', text: 'Reminder sent to 2 pending approvers' }
+      ],
+      comments: []
+    },
+    {
       id: 'TKT-2043', title: 'Customer SLA Master Freshness Alert', dsId: 'ds_lh_008', priority: 'High', assignee: 'Sofia Lim',
       status: 'Open', creator: 'System', createdAt: ISO(20), updatedAt: ISO(20), resolutionNote: '',
       timeline: [
@@ -1043,6 +1143,62 @@ var DATA = {
 };
 
 /* =====================================================================
+   Validation method + human-approval sign-off requests
+   'Calculation'    = the validation engine runs the rule set on each refresh
+   'Human approval' = the Data PIC assigns approvers; validation completes
+                      only when every approver signs off inside the SLA, and a
+                      missed SLA raises a ticket assigned to the dataset PIC.
+   ===================================================================== */
+DATA.dataSources.forEach(function (d) { if (!d.validationMode) d.validationMode = 'Calculation'; });
+
+function seedApproval(dsId, a) {
+  var ds = getDs(dsId);
+  if (!ds) return;
+  ds.validationMode = 'Human approval';
+  ds.approval = a;
+  ds.validation = a.status === 'Completed' ? 'Approved' : (a.status === 'Rejected' ? 'Rejected' : 'In progress');
+}
+
+/* completed sign-off — every approver signed off inside the SLA */
+seedApproval('ds_lh_002', {
+  id: 'APR-5003', status: 'Completed', slaHours: 24, assigner: 'Li Chen',
+  createdAt: ISO(2880), dueAt: ISO(1440), completedAt: ISO(1500), ticketId: null, ticketedAt: null,
+  note: 'Monthly capacity baseline re-signed for the week 45 planning cycle.',
+  approvers: [
+    { name: 'Li Chen', status: 'Approved', decidedAt: ISO(1560), note: 'Matches the capacity plan released for week 45.' },
+    { name: 'Ayu Putri', status: 'Approved', decidedAt: ISO(1520), note: '' },
+    { name: 'Sofia Lim', status: 'Approved', decidedAt: ISO(1500), note: '' }
+  ]
+});
+
+/* in flight — the signed-in user is the last approver still pending */
+seedApproval('ds_lh_005', {
+  id: 'APR-5034', status: 'In progress', slaHours: 24, assigner: 'Xiang Li',
+  createdAt: ISO(1140), dueAt: FUT(300), completedAt: null, ticketId: null, ticketedAt: null,
+  note: 'Week 46 trip sheet — confirm the departure times before the plan is released.',
+  approvers: [
+    { name: 'Ayu Putri', status: 'Approved', decidedAt: ISO(600), note: 'Times match the vendor commitments.' },
+    { name: 'Li Chen', status: 'Approved', decidedAt: ISO(540), note: '' },
+    { name: 'Huaian', status: 'Pending', decidedAt: null, note: '' }
+  ]
+});
+
+/* in flight and already breached its SLA — ticket TKT-2044 chases the approvers */
+seedApproval('ds_lh_007', {
+  id: 'APR-5018', status: 'In progress', slaHours: 24, assigner: 'Qiang Wang',
+  createdAt: ISO(1740), dueAt: ISO(180), completedAt: null, ticketId: 'TKT-2044', ticketedAt: ISO(180),
+  note: 'Cost table correction from Finance — sign off before the release can go active.',
+  approvers: [
+    { name: 'Li Chen', status: 'Approved', decidedAt: ISO(500), note: 'Cost per km looks right.' },
+    { name: 'Qiang Wang', status: 'Pending', decidedAt: null, note: '' },
+    { name: 'Huaian', status: 'Pending', decidedAt: null, note: '' }
+  ]
+});
+
+/* human approval selected, but no approver assigned yet */
+getDs('ds_lh_010').validationMode = 'Human approval';
+
+/* =====================================================================
    3. Runtime state
    ===================================================================== */
 var L1_LABEL = 'Middle-Mile Optimization';
@@ -1067,6 +1223,7 @@ var state = {
   navOpen: true,
   dsSearch: '',
   dsStatus: '',
+  dsValid: '',
   detail: { dsId: null, tab: 'overview' },
   ticketFilter: { status: '' },
   selectedTicket: null,
@@ -1100,6 +1257,120 @@ function nextTicketId() {
   var max = 2041;
   DATA.tickets.forEach(function (t) { var n = parseInt(t.id.split('-')[1], 10); if (n > max) max = n; });
   return 'TKT-' + (max + 1);
+}
+function approvalById(id) {
+  var found = null;
+  DATA.dataSources.forEach(function (d) {
+    if (!found && d.approval && d.approval.id === id) found = d.approval;
+  });
+  return found;
+}
+function nextApprovalId() {
+  var max = 5000;
+  DATA.dataSources.forEach(function (d) {
+    if (!d.approval || !d.approval.id) return;
+    var n = parseInt(String(d.approval.id).split('-')[1], 10);
+    if (!isNaN(n) && n > max) max = n;
+  });
+  return 'APR-' + (max + 1);
+}
+
+/* ---- Validation mode / human approval helpers ---- */
+function isApprovalMode(ds) { return !!ds && ds.validationMode === 'Human approval'; }
+function approvalOf(ds) { return ds && ds.approval ? ds.approval : null; }
+function approvalInProgress(a) { return !!a && a.status === 'In progress'; }
+function approvalCounts(a) {
+  var c = { total: 0, approved: 0, rejected: 0, pending: 0 };
+  ((a && a.approvers) || []).forEach(function (x) {
+    c.total++;
+    if (x.status === 'Approved') c.approved++;
+    else if (x.status === 'Rejected') c.rejected++;
+    else c.pending++;
+  });
+  return c;
+}
+function pendingApprovers(a) {
+  return ((a && a.approvers) || []).filter(function (x) { return x.status === 'Pending'; });
+}
+function isApprovalOverdue(a) {
+  return approvalInProgress(a) && !!a.dueAt && new Date(a.dueAt).getTime() < Date.now();
+}
+function dueLabel(iso) {
+  if (!iso) return '—';
+  var diff = new Date(iso).getTime() - Date.now();
+  var mins = Math.max(1, Math.round(Math.abs(diff) / 60000));
+  var txt;
+  if (mins < 60) txt = mins + 'm';
+  else if (mins < 1440) txt = Math.floor(mins / 60) + 'h' + (mins % 60 ? ' ' + (mins % 60) + 'm' : '');
+  else txt = Math.floor(mins / 1440) + 'd' + (Math.floor((mins % 1440) / 60) ? ' ' + Math.floor((mins % 1440) / 60) + 'h' : '');
+  return diff >= 0 ? 'due in ' + txt : 'overdue ' + txt;
+}
+function myPendingApprovals() {
+  var out = [];
+  DATA.dataSources.forEach(function (d) {
+    var a = approvalOf(d);
+    if (!isApprovalMode(d) || !approvalInProgress(a)) return;
+    a.approvers.forEach(function (x) {
+      if (x.name === 'Huaian' && x.status === 'Pending') out.push({ ds: d, approval: a, approver: x });
+    });
+  });
+  return out;
+}
+function pendingSignoffStats() {
+  var s = { pending: 0, datasets: 0, overdue: 0 };
+  DATA.dataSources.forEach(function (d) {
+    var a = approvalOf(d);
+    if (!isApprovalMode(d) || !approvalInProgress(a)) return;
+    s.datasets++;
+    s.pending += pendingApprovers(a).length;
+    if (isApprovalOverdue(a)) s.overdue++;
+  });
+  return s;
+}
+function approvalTimeline(a) {
+  var ev = [];
+  if (!a) return ev;
+  ev.push({ time: a.createdAt, actor: a.assigner, text: 'Requested sign-off from ' + a.approvers.length + ' approver(s) · SLA ' + a.slaHours + 'h' });
+  a.approvers.forEach(function (x) {
+    if (!x.decidedAt) return;
+    ev.push({
+      time: x.decidedAt, actor: x.name,
+      text: (x.status === 'Approved' ? 'Approved the dataset' : 'Rejected the dataset') + (x.note ? ' · ' + x.note : '')
+    });
+  });
+  if (a.ticketId) ev.push({ time: a.ticketedAt || a.dueAt, actor: 'System', text: 'SLA missed — ticket ' + a.ticketId + ' raised to chase the pending approvers' });
+  if (a.completedAt) ev.push({ time: a.completedAt, actor: 'System', text: 'All approvers signed off — validation completed (In progress → Approved)' });
+  return ev.sort(function (p, q) { return new Date(p.time) - new Date(q.time); });
+}
+function approvalTimelineHTML(a) {
+  var ev = approvalTimeline(a).map(function (e) {
+    return '<div class="tl-item"><span class="tl-dot"></span><div class="tl-text">' + esc(e.text) + '</div><div class="tl-meta">' + esc(e.actor) + ' · ' + esc(fmtAbs(e.time)) + '</div></div>';
+  }).join('');
+  return ev || '<div class="cell-muted" style="font-size:13px">No approval events yet</div>';
+}
+/* Raises a ticket for every sign-off request that blew its SLA and has none. */
+function ensureApprovalTickets() {
+  DATA.dataSources.forEach(function (d) {
+    var a = approvalOf(d);
+    if (!isApprovalMode(d) || !isApprovalOverdue(a) || a.ticketId) return;
+    var now = new Date().toISOString();
+    var pend = pendingApprovers(a);
+    var t = {
+      id: nextTicketId(),
+      title: 'Sign-off overdue — ' + d.name + ' validation blocked',
+      dsId: d.id, priority: 'High', assignee: d.owner.name, status: 'Open', creator: 'System',
+      createdAt: now, updatedAt: now, resolutionNote: '', approvalId: a.id,
+      timeline: [
+        { time: now, actor: 'System', text: 'SLA breach — ' + pend.length + ' of ' + a.approvers.length + ' approvers still pending after ' + a.slaHours + 'h' },
+        { time: now, actor: 'System', text: 'Ticket created and auto-assigned to ' + d.owner.name + ' (dataset owner PIC)' },
+        { time: now, actor: 'System', text: 'Reminder sent to ' + pend.length + ' pending approver(s)' }
+      ],
+      comments: []
+    };
+    DATA.tickets.unshift(t);
+    a.ticketId = t.id;
+    a.ticketedAt = now;
+  });
 }
 
 /* =====================================================================
@@ -1224,19 +1495,24 @@ function renderDataGov() {
   var appSet = {};
   ds.forEach(function (d) { (d.apps || []).forEach(function (a) { appSet[a] = 1; }); });
   var appCount = Object.keys(appSet).length;
+  var signoff = pendingSignoffStats();
+  var myTodo = myPendingApprovals().length;
   var kpis = [
     { label: 'Datasets', value: ds.length, unit: 'tracked', chip: ['All sources', 'st-neutral'], sub: 'Consumed by ' + appCount + ' upstream middle-mile products' },
-    { label: 'Online', value: online, chip: ['Healthy', 'st-ok'], sub: Math.round(online / ds.length * 100) + '% of the catalog refreshing on time', accent: 'var(--color-success)' },
-    { label: 'Offline', value: offline, chip: ['Needs attention', 'st-neutral'], sub: 'No refresh beyond the expected frequency', accent: offline ? 'var(--color-grey-5)' : '' },
+    { label: 'Online', value: online, chip: ['Healthy', 'st-ok'], sub: Math.round(online / ds.length * 100) + '% refreshing on time · ' + offline + ' offline', accent: 'var(--color-success)' },
     { label: 'Data issues', value: abnormal, chip: ['Bug / Degraded', 'st-bad'], sub: 'Can block downstream plan generation', accent: 'var(--color-error)' },
-    { label: 'Open tickets', value: openTickets, chip: ['Auto-assigned', 'st-warn'], sub: 'Raised by the validation engine to the owner PIC', accent: 'var(--color-info2)' },
-    { label: 'Validation pass rate', value: passRate + '%', chip: ['Today', 'st-ok'], sub: 'Passed ' + pass + ' / ' + done.length + ' scheduled runs today', accent: 'var(--color-success)' }
+    { label: 'Approvals pending', value: signoff.pending, unit: 'sign-offs', chip: ['SLA watch', 'st-warn'], sub: 'Awaiting ' + signoff.datasets + ' dataset(s) · ' + signoff.overdue + ' overdue', accent: 'var(--color-info2)' },
+    { label: 'Open tickets', value: openTickets, chip: ['Auto-assigned', 'st-warn'], sub: 'Raised by the validation engine and the sign-off SLA monitor', accent: 'var(--color-info2)' },
+    { label: 'Validation pass rate', value: passRate + '%', chip: ['Today', 'st-ok'], sub: 'Passed ' + pass + ' / ' + done.length + ' scheduled rule runs today', accent: 'var(--color-success)' }
   ];
 
   $('#content').innerHTML =
     '<div class="ph">' +
       '<div><div class="ph-title">Data Governance</div>' +
-      '<div class="ph-desc">One control plane for every dataset the middle-mile products consume — status, owner PIC, validation results and the tickets raised when data breaks an upstream product. Select a ticket to trace the dataset behind it.</div></div>' +
+      '<div class="ph-desc">One control plane for every dataset the middle-mile products consume — status, owner PIC, validation results and the tickets raised when data breaks an upstream product. Validation clears either <b>by calculation</b> (rule runs) or <b>by human approval</b> (assigned sign-offs). Select a ticket to trace the dataset behind it.</div></div>' +
+      '<div class="ph-actions">' +
+        '<button class="btn btn-ghost" data-action="my-approvals">' + ic('userCheck', 14) + ' My approvals' + (myTodo ? '<span class="cnt">' + myTodo + '</span>' : '') + '</button>' +
+      '</div>' +
     '</div>' +
     '<div class="kpi-row">' + kpis.map(kpiCard).join('') + '</div>' +
     '<div class="gov-grid">' +
@@ -1255,7 +1531,9 @@ function ticketItemsHTML() {
     var p = findPerson(t.assignee);
     var sel = state.selectedTicket === t.id;
     return '<div class="tk-item' + (sel ? ' sel' : '') + '" data-action="select-ticket" data-id="' + t.id + '">' +
-      '<div class="tk-top"><span class="tk-id">' + esc(t.id) + '</span><span class="spacer" style="flex:1"></span>' +
+      '<div class="tk-top"><span class="tk-id">' + esc(t.id) + '</span>' +
+      (t.approvalId ? '<span class="tk-apv" title="Raised by the sign-off SLA monitor">' + ic('userCheck', 11) + '</span>' : '') +
+      '<span class="spacer" style="flex:1"></span>' +
       tinyBadge(PRI, t.priority) + tinyBadge(TSTATUS, t.status) + '</div>' +
       '<div class="tk-title">' + esc(t.title) + '</div>' +
       '<div class="tk-meta">' + avatar(t.assignee, p.color, 16) + '<span>' + esc(t.assignee) + '</span>' +
@@ -1275,10 +1553,44 @@ function ticketsPanelHTML() {
     selectWrap('data-filter="ticket-status"', stOpts, f.status, 'input-sm') +
     '</div>' +
     '<div class="tk-list" id="ticket-list">' + ticketItemsHTML() + '</div>' +
-    '<div class="gov-foot">' + ic('zap', 12) + ' Created and assigned automatically by the validation engine</div>';
+    '<div class="gov-foot">' + ic('zap', 12) + ' Created and assigned automatically by the validation engine and the sign-off SLA monitor</div>';
 }
 
 /* ---- Datasets panel (right) ---- */
+/* Validation cell in the dataset table: result badge + how it was validated. */
+function validationCellHTML(d) {
+  var a = approvalOf(d);
+  if (!isApprovalMode(d)) {
+    var n = rulesFor(d.id).filter(function (r) { return r.enabled; }).length;
+    return '<div class="vcell">' + tinyBadge(VALID, d.validation) +
+      '<span class="vmode">' + ic('shield', 10) + 'Calc · ' + n + ' rule' + (n === 1 ? '' : 's') + '</span></div>';
+  }
+  if (!a) {
+    return '<div class="vcell">' + tinyBadge(VALID, d.validation) +
+      '<span class="vmode">' + ic('userCheck', 10) + 'Sign-off · none yet</span></div>';
+  }
+  var c = approvalCounts(a);
+  var over = isApprovalOverdue(a);
+  var label;
+  if (over) label = 'SLA missed';
+  else if (a.status === 'Completed') label = 'Sign-off · ' + c.approved + '/' + c.total;
+  else if (a.status === 'Rejected') label = 'Sign-off · rejected';
+  else label = 'Sign-off · ' + c.approved + '/' + c.total;
+  return '<div class="vcell">' + tinyBadge(VALID, d.validation) +
+    '<span class="vmode' + (over ? ' bad' : (a.status === 'Completed' ? ' ok' : '')) + '"' +
+    (over ? ' title="' + c.pending + ' approver(s) still pending past the SLA — ticket ' + esc(a.ticketId || 'raised') + '"' : '') + '>' +
+    ic(over ? 'warn' : 'userCheck', 10) + label + '</span></div>';
+}
+
+function matchValidFilter(d, v) {
+  if (!v) return true;
+  if (v === 'calc') return !isApprovalMode(d);
+  if (v === 'approval') return isApprovalMode(d);
+  if (v === 'awaiting') return isApprovalMode(d) && approvalInProgress(approvalOf(d));
+  if (v === 'overdue') return isApprovalOverdue(approvalOf(d));
+  return true;
+}
+
 function datasetsTableHTML() {
   var selT = null;
   for (var i = 0; i < DATA.tickets.length; i++) if (DATA.tickets[i].id === state.selectedTicket) selT = DATA.tickets[i];
@@ -1286,6 +1598,7 @@ function datasetsTableHTML() {
   var q = state.dsSearch.toLowerCase();
   var list = DATA.dataSources.filter(function (d) {
     if (state.dsStatus && d.status !== state.dsStatus) return false;
+    if (!matchValidFilter(d, state.dsValid)) return false;
     if (q && (d.name + ' ' + d.id + ' ' + d.enName + ' ' + d.owner.name).toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
@@ -1295,7 +1608,7 @@ function datasetsTableHTML() {
       '<td><div class="ds-name">' + esc(d.name) + '</div><div class="ds-id">' + esc(d.id) + ' · ' + esc(d.type) + '</div></td>' +
       '<td><span class="owner-cell-sm">' + avatar(d.owner.name, d.owner.color, 20) + esc(d.owner.name) + '</span></td>' +
       '<td>' + tinyBadge(STATUS, d.status) + '</td>' +
-      '<td>' + tinyBadge(VALID, d.validation) + '</td>' +
+      '<td>' + validationCellHTML(d) + '</td>' +
       '<td class="col-apps">' + appTagsSmall(d.apps) + '</td>' +
       '<td style="text-align:right">' + fmtNum(d.usage) + '<div class="ds-id" style="text-align:right">times</div></td>' +
       '<td style="color:var(--color-grey-5)"><span style="display:flex">' + ic('chevRight', 14) + '</span></td>' +
@@ -1327,17 +1640,21 @@ function affectedBannerHTML() {
 function datasetsPanelHTML() {
   var statusOpts = [{ v: '', l: 'All status' }, { v: 'online', l: 'Online' }, { v: 'offline', l: 'Offline' },
     { v: 'degraded', l: 'Degraded' }, { v: 'bug', l: 'Bug' }];
+  var validOpts = [{ v: '', l: 'All validation' }, { v: 'calc', l: 'By calculation' }, { v: 'approval', l: 'By human approval' },
+    { v: 'awaiting', l: 'Awaiting sign-off' }, { v: 'overdue', l: 'SLA missed' }];
   return '<div class="panel-head">' +
     '<span class="panel-title">Datasets</span><span class="panel-count">' + DATA.dataSources.length + '</span>' +
     '<span class="spacer"></span>' +
-    '<span class="search-wrap">' + ic('search', 13) + '<input class="input input-sm" style="width:176px;padding-left:26px" data-input="ds-search" placeholder="Search dataset" value="' + esc(state.dsSearch) + '"></span>' +
+    '<span class="search-wrap">' + ic('search', 13) + '<input class="input input-sm" style="width:156px;padding-left:26px" data-input="ds-search" placeholder="Search dataset" value="' + esc(state.dsSearch) + '"></span>' +
+    selectWrap('data-filter="ds-valid"', validOpts, state.dsValid, 'input-sm') +
     selectWrap('data-filter="ds-status"', statusOpts, state.dsStatus, 'input-sm') +
     '<div class="add-wrap" id="datasets-add">' +
       '<button class="add-btn" data-action="toggle-add-menu" title="Create" aria-label="Create">+</button>' +
       '<div class="add-menu">' +
         '<button data-action="new-dataset">' + ic('db', 13) + ' New dataset</button>' +
         '<button data-action="new-rule">' + ic('shield', 13) + ' New validation rule</button>' +
-        '<div class="am-hint">A dataset becomes available to every module in the suite.</div>' +
+        '<button data-action="assign-approvers">' + ic('userCheck', 13) + ' Request sign-off</button>' +
+        '<div class="am-hint">Rule runs and human sign-offs are the two validation methods.</div>' +
       '</div>' +
     '</div>' +
     '</div>' +
@@ -1513,17 +1830,33 @@ function renderDetailPage() {
   var ds = getDs(state.detail.dsId);
   if (!ds) { navigate('datagov'); return; }
   var tab = state.detail.tab;
-  var tabs = [['overview', 'Overview'], ['rules', 'Validation Rules'], ['history', 'Run History'], ['config', 'Config']];
+  var tabs = [['overview', 'Overview'], ['rules', 'Validation'], ['history', 'Run History'], ['config', 'Config']];
+
+  var a = approvalOf(ds);
+  var actions = '<button class="btn btn-ghost" data-action="edit-ds" data-id="' + ds.id + '">' + ic('edit', 14) + ' Edit</button>';
+  if (isApprovalMode(ds)) {
+    if (a && a.status === 'In progress') {
+      actions += '<button class="btn btn-ghost" data-action="remind-approvers" data-id="' + ds.id + '">' + ic('bell', 14) + ' Remind approvers</button>';
+    } else if (a) {
+      actions += '<button class="btn btn-ghost" data-action="assign-approvers" data-id="' + ds.id + '">' + ic('userCheck', 14) + ' ' +
+        (a.status === 'Completed' ? 'Re-request sign-off' : 'Re-assign approvers') + '</button>';
+    } else if (tab !== 'rules') {
+      actions += '<button class="btn btn-primary" data-action="assign-approvers" data-id="' + ds.id + '">' + ic('userCheck', 14) + ' Assign approvers</button>';
+    }
+  } else {
+    actions += '<button class="btn btn-primary" data-action="run-validation" data-id="' + ds.id + '">' + ic('play', 14) + ' Run Validation</button>';
+  }
 
   var header =
     '<div class="back-row"><button class="bc-link" data-nav="datagov">' + ic('back', 16) + ' Back to Data Gov</button></div>' +
     '<div class="detail-head">' +
     '<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">' +
     '<div>' +
-    '<div class="detail-title-row"><span class="detail-name">' + esc(ds.name) + '</span>' + badge(STATUS, ds.status) + typeTag(ds.type) + appTags(ds.apps) + '</div>' +
+    '<div class="detail-title-row"><span class="detail-name">' + esc(ds.name) + '</span>' + badge(STATUS, ds.status) + typeTag(ds.type) +
+      (isApprovalMode(ds) ? '<span class="tag-type">' + ic('userCheck', 12) + ' Human approval</span>' : '') + appTags(ds.apps) + '</div>' +
     '<div class="detail-desc">' + esc(ds.id) + ' · ' + esc(ds.enName) + ' — ' + esc(ds.description) + '</div>' +
     '</div>' +
-    '<div class="detail-actions"><button class="btn btn-ghost" data-action="edit-ds" data-id="' + ds.id + '">' + ic('edit', 14) + ' Edit</button><button class="btn btn-primary" data-action="run-validation" data-id="' + ds.id + '">' + ic('play', 14) + ' Run Validation</button></div>' +
+    '<div class="detail-actions">' + actions + '</div>' +
     '</div></div>';
 
   var tabBar = '<div class="tabs">' + tabs.map(function (t) {
@@ -1532,7 +1865,7 @@ function renderDetailPage() {
 
   var body = '';
   if (tab === 'overview') body = detailOverviewHTML(ds);
-  else if (tab === 'rules') body = detailRulesHTML(ds);
+  else if (tab === 'rules') body = detailValidationHTML(ds);
   else if (tab === 'history') body = detailHistoryHTML(ds);
   else if (tab === 'config') body = detailConfigHTML(ds);
 
@@ -1542,6 +1875,9 @@ function renderDetailPage() {
 function detailOverviewHTML(ds) {
   var meta = [
     ['Owner PIC', personChip(ds.owner.name)],
+    ['Validation method', isApprovalMode(ds)
+      ? ic('userCheck', 13) + ' Human approval — assigned approvers sign off'
+      : ic('shield', 13) + ' Calculation — the validation engine runs the rules'],
     ['Source Connection', esc(ds.source)],
     ['Last Updated', esc(timeAgo(ds.lastUpdated)) + ' · ' + esc(fmtAbs(ds.lastUpdated))],
     ['Update Frequency', esc(ds.freq)],
@@ -1571,7 +1907,22 @@ function detailOverviewHTML(ds) {
     '<table class="data-table"><thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Primary Key</th><th>Latest Quality</th></tr></thead><tbody>' + schemaRows + '</tbody></table></div>';
 }
 
-function detailRulesHTML(ds) {
+function detailValidationHTML(ds) {
+  var approval = isApprovalMode(ds);
+  var a = approvalOf(ds);
+  var desc = approval
+    ? 'Sign-off replaces the rule run: the assigned approvers must approve and the request must clear inside its SLA. A missed SLA raises a ticket to chase the pending approvers.'
+    : 'The validation engine runs the rule set below on every refresh; a failed rule blocks the release.';
+  var bar = '<div class="card valmode">' +
+    '<div><div class="valmode-t">Validation method</div><div class="valmode-d">' + desc + '</div></div>' +
+    '<div class="seg" role="group" aria-label="Validation method">' +
+      '<button class="seg-item' + (approval ? '' : ' active') + '" data-action="set-vmode" data-id="' + ds.id + '" data-mode="Calculation">' + ic('shield', 14) + 'By calculation</button>' +
+      '<button class="seg-item' + (approval ? ' active' : '') + '" data-action="set-vmode" data-id="' + ds.id + '" data-mode="Human approval">' + ic('userCheck', 14) + 'By human approval</button>' +
+    '</div></div>';
+  return bar + (approval ? approvalCardHTML(ds) : rulesSectionHTML(ds));
+}
+
+function rulesSectionHTML(ds) {
   var list = rulesFor(ds.id);
   var rows = list.map(function (r) {
     return '<tr><td>' + esc(r.id) + '</td><td>' + esc(r.name) + '</td><td><span class="tag-type">' + esc(r.field) + '</span></td><td>' + esc(r.type) + '</td>' +
@@ -1581,8 +1932,87 @@ function detailRulesHTML(ds) {
       '<td><div class="actions-cell"><button class="link" data-action="edit-rule" data-id="' + r.id + '">Edit</button><button class="link" data-action="del-rule" data-id="' + r.id + '">Delete</button></div></td></tr>';
   }).join('');
   if (!rows) rows = '<tr><td colspan="10"><div class="empty">No validation rules yet</div></td></tr>';
-  return '<div class="page-head"><div><div class="page-title">Validation Rules</div><div class="page-desc">Validation rules for ' + esc(ds.name) + ' (' + list.length + ')</div></div><button class="btn btn-primary" data-action="open-add-rule" data-ds="' + ds.id + '">' + ic('plus', 16) + ' Add Rule</button></div>' +
+  return '<div class="page-head"><div><div class="page-title" style="font-size:16px">Validation Rules</div><div class="page-desc">Rule set for ' + esc(ds.name) + ' (' + list.length + ') — evaluated by the validation engine on every refresh.</div></div><button class="btn btn-primary" data-action="open-add-rule" data-ds="' + ds.id + '">' + ic('plus', 16) + ' Add Rule</button></div>' +
     '<div class="table-card"><table class="data-table"><thead><tr><th>Rule ID</th><th>Rule Name</th><th>Field</th><th>Type</th><th>Threshold</th><th>Severity</th><th>Enabled</th><th>Latest Result</th><th>Last Run</th><th>Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+
+/* ---- Human approval request card (dataset detail → Validation) ---- */
+function approvalCardHTML(ds) {
+  var a = approvalOf(ds);
+  if (!a) {
+    return '<div class="apv"><div class="apv-empty">' +
+      '<div class="apv-empty-ic">' + ic('userCheck', 22) + '</div>' +
+      '<div style="font-size:14px;font-weight:600;color:var(--color-grey-8)">No sign-off requested yet</div>' +
+      '<div style="font-size:12px;color:var(--color-grey-7);margin:6px auto 0;max-width:540px;line-height:1.65">' +
+        'The dataset PIC assigns who approves. Validation stays <b>In progress</b> until every approver signs off inside the SLA; if the deadline passes, a ticket is raised automatically to chase the pending approvers.' +
+      '</div>' +
+      '<div style="margin-top:16px"><button class="btn btn-primary" data-action="assign-approvers" data-id="' + ds.id + '">' + ic('userCheck', 14) + ' Assign approvers</button></div>' +
+      '</div></div>';
+  }
+  var c = approvalCounts(a);
+  var over = isApprovalOverdue(a);
+  var done = a.status === 'Completed';
+  var rejected = a.status === 'Rejected';
+  var pct = c.total ? Math.round(c.approved / c.total * 100) : 0;
+  var barCls = done ? '' : (rejected || over ? 'bad' : 'part');
+
+  var head = '<div class="apv-head">' +
+    '<div style="min-width:0">' +
+      '<div class="apv-title">Human approval ' + tinyBadge(VALID, ds.validation) +
+        '<span class="apv-sla">' + esc(a.id) + ' · SLA ' + a.slaHours + 'h</span>' +
+        (over ? '<span class="apv-breach">SLA missed</span>' : '') + '</div>' +
+      '<div class="apv-meta">Requested by <b>' + esc(a.assigner) + '</b> (dataset PIC) · ' + esc(fmtAbs(a.createdAt)) +
+        (a.dueAt ? ' · deadline ' + esc(fmtAbs(a.dueAt)) + (a.status === 'In progress' && !over ? ' (' + esc(dueLabel(a.dueAt)) + ')' : '') : '') + '</div>' +
+    '</div>' +
+    '<div class="apv-actions">' +
+      (!done && !rejected ? '<button class="btn btn-ghost btn-sm" data-action="assign-approvers" data-id="' + ds.id + '">' + ic('userCheck', 13) + ' Reassign approvers</button>' : '') +
+      (a.ticketId ? '<button class="btn btn-ghost btn-sm" data-action="open-ticket" data-id="' + a.ticketId + '">' + ic('ticket', 13) + ' ' + esc(a.ticketId) + '</button>' : '') +
+    '</div></div>';
+
+  var banner = '';
+  if (done) {
+    banner = '<div class="apv-done">' + ic('checkCircle', 15) +
+      '<span><b>Validation completed</b> — all ' + c.total + ' approvers signed off on ' + esc(fmtAbs(a.completedAt)) +
+      '. Validation moved from <b>In progress</b> to <b>Approved</b> and the dataset is released.</span></div>';
+  } else if (rejected) {
+    banner = '<div class="apv-rej">' + ic('warn', 15) +
+      '<span><b>Sign-off rejected</b> — the request stopped and validation stays blocked. Correct the dataset, then re-assign approvers' +
+      (a.ticketId ? '; ticket ' + esc(a.ticketId) + ' tracks the fix.' : '.') + '</span></div>';
+  }
+
+  var prog = '<div class="apv-prog"><div class="apv-prog-top">' +
+    '<b>' + c.approved + ' of ' + c.total + '</b> approvers signed off' +
+    (c.pending ? '<span style="margin-left:auto">' + c.pending + ' still pending</span>' : '') +
+    '</div><div class="apv-bar"><i class="' + barCls + '" style="width:' + pct + '%"></i></div></div>';
+
+  var rows = a.approvers.map(function (x) {
+    var isMe = x.name === 'Huaian';
+    var dueClass = '';
+    if (x.status === 'Pending' && a.dueAt) {
+      if (over) dueClass = 'bad';
+      else if (new Date(a.dueAt).getTime() - Date.now() < 4 * 3600e3) dueClass = 'warn';
+    }
+    var act = '';
+    if (x.status === 'Pending' && a.status === 'In progress') {
+      act = '<span class="apv-act">' +
+        '<button class="btn btn-primary btn-xs" data-action="apr-approve" data-id="' + ds.id + '" data-name="' + esc(x.name) + '">Approve</button>' +
+        '<button class="btn btn-ghost btn-xs" data-action="apr-reject" data-id="' + ds.id + '" data-name="' + esc(x.name) + '">Reject</button></span>';
+    }
+    return '<div class="apv-row">' + avatar(x.name, findPerson(x.name).color, 26) +
+      '<div class="apv-who"><div class="apv-name">' + esc(x.name) + (isMe ? '<span class="badge badge-sm b-info">You</span>' : '') + '</div>' +
+      '<div class="apv-sub">' + (x.status === 'Pending'
+        ? 'Assigned · no decision yet'
+        : 'Decided ' + esc(fmtAbs(x.decidedAt)) + (x.note ? ' · “' + esc(x.note) + '”' : '')) + '</div></div>' +
+      (x.status === 'Pending' && a.status === 'In progress' ? '<span class="apv-due ' + dueClass + '">' + esc(dueLabel(a.dueAt)) + '</span>' : '') +
+      tinyBadge(APRSTAT, x.status) + act + '</div>';
+  }).join('');
+
+  var foot = done ? '' : '<div class="apv-foot">' + ic('alert', 13) +
+    '<span>Every approver must sign off before validation moves from <b>In progress</b> to <b>Approved</b>. A missed SLA raises a ticket automatically and assigns it to the dataset PIC.</span></div>';
+
+  return '<div class="apv">' + head + banner + prog + '<div class="apv-list">' + rows + '</div>' + foot + '</div>' +
+    '<div class="card"><div class="card-title" style="font-size:14px;margin-bottom:14px">Approval timeline</div>' +
+    '<div class="timeline">' + approvalTimelineHTML(a) + '</div></div>';
 }
 
 function detailHistoryHTML(ds) {
@@ -1661,6 +2091,22 @@ function drawerHTML(t) {
     return '<div class="comment-item"><div><span class="comment-author">' + esc(c.author) + '</span><span class="comment-time">' + esc(fmtAbs(c.time)) + '</span></div><div class="comment-text">' + esc(c.text) + '</div></div>';
   }).join('') || '<div class="cell-muted" style="font-size:13px;margin-bottom:8px">No comments yet</div>';
 
+  var apvSection = '';
+  if (t.approvalId) {
+    var ta = approvalById(t.approvalId);
+    var rows2 = '<div class="info-row"><span class="k">Request</span><span class="v">' + esc(t.approvalId) +
+      (ta ? ' · requested by ' + esc(ta.assigner) : ' · superseded by a newer request') + '</span></div>';
+    if (ta) {
+      var tc = approvalCounts(ta);
+      rows2 += '<div class="info-row"><span class="k">Progress</span><span class="v">' + tc.approved + ' of ' + tc.total + ' approved · ' + tc.pending + ' pending</span></div>' +
+        '<div class="info-row"><span class="k">Deadline</span><span class="v">' + esc(fmtAbs(ta.dueAt)) + ' · ' + esc(dueLabel(ta.dueAt)) + '</span></div>' +
+        (pendingApprovers(ta).length ? '<div class="info-row"><span class="k">Pending</span><span class="v">' + pendingApprovers(ta).map(function (x) { return esc(x.name); }).join(' · ') + '</span></div>' : '');
+    }
+    apvSection = '<div class="drawer-section"><div class="drawer-section-title">Sign-off (human approval)</div>' + rows2 +
+      '<div style="margin-top:10px"><button class="btn btn-ghost btn-sm" data-action="view-ds-approval" data-id="' + t.dsId + '">' + ic('userCheck', 13) + ' Open approval →</button></div>' +
+      '</div>';
+  }
+
   return '<div class="drawer-head"><div>' +
     '<div class="drawer-title">' + esc(t.id) + ' · ' + esc(t.title) + '</div>' +
     '<div class="drawer-badges">' + badge(TSTATUS, t.status) + badge(PRI, t.priority) + '</div>' +
@@ -1674,7 +2120,9 @@ function drawerHTML(t) {
     '<div class="info-row"><span class="k">Updated At</span><span class="v">' + esc(fmtAbs(t.updatedAt)) + '</span></div>' +
     (t.resolutionNote ? '<div class="info-row"><span class="k">Resolution Note</span><span class="v">' + esc(t.resolutionNote) + '</span></div>' : '') +
     '</div>' +
-    '<div class="drawer-section"><div class="drawer-section-title">Status Flow</div><div class="flow">' + steps + '</div>' + actionHtml + '</div>' +
+    apvSection +
+    '<div class="drawer-section"><div class="drawer-section-title">Status Flow</div><div class="flow">' + steps + '</div>' + actionHtml +
+    (t.approvalId ? '<div class="closed-note" style="margin-top:10px">Raised by the sign-off SLA monitor — it closes automatically once every approver signs off.</div>' : '') + '</div>' +
     '<div class="drawer-section"><div class="drawer-section-title">Timeline</div><div class="timeline">' + timeline + '</div></div>' +
     '<div class="drawer-section"><div class="drawer-section-title">Comments</div>' + comments +
     '<div class="comment-input"><input id="comment-text" class="input" placeholder="Add a comment, press Enter to send"><button class="btn btn-primary" data-action="add-comment" data-id="' + t.id + '">' + ic('send', 14) + ' Send</button></div></div>' +
@@ -1909,6 +2357,8 @@ function openNewDatasetModal() {
     '<div class="form-item"><label class="form-label">Type <span class="req">*</span></label>' + selectWrap('id="nds-type"', typeOpts, 'DB') + '</div>' +
     '<div class="form-item"><label class="form-label">Update frequency</label>' + selectWrap('id="nds-freq"', freqOpts, 'Hourly') + '</div>' +
     '</div>' +
+    '<div class="form-item"><label class="form-label">Validation method</label>' +
+    selectWrap('id="nds-vmode"', [{ v: 'Calculation', l: 'By calculation (rule runs)' }, { v: 'Human approval', l: 'By human approval (sign-off)' }], 'Calculation') + '</div>' +
     '<div class="form-item"><label class="form-label">Owner PIC <span class="req">*</span></label>' + personSelect('nds-owner', 'Huaian') + '</div>' +
     '<div class="form-item"><label class="form-label">Source connection</label>' +
     '<input id="nds-source" class="input" style="width:100%" placeholder="e.g. MySQL · sg-db / table"></div>' +
@@ -1947,6 +2397,7 @@ function openNewDatasetModal() {
       freq: $('#nds-freq').value,
       status: 'online',
       validation: 'Not configured',
+      validationMode: $('#nds-vmode').value,
       usage: 0,
       apps: apps,
       schema: [],
@@ -1959,6 +2410,7 @@ function openNewDatasetModal() {
     toast('Dataset ' + ds.name + ' created · ' + ds.id);
     state.selectedTicket = null;
     renderDataGov();
+    if (ds.validationMode === 'Human approval') setTimeout(function () { openAssignModal(ds.id); }, 60);
   });
 }
 
@@ -2008,6 +2460,271 @@ function openRuleModal(editId, dsId) {
     closeModal();
     render();
   });
+}
+
+/* =====================================================================
+   15b. Human approval validation — assign, approve, reject, remind
+   ===================================================================== */
+function setValidationMode(dsId, mode) {
+  var ds = getDs(dsId);
+  if (!ds || ds.validationMode === mode) return;
+  if (mode === 'Calculation' && approvalInProgress(approvalOf(ds))) {
+    toast('Finish or reject the open sign-off request before switching to calculation', 'error');
+    return;
+  }
+  ds.timeline = ds.timeline || [];
+  var now = new Date().toISOString();
+  // Keep the calculation result so switching back does not lose it.
+  if (ds.validationMode === 'Calculation') ds.calcValidation = ds.validation;
+  ds.validationMode = mode;
+  var a = approvalOf(ds);
+  if (mode === 'Calculation') {
+    ds.validation = ds.calcValidation || 'Not configured';
+    ds.timeline.push({ time: now, actor: 'Huaian', text: 'Validation method changed to calculation' });
+    toast('Validation method: by calculation');
+  } else {
+    ds.validation = !a ? 'Not configured' : (a.status === 'Completed' ? 'Approved' : (a.status === 'Rejected' ? 'Rejected' : 'In progress'));
+    ds.timeline.push({ time: now, actor: 'Huaian', text: 'Validation method changed to human approval' });
+    toast('Validation method: by human approval');
+  }
+  renderDetailPage();
+}
+
+function refreshApprovalView(dsId) {
+  if (currentModal) return;
+  if (state.route === 'dsdetail') renderDetailPage();
+  else renderDataGov();
+}
+
+function createApprovalRequest(dsId, names, slaHours, note) {
+  var ds = getDs(dsId);
+  if (!ds || !names.length) return null;
+  var now = new Date().toISOString();
+  var due = new Date(Date.now() + slaHours * 3600e3).toISOString();
+  ds.timeline = ds.timeline || [];
+  // A new request supersedes the previous one: close the ticket that was chasing it.
+  var prev = ds.approval;
+  if (prev && prev.ticketId) {
+    var pt = DATA.tickets.find(function (t) { return t.id === prev.ticketId; });
+    if (pt && pt.status !== 'Closed' && pt.status !== 'Resolved') {
+      pt.status = 'Closed';
+      pt.updatedAt = now;
+      pt.resolutionNote = 'Superseded — approvers were re-assigned (' + prev.id + ' → ' + nextApprovalId() + ')';
+      pt.timeline.push({ time: now, actor: 'System', text: 'Closed — a new sign-off request was raised with a fresh approver list' });
+    }
+  }
+  if (ds.validationMode === 'Calculation') ds.calcValidation = ds.validation;
+  ds.validationMode = 'Human approval';
+  ds.validation = 'In progress';
+  ds.approval = {
+    id: nextApprovalId(), status: 'In progress', slaHours: slaHours,
+    assigner: ds.owner.name, createdAt: now, dueAt: due, completedAt: null,
+    ticketId: null, ticketedAt: null, note: note || '',
+    approvers: names.map(function (n) { return { name: n, status: 'Pending', decidedAt: null, note: '' }; })
+  };
+  ds.timeline.push({ time: now, actor: 'Huaian', text: 'Sign-off requested from ' + names.length + ' approver(s) · SLA ' + slaHours + 'h' });
+  return ds.approval;
+}
+
+function openAssignModal(dsId) {
+  closeAddMenu();
+  var pre = dsId ? getDs(dsId) : null;
+  var dsOpts = DATA.dataSources.map(function (d) { return { v: d.id, l: d.name + ' (' + d.id + ')' }; });
+  var slaOpts = [{ v: '4', l: '4 hours' }, { v: '8', l: '8 hours' }, { v: '24', l: '24 hours' }, { v: '48', l: '48 hours' }];
+  var preNames = pre
+    ? (pre.approval ? pre.approval.approvers.map(function (x) { return x.name; }) : [pre.owner.name])
+    : [];
+  var pick = PEOPLE.map(function (p) {
+    return '<label><input type="checkbox" name="apv-person" value="' + esc(p.name) + '"' + (preNames.indexOf(p.name) >= 0 ? ' checked' : '') + '>' +
+      avatar(p.name, p.color, 20) + '<span>' + esc(p.name) + '</span></label>';
+  }).join('');
+  var body =
+    '<div class="apv-note" style="margin-bottom:16px">' + ic('userCheck', 14) +
+      '<span>Only the <b>dataset PIC</b> assigns approvers. Each approver must sign off inside the SLA before validation completes; if the deadline passes a ticket is raised automatically to chase them.</span></div>' +
+    '<div class="form-item"><label class="form-label">Dataset <span class="req">*</span></label>' + selectWrap('id="apv-ds"', dsOpts, pre ? pre.id : DATA.dataSources[0].id) +
+      '<div id="apv-pic" style="font-size:11.5px;color:var(--color-grey-7);margin-top:6px"></div></div>' +
+    '<div class="form-item"><label class="form-label">Approvers <span class="req">*</span></label><div class="apv-pick" id="apv-pick">' + pick + '</div></div>' +
+    '<div class="form-grid">' +
+      '<div class="form-item"><label class="form-label">Sign-off deadline (SLA)</label>' + selectWrap('id="apv-sla"', slaOpts, '24') + '</div>' +
+      '<div class="form-item"><label class="form-label">Request note</label><input id="apv-req-note" class="input" style="width:100%" placeholder="What should the approvers check?"></div>' +
+    '</div>';
+  openModal({
+    title: 'Request human-approval sign-off',
+    width: '700px',
+    body: body,
+    footer: '<button class="btn btn-ghost" data-action="modal-close">Cancel</button><button class="btn btn-primary" data-action="apv-submit">Send request</button>'
+  });
+  function picLine() {
+    var sel = $('#apv-ds');
+    var d = sel ? getDs(sel.value) : null;
+    var el = $('#apv-pic');
+    if (el && d) el.innerHTML = 'Data PIC who assigns: <b>' + esc(d.owner.name) + '</b> · current method: ' + esc(d.validationMode);
+  }
+  picLine();
+  var m = currentModal;
+  m.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'apv-ds') picLine();
+  });
+  m.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-action="apv-submit"]');
+    if (!a) return;
+    var dsSel = $('#apv-ds').value;
+    var names = $all('input[name="apv-person"]', m).filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+    if (!names.length) { toast('Select at least one approver', 'error'); return; }
+    var sla = parseInt($('#apv-sla').value, 10) || 24;
+    var note = $('#apv-req-note').value.trim();
+    var req = createApprovalRequest(dsSel, names, sla, note);
+    closeModal();
+    if (!req) return;
+    toast('Sign-off requested from ' + names.length + ' approver(s) · due in ' + sla + 'h');
+    openDetail(dsSel, 'rules');
+    setTimeout(ensureApprovalTickets, 0);
+  });
+}
+
+function openMyApprovalsModal() {
+  var list = myPendingApprovals();
+  var body;
+  if (!list.length) {
+    body = '<div class="empty" style="padding:40px">' +
+      '<div style="font-size:14px;font-weight:600;color:var(--color-grey-8);margin-bottom:6px">No sign-offs waiting for you</div>' +
+      '<div style="font-size:12px;color:var(--color-grey-7);line-height:1.6">When a dataset PIC assigns you as an approver, the request appears here with its SLA deadline.</div></div>';
+  } else {
+    body = '<div class="apv-note" style="margin-bottom:10px">' + ic('clock', 14) +
+      '<span>Sign off before the SLA deadline. If it passes, a ticket is raised automatically to chase the approvers who are still pending.</span></div>' +
+      list.map(function (it) {
+        var a = it.approval, d = it.ds, over = isApprovalOverdue(a), c = approvalCounts(a);
+        return '<div class="myapr-row">' + avatar('Huaian', findPerson('Huaian').color, 28) +
+          '<div style="flex:1;min-width:0">' +
+            '<div class="apv-name">' + esc(d.name) + '<span class="badge badge-sm b-info">' + esc(a.id) + '</span>' +
+              (over ? '<span class="badge badge-sm b-error">SLA missed</span>' : '') + '</div>' +
+            '<div class="apv-sub">Requested by ' + esc(a.assigner) + ' (dataset PIC) · ' + c.approved + ' of ' + c.total + ' signed off</div>' +
+          '</div>' +
+          '<span class="apv-due' + (over ? ' bad' : '') + '">' + esc(dueLabel(a.dueAt)) + '</span>' +
+          '<span class="apv-act">' +
+            '<button class="btn btn-primary btn-xs" data-action="apr-approve" data-id="' + d.id + '" data-name="Huaian">Approve</button>' +
+            '<button class="btn btn-ghost btn-xs" data-action="apr-reject" data-id="' + d.id + '" data-name="Huaian">Reject</button>' +
+            '<button class="btn btn-ghost btn-xs" data-action="view-ds-approval" data-id="' + d.id + '">Open</button>' +
+          '</span></div>';
+      }).join('');
+  }
+  openModal({
+    title: 'My approvals <span class="panel-count" style="margin-left:8px">' + list.length + '</span>',
+    width: '760px',
+    body: body,
+    footer: '<button class="btn btn-ghost" data-action="modal-close">Close</button>'
+  });
+}
+
+function openRejectModal(dsId, name) {
+  var ds = getDs(dsId);
+  if (!ds) return;
+  openModal({
+    title: 'Reject sign-off · ' + esc(ds.name),
+    body: '<div class="form-item"><label class="form-label">Reason <span class="req">*</span></label>' +
+      '<textarea id="apv-reject-note" class="input" style="width:100%;min-height:96px" placeholder="What is wrong with the dataset? The dataset PIC receives this in the ticket."></textarea></div>' +
+      '<div class="apv-note">' + ic('alert', 13) +
+      '<span>The request stops, validation stays blocked and a High-priority ticket is raised for the dataset PIC to correct the data and re-assign approvers.</span></div>',
+    footer: '<button class="btn btn-ghost" data-action="modal-close">Cancel</button>' +
+      '<button class="btn btn-primary" data-action="apv-reject-submit" data-id="' + dsId + '" data-name="' + esc(name) + '" style="background:var(--color-error);border-color:var(--color-error)">Reject sign-off</button>'
+  });
+}
+
+function approveStep(dsId, name) {
+  var ds = getDs(dsId);
+  var a = approvalOf(ds);
+  if (!a) return;
+  var x = a.approvers.find(function (y) { return y.name === name; });
+  if (!x || x.status !== 'Pending') return;
+  var now = new Date().toISOString();
+  x.status = 'Approved';
+  x.decidedAt = now;
+  ds.timeline = ds.timeline || [];
+  ds.timeline.push({ time: now, actor: name, text: 'Approved the dataset (human approval)' });
+  var c = approvalCounts(a);
+  if (c.pending === 0) completeApproval(ds, a, now);
+  else toast(name + ' approved · ' + c.approved + ' of ' + c.total + ' signed off');
+  refreshApprovalView(dsId);
+}
+
+function completeApproval(ds, a, now) {
+  a.status = 'Completed';
+  a.completedAt = now;
+  ds.validation = 'Approved';
+  ds.timeline = ds.timeline || [];
+  ds.timeline.push({ time: now, actor: 'System', text: 'All approvers signed off — validation completed (In progress → Approved)' });
+  if (a.ticketId) {
+    var t = DATA.tickets.find(function (y) { return y.id === a.ticketId; });
+    if (t && t.status !== 'Resolved' && t.status !== 'Closed') {
+      t.status = 'Resolved';
+      t.updatedAt = now;
+      t.resolutionNote = 'All approvers signed off — validation completed';
+      t.timeline.push({ time: now, actor: 'System', text: 'Approval completed — issue confirmed resolved' });
+    }
+  }
+  toast('All approvers signed off → validation completed', 'success');
+}
+
+function rejectStep(dsId, name, reason) {
+  var ds = getDs(dsId);
+  var a = approvalOf(ds);
+  if (!a) return;
+  var x = a.approvers.find(function (y) { return y.name === name; });
+  if (!x || x.status !== 'Pending') return;
+  var now = new Date().toISOString();
+  x.status = 'Rejected';
+  x.decidedAt = now;
+  x.note = reason || '';
+  a.status = 'Rejected';
+  ds.validation = 'Rejected';
+  ds.timeline = ds.timeline || [];
+  ds.timeline.push({ time: now, actor: name, text: 'Rejected the dataset — ' + (reason || 'no reason given') });
+  if (!a.ticketId) {
+    var t = {
+      id: nextTicketId(),
+      title: 'Sign-off rejected — ' + ds.name + ' needs correction',
+      dsId: ds.id, priority: 'High', assignee: ds.owner.name, status: 'Open', creator: 'System',
+      createdAt: now, updatedAt: now, resolutionNote: '', approvalId: a.id,
+      timeline: [
+        { time: now, actor: name, text: 'Rejected the sign-off request — ' + (reason || 'no reason given') },
+        { time: now, actor: 'System', text: 'Ticket created and auto-assigned to ' + ds.owner.name + ' (dataset owner PIC)' }
+      ],
+      comments: []
+    };
+    DATA.tickets.unshift(t);
+    a.ticketId = t.id;
+    a.ticketedAt = now;
+  } else {
+    var ex = DATA.tickets.find(function (y) { return y.id === a.ticketId; });
+    if (ex && ex.status !== 'Closed') {
+      ex.updatedAt = now;
+      ex.timeline.push({ time: now, actor: name, text: 'Sign-off rejected — ' + (reason || 'no reason given') });
+    }
+  }
+  toast('Sign-off rejected — ticket raised for the fix', 'error');
+  refreshApprovalView(dsId);
+}
+
+function remindApprovers(dsId) {
+  var ds = getDs(dsId);
+  var a = approvalOf(ds);
+  if (!a) return;
+  var pend = pendingApprovers(a);
+  if (!pend.length) { toast('No pending approvers', 'info'); return; }
+  var now = new Date().toISOString();
+  ds.timeline = ds.timeline || [];
+  ds.timeline.push({ time: now, actor: 'Huaian', text: 'Reminder sent to ' + pend.map(function (x) { return x.name; }).join(', ') });
+  if (a.ticketId) {
+    var t = DATA.tickets.find(function (y) { return y.id === a.ticketId; });
+    if (t) {
+      t.updatedAt = now;
+      t.timeline.push({ time: now, actor: 'Huaian', text: 'Reminder re-sent to ' + pend.length + ' pending approver(s)' });
+    }
+  } else if (isApprovalOverdue(a)) {
+    ensureApprovalTickets();
+  }
+  toast('Reminder sent to ' + pend.length + ' pending approver(s)');
+  refreshApprovalView(dsId);
 }
 
 /* ---- New ticket modal (unused; tickets are auto-generated) ---- */
@@ -2074,6 +2791,34 @@ function handleAction(a) {
     case 'toggle-add-menu': toggleAddMenu(); break;
     case 'new-dataset': closeAddMenu(); openNewDatasetModal(); break;
     case 'new-rule': closeAddMenu(); openRuleModal(null, null); break;
+    case 'assign-approvers': openAssignModal(id || null); break;
+    case 'my-approvals': openMyApprovalsModal(); break;
+    case 'set-vmode': setValidationMode(id, a.getAttribute('data-mode')); break;
+    case 'view-ds-approval': closeModal(); closeDrawer(); openDetail(id, 'rules'); break;
+    case 'remind-approvers': remindApprovers(id); break;
+    case 'apr-approve': {
+      var name = a.getAttribute('data-name');
+      var wasModal = !!currentModal;
+      if (wasModal) closeModal();
+      approveStep(id, name);
+      if (wasModal && myPendingApprovals().length) setTimeout(openMyApprovalsModal, 80);
+      break;
+    }
+    case 'apr-reject': {
+      var rname = a.getAttribute('data-name');
+      if (currentModal) closeModal();
+      openRejectModal(id, rname);
+      break;
+    }
+    case 'apv-reject-submit': {
+      var noteEl = $('#apv-reject-note');
+      var txt = noteEl ? noteEl.value.trim() : '';
+      if (!txt) { toast('Please enter a rejection reason', 'error'); break; }
+      var who = a.getAttribute('data-name');
+      closeModal();
+      rejectStep(id, who, txt);
+      break;
+    }
     case 'goto-ticket': state.selectedTicket = id; navigate('datagov'); break;
     case 'open-ticket': openTicketDrawer(id); break;
     case 'drawer-close': closeDrawer(); break;
@@ -2137,6 +2882,10 @@ document.addEventListener('change', function (e) {
     state.dsStatus = el.value;
     var tr = $('#ds-table-region');
     if (tr) tr.innerHTML = datasetsTableHTML();
+  } else if (f === 'ds-valid') {
+    state.dsValid = el.value;
+    var tv = $('#ds-table-region');
+    if (tv) tv.innerHTML = datasetsTableHTML();
   }
 });
 
@@ -2234,6 +2983,7 @@ function setAlertStatus(id, status, label) {
 /* =====================================================================
    18. Boot
    ===================================================================== */
+ensureApprovalTickets();
 render();
 
 </script>

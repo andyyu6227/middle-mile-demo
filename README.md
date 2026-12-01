@@ -13,7 +13,7 @@
 | LH Copilot | 可用（dashboard tab，按真实组件 1:1 复刻） | `index.html` + `modules/lh-copilot-workspace.html` |
 | Network Optimization Toolbox | **Usable demo**（首页是 Network Plan Studio 首页 1:1 静态截图，右上角 Open demo 打开线上工具；需 VPN + 工具账号） | `modules/network-opt.html` + `modules/network-opt-home.png` |
 | Simulation Analysis | **Concept demo**（Scenario canvas + 导入 LH Planner plan 版本 + plan check） | `modules/simulation.html` |
-| Data Gov | 可用（KPI + 工单 + 数据集单页，右上角 + 可新增 dataset / 校验规则） | `index.html` 内置 |
+| Data Gov | 可用（KPI + 工单 + 数据集单页；校验支持**规则计算**和**人工审批**两种方式，右上角 + 可新增 dataset / 校验规则 / 发起签核） | `index.html` 内置 |
 
 另外 `user-flow.html`（用户流程）和 `architecture.html`（产品架构）是两张说明图，在 Data Gov 页顶栏可点开。
 
@@ -44,6 +44,30 @@ architecture.html               ← 产品架构图
 
 `modules/lh-copilot-workspace.html` 是 LH Copilot 真实 dashboard 里那块 iframe（case list + dock chart + lane heatmap）的整页快照，所以视觉 1:1；它偏大（约 1.2MB，含 84 条 lane × 71 个时段的渲染数据）。要更新它，用真实 app 重新抓一次 iframe 的 HTML 覆盖这个文件即可，`index.html` 不需要动。
 
+## 数据校验：规则计算 vs 人工审批
+
+每个 dataset 二选一，在数据集详情 → `Validation` tab 顶部切换：
+
+- **By calculation**（默认）：校验引擎按规则集跑（Not null / Unique / Range / Regex / Row count / Freshness），结果是 `Passed` / `Failed` / `Running`。
+- **By human approval**：dataset 的 Data PIC 指定 approver 和 SLA 截止时间；每个 approver 在截止时间内签核；**全部签完** → dataset 的 validation 从 `In progress` 流转到 `Approved`；**到期没签完** → 系统自动建 ticket 派给 dataset PIC 去催。
+
+页面上的入口：
+
+- Data Gov → 数据集表 `Validation` 列：结果 badge + 第二行是校验方式（`Calc · 2 rules` / `Sign-off · 2/3` / `SLA missed · 2 left`）；表格上方 `My approvals` 打开"待我签核"清单。
+- 数据集详情 → `Validation` tab：approver 列表（各自截止倒计时 + Approve / Reject）、进度条、审批 timeline；SLA 超时后卡片顶部出现 `SLA missed` 和关联 ticket 按钮。
+- Data Gov → 数据集面板 `+` → `Request sign-off`：选 dataset、勾 approver、选 SLA（4 / 8 / 24 / 48h）、写备注，发起签核。
+
+内置的四条演示路径（打开 demo 直接能看到）：
+
+| dataset | 状态 |
+|---|---|
+| `ds_lh_002` Sortation Center Capacity | 已完成：3/3 签完，`Approved` |
+| `ds_lh_005` Linehaul Trip Schedule | 进行中：你（Huaian）是最后一个待签 approver，点 Approve 立即完成 |
+| `ds_lh_007` Route Cost Master | 已超 SLA：2 个 approver 未签 → 自动生成 `TKT-2044`，可 Approve / Reject / Remind |
+| `ds_lh_010` Driver Availability | 选了人工审批但还没发起请求：空状态引导 Assign approvers |
+
+其余 6 个 dataset 走规则计算。全部是假数据、无后端，刷新页面回到初始状态。
+
 ## 本地打开
 
 直接双击 `index.html` 即可（零依赖、无构建、不联网）。想用 http 预览：
@@ -55,7 +79,7 @@ python3 -m http.server 8000
 
 ## 导出单文件（部署 / 分享用）
 
-要发给别人、或者扔到任意静态托管上，打成一个 HTML（所有模块页、图片都内联，约 2.4 MB）：
+要发给别人、或者扔到任意静态托管上，打成一个 HTML（所有模块页、图片都内联，约 4.9 MB）：
 
 ```bash
 node tools/build-standalone.mjs                  # -> dist/middle-mile-demo.html
