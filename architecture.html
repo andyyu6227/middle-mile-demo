@@ -136,10 +136,10 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
 
       <!-- 2. Presentation -->
       <section class="layer" style="--accent:var(--info3)">
-        <div class="layer-head"><span class="layer-num">2</span><span class="layer-title">Presentation</span><span class="layer-sub">Two-tab console · <b>Overview &amp; Alerts</b> + <b>Data Sources</b></span></div>
+        <div class="layer-head"><span class="layer-num">2</span><span class="layer-title">Presentation</span><span class="layer-sub">One Data Gov page · <b>KPI band</b> + <b>tickets</b> + <b>datasets</b>; dataset detail carries the validation tabs</span></div>
         <div class="nodes">
-          <div class="node"><div class="node-title">Overview &amp; Alerts</div><div class="node-desc">6 KPI cards + Tickets table (auto-assigned)</div><div class="tags"><span class="tag t-teal">KPIs</span><span class="tag t-teal">tickets</span></div></div>
-          <div class="node"><div class="node-title">Data Sources</div><div class="node-desc">Catalog + detail: Overview · Rules · Run History · Config</div><div class="tags"><span class="tag t-teal">search / filter</span><span class="tag t-teal">detail</span></div></div>
+          <div class="node"><div class="node-title">KPI band &amp; Tickets</div><div class="node-desc">6 KPI cards + auto-assigned ticket list (left); &ldquo;My approvals&rdquo; inbox for sign-offs</div><div class="tags"><span class="tag t-teal">KPIs</span><span class="tag t-teal">tickets</span><span class="tag t-teal">my approvals</span></div></div>
+          <div class="node"><div class="node-title">Dataset catalog</div><div class="node-desc">Search / filter by status and validation method + detail: Overview · Validation · Run History · Config</div><div class="tags"><span class="tag t-teal">search / filter</span><span class="tag t-teal">detail</span></div></div>
         </div>
       </section>
 
@@ -147,7 +147,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
       <section class="layer" style="--accent:var(--brand)">
         <div class="layer-head"><span class="layer-num">3</span><span class="layer-title">Alert &amp; Ticket Engine</span><span class="layer-sub">Auto-closes the loop — <b>no manual alert → generate-ticket step</b></span></div>
         <div class="pipeline">
-          <div class="pstep"><div class="ps-title">Detect</div><div class="ps-desc">Data delay · validation failure</div></div>
+          <div class="pstep"><div class="ps-title">Detect</div><div class="ps-desc">Data delay · rule failure · sign-off SLA missed</div></div>
           <span class="parrow">→</span>
           <div class="pstep"><div class="ps-title">Auto-create ticket</div><div class="ps-desc">Priority from severity</div></div>
           <span class="parrow">→</span>
@@ -176,10 +176,11 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
 
       <!-- 5. Validation Engine -->
       <section class="layer" style="--accent:var(--info)">
-        <div class="layer-head"><span class="layer-num">5</span><span class="layer-title">Validation Engine</span><span class="layer-sub">Scheduled + manual checks with severity</span></div>
+        <div class="layer-head"><span class="layer-num">5</span><span class="layer-title">Validation</span><span class="layer-sub">Each dataset picks one method — <b>rule calculation</b> or <b>assigned human sign-off</b></span></div>
         <div class="nodes">
           <div class="node"><div class="node-title">Validation Rules</div><div class="node-desc">Not null · Unique · Range · Regex · Row count · Freshness</div><div class="tags"><span class="tag t-blue">High / Med / Low</span></div></div>
           <div class="node"><div class="node-title">Scheduled Jobs</div><div class="node-desc">cron schedule per dataset + manual “Run Validation”</div><div class="tags"><span class="tag t-blue">cron</span><span class="tag t-blue">manual</span></div></div>
+          <div class="node"><div class="node-title">Human Approval</div><div class="node-desc">Data PIC assigns approvers + SLA; approve / reject; all signed → Approved; SLA missed → ticket</div><div class="tags"><span class="tag t-blue">sign-off</span><span class="tag t-blue">SLA</span></div></div>
         </div>
       </section>
 

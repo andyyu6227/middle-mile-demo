@@ -82,7 +82,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
   <header class="page-head">
     <div>
       <h1>DataGov — User Flow</h1>
-      <p class="sub">Three journeys on one governed data layer: monitor health and resolve issues, find and manage a data source, or reference it directly inside an upstream app — no setup, no spreadsheet.</p>
+      <p class="sub">Three journeys on one governed data layer: monitor health and resolve issues, find and manage a data source, or reference it directly inside an upstream app — no setup, no spreadsheet. Validation clears either by rule calculation or by assigned human sign-off.</p>
     </div>
     <div class="head-actions">
       <a class="btn" href="architecture.html">Architecture ↗</a>
@@ -93,9 +93,9 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
   <div class="entry">
     <div>
       <div class="entry-title">Open DataGov</div>
-      <div class="entry-sub">The single horizontal module for all data used by LH Planner / LH Copilot — lands on Overview &amp; Alerts.</div>
+      <div class="entry-sub">The single horizontal module for all data used by LH Planner / LH Copilot — one page: KPI band, tickets, datasets.</div>
     </div>
-    <span class="badge">10 data sources · 1 console</span>
+    <span class="badge">10 data sources · 2 validation methods</span>
   </div>
 
   <div class="lanes">
@@ -112,8 +112,8 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
           <span class="step-num">1</span>
           <div>
             <div class="step-title">Read the KPI cards</div>
-            <div class="step-desc">Six at-a-glance numbers on the Overview &amp; Alerts dashboard.</div>
-            <div class="tags"><span class="tag t-grey">Total</span><span class="tag t-green">Online</span><span class="tag t-grey">Offline</span><span class="tag t-red">Issues</span><span class="tag t-orange">Open Tickets</span><span class="tag t-green">Pass Rate</span></div>
+            <div class="step-desc">Six at-a-glance numbers on the Data Gov page, including pending sign-offs.</div>
+            <div class="tags"><span class="tag t-grey">Total</span><span class="tag t-green">Online</span><span class="tag t-grey">Offline</span><span class="tag t-red">Issues</span><span class="tag t-orange">Open Tickets</span><span class="tag t-orange">Approvals Pending</span><span class="tag t-green">Pass Rate</span></div>
           </div>
         </div>
 
@@ -123,7 +123,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
           <span class="step-num">2</span>
           <div>
             <div class="step-title">Scan the Tickets table</div>
-            <div class="step-desc">Data issues auto-created and assigned to the owner — no manual step.</div>
+            <div class="step-desc">Data issues and missed sign-off SLAs are auto-created and assigned to the owner — no manual step.</div>
             <div class="tags"><span class="tag t-grey">ID</span><span class="tag t-grey">title</span><span class="tag t-grey">dataset</span><span class="tag t-grey">priority</span><span class="tag t-grey">assignee</span><span class="tag t-grey">status</span></div>
           </div>
         </div>
@@ -198,8 +198,8 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
           <span class="step-num">3</span>
           <div>
             <div class="step-title">Open a source detail</div>
-            <div class="step-desc">Four tabs to understand the dataset end to end.</div>
-            <div class="tags"><span class="tag t-blue">Overview</span><span class="tag t-blue">Validation Rules</span><span class="tag t-blue">Run History</span><span class="tag t-blue">Config</span></div>
+            <div class="step-desc">Four tabs to understand the dataset end to end — validation is either rule-based or signed off by assigned approvers.</div>
+            <div class="tags"><span class="tag t-blue">Overview</span><span class="tag t-blue">Validation</span><span class="tag t-blue">Run History</span><span class="tag t-blue">Config</span></div>
           </div>
         </div>
 
@@ -209,8 +209,8 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
           <span class="step-num">4</span>
           <div>
             <div class="step-title">Act on it</div>
-            <div class="step-desc">Edit metadata / rules, or trigger a manual validation run.</div>
-            <div class="tags"><span class="tag t-brand">Edit source</span><span class="tag t-brand">Run Validation</span></div>
+            <div class="step-desc">Edit metadata / rules, run a rule validation, or assign approvers with an SLA when the dataset uses human approval.</div>
+            <div class="tags"><span class="tag t-brand">Edit source</span><span class="tag t-brand">Run Validation</span><span class="tag t-brand">Assign approvers</span></div>
           </div>
         </div>
 
@@ -296,7 +296,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
 
   <div class="foot">
     <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-    <div><b>Auto-ticketing.</b> When a dataset is delayed or fails validation, DataGov automatically creates a ticket and assigns it to the data owner. Users never manually turn an alert into a ticket — they just monitor and resolve.</div>
+    <div><b>Auto-ticketing.</b> When a dataset is delayed or fails validation, DataGov automatically creates a ticket and assigns it to the data owner. The same rule covers human approval: if assigned approvers do not sign off inside the SLA, a ticket is raised for the dataset PIC to chase them. Users never manually turn an alert into a ticket — they just monitor and resolve.</div>
   </div>
 
   <div class="statusflows">
@@ -308,6 +308,21 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
       <span class="tag t-grey">Offline</span>
       <span class="tag t-red">Bug</span>
       <span class="sf-note">— Bug is a parallel error state; delay / failure auto-opens a ticket</span>
+    </div>
+    <div class="sf-row">
+      <span class="sf-label">Validation (calculation)</span>
+      <span class="tag t-green">Passed</span>
+      <span class="tag t-red">Failed</span>
+      <span class="tag t-blue">Running</span>
+      <span class="tag t-grey">Not configured</span>
+      <span class="sf-note">— the validation engine runs the rule set on every refresh</span>
+    </div>
+    <div class="sf-row">
+      <span class="sf-label">Validation (human approval)</span>
+      <span class="tag t-orange">In progress</span><span class="sf-sep">→</span>
+      <span class="tag t-green">Approved</span>
+      <span class="tag t-red">Rejected</span>
+      <span class="sf-note">— all approvers signed off → Approved; a missed SLA raises a ticket</span>
     </div>
     <div class="sf-row">
       <span class="sf-label">Ticket Status</span>
