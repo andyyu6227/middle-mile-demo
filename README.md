@@ -104,7 +104,7 @@ Data Source Status（数据集可用性）和 Validation Status（这张数据�
 | `By calculation`（规则计算） | `Not configured` → `Running` → `Passed` / `Failed`；`Failed` 会建 ticket，修复后重跑回到 `Running → Passed` |
 | `By human approval`（人工审批） | `Not configured` → `In progress` → `Approved` / `Rejected`；`In progress` 超 SLA 自动建 ticket（状态仍是 `In progress`，等人签）；任一 approver Reject → `Rejected` + 修复 ticket；全部签完 → `Approved`（完成） |
 
-页面上：Data Gov 表 `Status` 列看数据集可用性（`Initializing` 带呼吸点），`Validation` 列看校验方式 + 结果；dataset 详情顶部是当前数据集状态，`Initializing` 时会有蓝色提示条并禁用 `Run Validation`。
+页面上：Data Gov 表 `Status` 列看数据集可用性（`Initializing` 带呼吸点），`Validation` 列看校验方式 + 结果；dataset 详情顶部是当前数据集状态，`Initializing` 时会有蓝色提示条并禁用 `Run Validation`。 详情 `Overview` 的 **Lifecycle** 卡片把两套状态机直接画出来（当前状态高亮，Bug 标为并行错误态），方便对着 demo 讲状态流转。
 
 ### Ticket Status
 
