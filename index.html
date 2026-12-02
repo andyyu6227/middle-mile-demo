@@ -853,6 +853,14 @@ var STATUS = {
   degraded: { label: 'Degraded', cls: 'b-info2' },
   bug: { label: 'Bug', cls: 'b-error' }
 };
+/* What each data status means — surfaced as a tooltip on the badge. */
+var STATUS_DESC = {
+  initializing: 'First sync in progress — the dataset is not available to consumers yet',
+  online: 'Refreshing on schedule and within its freshness SLA',
+  degraded: 'Refresh is late or the data has quality warnings — still usable, but at risk',
+  offline: 'No refresh beyond its freshness SLA — consumers must not trust it',
+  bug: 'Data error or sync failure that blocks downstream use'
+};
 var VALID = {
   'Passed': { label: 'Passed', cls: 'b-success' },
   'Failed': { label: 'Failed', cls: 'b-error' },
@@ -1581,6 +1589,11 @@ function tinyBadge(map, key) {
   var m = map[key] || { label: key, cls: 'b-neutral' };
   return '<span class="badge badge-sm ' + m.cls + '">' + esc(m.label) + '</span>';
 }
+/* status badge with the definition on hover (keeps Degraded / Bug / Offline distinguishable) */
+function statusBadge(key, small) {
+  var m = STATUS[key] || { label: key, cls: 'b-neutral' };
+  return '<span class="badge' + (small ? ' badge-sm' : '') + ' ' + m.cls + '" title="' + esc(STATUS_DESC[key] || '') + '">' + esc(m.label) + '</span>';
+}
 function appTagsSmall(apps) {
   var short = { 'Network Optimization Toolbox': 'Network Opt.' };
   if (!apps || !apps.length) return '<span class="cell-muted" style="font-size:10.5px">—</span>';
@@ -1716,7 +1729,7 @@ function datasetsTableHTML() {
     return '<tr' + (hl ? ' class="hl"' : '') + ' data-ds-row="' + d.id + '">' +
       '<td><div class="ds-name">' + esc(d.name) + '</div><div class="ds-id">' + esc(d.id) + ' · ' + esc(typeShort(d.type)) + '</div></td>' +
       '<td><span class="owner-cell-sm">' + avatar(d.owner.name, d.owner.color, 20) + esc(d.owner.name) + '</span></td>' +
-      '<td>' + tinyBadge(STATUS, d.status) + '</td>' +
+      '<td>' + statusBadge(d.status, true) + '</td>' +
       '<td>' + validationCellHTML(d) + '</td>' +
       '<td class="col-apps">' + appTagsSmall(d.apps) + '</td>' +
       '<td style="text-align:right">' + fmtNum(d.usage) + '<div class="ds-id" style="text-align:right">times</div></td>' +
@@ -1738,7 +1751,7 @@ function affectedBannerHTML() {
   return '<div class="affected">' +
     '<div class="af-row"><span class="af-dot"></span>' +
     '<span class="af-k">' + esc(selT.id) + '</span>' +
-    '<span class="af-name">' + esc(d.name) + '</span>' + tinyBadge(STATUS, d.status) + tinyBadge(VALID, d.validation) +
+    '<span class="af-name">' + esc(d.name) + '</span>' + statusBadge(d.status, true) + tinyBadge(VALID, d.validation) +
     '<span class="af-meta">' + esc(d.owner.name) + ' · ' + esc(d.freq) + ' · ' + fmtNum(d.usage) + ' uses</span>' +
     '<span style="flex:1"></span>' +
     '<button class="link" style="font-size:11.5px" data-action="view-ds" data-id="' + d.id + '">Open dataset →</button>' +
@@ -1966,7 +1979,7 @@ function renderDetailPage() {
     '<div class="detail-head">' +
     '<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">' +
     '<div>' +
-    '<div class="detail-title-row"><span class="detail-name">' + esc(ds.name) + '</span>' + badge(STATUS, ds.status) + typeTag(ds.type) +
+    '<div class="detail-title-row"><span class="detail-name">' + esc(ds.name) + '</span>' + statusBadge(ds.status) + typeTag(ds.type) +
       (isApprovalMode(ds) ? '<span class="tag-type">' + ic('userCheck', 12) + ' Human approval</span>' : '') + appTags(ds.apps) + '</div>' +
     '<div class="detail-desc">' + esc(ds.id) + ' · ' + esc(ds.enName) + ' — ' + esc(ds.description) + '</div>' +
     '</div>' +
@@ -2072,17 +2085,17 @@ function rulesSectionHTML(ds) {
 }
 
 /* ---- Lifecycle card (Overview): makes the data / validation state machines visible ---- */
-function lcChip(map, label, on) {
+function lcChip(map, label, on, tip) {
   var m = map[label] || { cls: 'b-neutral' };
-  return '<span class="lc-chip ' + (on ? m.cls + ' lc-on' : '') + '">' + esc(m.label || label) + '</span>';
+  return '<span class="lc-chip ' + (on ? m.cls + ' lc-on' : '') + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + esc(m.label || label) + '</span>';
 }
 function lcArrow() { return '<span class="lc-arrow">→</span>'; }
 function lifecycleCardHTML(ds) {
   var dataFlow = ['initializing', 'online', 'degraded', 'offline'];
   var dataHtml = dataFlow.map(function (k, i) {
-    return (i ? lcArrow() : '') + lcChip(STATUS, k, ds.status === k);
+    return (i ? lcArrow() : '') + lcChip(STATUS, k, ds.status === k, STATUS_DESC[k]);
   }).join('') +
-    '<span class="lc-sep">·</span>' + lcChip(STATUS, 'bug', ds.status === 'bug') +
+    '<span class="lc-sep">·</span>' + lcChip(STATUS, 'bug', ds.status === 'bug', STATUS_DESC.bug) +
     '<span class="lc-note">Bug is a parallel error state, reachable from any status</span>';
 
   var valHtml;
