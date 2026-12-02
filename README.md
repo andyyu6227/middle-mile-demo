@@ -72,9 +72,9 @@ architecture.html               ← 产品架构图
 
 - `+ → New dataset` 只填：名称、**Type**（`DB` / `API` / `.csv` / `Google Sheet` / `Others`）、更新频率、Owner PIC、源连接 URL、描述。**校验方式和 Consumed by 不在创建时选**，前者进 dataset 详情再设，后者由接入的模块决定（新 dataset 在表里显示 `—`）。
 - 创建后立刻出现在 Data Gov，状态是 **`Initializing`**（蓝色呼吸点）：后台做首次同步 / 探查。演示里约 6 秒后：
-  - 源连接可读 → `Online`，开始按频率刷新，校验和 ticketing 从这时才生效；
+  - 源连接可读 → `Online`：同时自动 profiling 出字段 schema（Overview 的 Field Schema 此时出现），开始按频率刷新，校验和 ticketing 从这时才生效；
   - 源不可读（比如创建时没填源连接）→ `Bug`，并自动建一张 ticket 派给 dataset PIC。
-- **Overview 只读**：Metadata 只读；**Field Schema 可以编辑**（`Edit schema`：增删字段、改类型 / 描述 / PK，新增字段质量标 `Not run`）。其他元数据编辑统一在 `Config` tab：名称、Type、源连接、Owner PIC、更新频率、Freshness SLA、版本、retention、敏感度，每次改动写进 Change Log。
+- **Overview 只读**：Metadata 只读；**Field Schema 也由系统生成、不可手工编辑**——字段由首次同步自动 profiling 出来（`Auto-profiled`），保证字段名和数据内容一致。其他元数据编辑统一在 `Config` tab：名称、Type、源连接、Owner PIC、更新频率、Freshness SLA、版本、retention、敏感度，每次改动写进 Change Log。
 - Overview 的 `Source Connection` 带外链，点击在 source 系统里打开（demo 里是示意 URL，没有真实连接）。
 
 ### Update Frequency 和 Freshness SLA 的区别
@@ -129,7 +129,7 @@ Data Gov 左侧 `Tickets` 列表点任意一条即打开右侧明细抽屉：Bas
 | 签核超时 | 走签核区块：`Remind` 催办、`Reassign approvers` 改派、`Open approval` 进签核详情 |
 | 任意 ticket | 抽屉里 `Open dataset →` 跳到 dataset，可在 `Config` 改源连接 / 频率 / SLA，在 `Validation` tab 直接 `Review error rows` 或 `Run validation` |
 
-dataset 详情还提供：`Edit schema`（字段变更）、`Retry sync`（`Bug` / `Offline` / `Degraded` 时出现在头部）、`Validation` tab 的红色失败 banner 直接进错误行编辑器。
+dataset 详情还提供：`Retry sync`（`Bug` / `Offline` / `Degraded` 时出现在头部）、`Validation` tab 的红色失败 banner 直接进错误行编辑器。字段 schema 不可手改，由同步自动 profiling（新建 dataset 会先 `Initializing`，首次同步成功后在 Overview 出现字段列表）。
 
 demo 边界：改数据、重跑校验、重试同步都是前端模拟（写入本地状态），真实产品需要 connector 写回源库 / Sheet 的接口；`Open source` 是示意外链。
 
