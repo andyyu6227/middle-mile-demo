@@ -74,7 +74,7 @@ architecture.html               ← 产品架构图
 - 创建后立刻出现在 Data Gov，状态是 **`Initializing`**（蓝色呼吸点）：后台做首次同步 / 探查。演示里约 6 秒后：
   - 源连接可读 → `Online`，开始按频率刷新，校验和 ticketing 从这时才生效；
   - 源不可读（比如创建时没填源连接）→ `Bug`，并自动建一张 ticket 派给 dataset PIC。
-- **Overview 是纯只读页**（Schema 标了 `READ-ONLY`）；所有编辑统一在 `Config` tab：名称、Type、源连接、Owner PIC、更新频率、Freshness SLA、版本、retention、敏感度，每次改动写进 Change Log。
+- **Overview 只读**：Metadata 只读；**Field Schema 可以编辑**（`Edit schema`：增删字段、改类型 / 描述 / PK，新增字段质量标 `Not run`）。其他元数据编辑统一在 `Config` tab：名称、Type、源连接、Owner PIC、更新频率、Freshness SLA、版本、retention、敏感度，每次改动写进 Change Log。
 - Overview 的 `Source Connection` 带外链，点击在 source 系统里打开（demo 里是示意 URL，没有真实连接）。
 
 ### Update Frequency 和 Freshness SLA 的区别
@@ -117,6 +117,21 @@ Data Source Status（数据集可用性）和 Validation Status（这张数据�
 - `Closed`：手动关闭。
 
 Data Gov 左侧 `Tickets` 列表点任意一条即打开右侧明细抽屉：Basic Info、签核信息（如果是签核类 ticket）、Status Flow + 操作按钮、Timeline、Comments；抽屉里的 `Open dataset →` 可以跳到对应 dataset。
+
+## Ticket 出现之后：在平台上怎么修数据
+
+以前 ticket 只能看、跳转，现在每条 ticket 的抽屉里都有一块 **How to fix**，按 ticket 类型给步骤和可点的操作；dataset 详情里也有对应入口。修完还能闭环：校验通过后 ticket 自动 `Resolved`。
+
+| ticket 类型 | 平台里的操作 |
+|---|---|
+| 校验失败（规则计算） | `Review error rows` 打开**错误行编辑器**：列出失败规则标记的行，直接改值 → `Save fixes & re-run validation` → 规则通过、dataset validation 变 `Passed`、相关 ticket 自动 `Resolved`（整表规则如 row count / freshness 不支持逐行改，改为 `Open source` + 重跑） |
+| 同步失败 / 数据延迟 | `Open Config` 检查源连接 → `Retry sync`：dataset 回到 `Initializing`，4s 后加载成功变 `Online`，sync ticket 自动 `Resolved`；源仍不可达则回 `Bug` 并记时间线 |
+| 签核超时 | 走签核区块：`Remind` 催办、`Reassign approvers` 改派、`Open approval` 进签核详情 |
+| 任意 ticket | 抽屉里 `Open dataset →` 跳到 dataset，可在 `Config` 改源连接 / 频率 / SLA，在 `Validation` tab 直接 `Review error rows` 或 `Run validation` |
+
+dataset 详情还提供：`Edit schema`（字段变更）、`Retry sync`（`Bug` / `Offline` / `Degraded` 时出现在头部）、`Validation` tab 的红色失败 banner 直接进错误行编辑器。
+
+demo 边界：改数据、重跑校验、重试同步都是前端模拟（写入本地状态），真实产品需要 connector 写回源库 / Sheet 的接口；`Open source` 是示意外链。
 
 ## 本地打开
 

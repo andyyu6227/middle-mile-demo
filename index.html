@@ -430,6 +430,34 @@ table.data-table { width: 100%; border-collapse: collapse; }
 }
 @keyframes sync-pulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 
+/* schema editor (Field Schema → Edit schema) */
+.sc-hd, .sc-row { display: grid; grid-template-columns: 1.2fr .85fr 1.5fr 58px 30px; gap: 8px; align-items: center; }
+.sc-hd { font-size: 10px; font-weight: 600; letter-spacing: .45px; text-transform: uppercase; color: var(--color-grey-7); padding: 0 2px 7px; }
+.sc-row { margin-bottom: 8px; }
+.sc-row .input { width: 100%; height: 30px; font-size: 12.5px; }
+.sc-row .chk { font-size: 11px; }
+@media (max-width: 640px) { .sc-hd { display: none; } .sc-row { grid-template-columns: 1fr; } }
+
+/* failed run banner (dataset detail → Validation) */
+.val-fail { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--color-error-bg); border: 1px solid #FFC5CC; font-size: 12px; color: #B0182F; line-height: 1.55; }
+.val-fail .ico { flex: none; margin-top: 1px; color: var(--color-error); }
+.val-fail b { font-weight: 600; }
+.vf-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+
+/* ticket → remediation ("How to fix") */
+.fix-steps { margin: 2px 0 11px; }
+.fix-step { display: flex; gap: 8px; padding: 2px 0; font-size: 12.5px; color: var(--color-grey-8); line-height: 1.55; }
+.fix-step i { font-style: normal; font-weight: 700; font-size: 11px; color: var(--color-grey-6); flex: none; width: 13px; }
+.fix-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* error rows editor */
+.er-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) 186px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--color-grey-3); }
+.er-row:last-child { border-bottom: 0; }
+.er-id { font-size: 11px; color: var(--color-grey-6); font-variant-numeric: tabular-nums; }
+.er-row .input { height: 28px; font-size: 12px; width: 100%; }
+.er-issue { font-size: 11px; color: var(--color-error); }
+.er-hd { display: grid; grid-template-columns: 84px minmax(0, 1fr) 186px; gap: 10px; font-size: 10px; font-weight: 600; letter-spacing: .45px; text-transform: uppercase; color: var(--color-grey-7); padding: 0 0 7px; border-bottom: 1px solid var(--color-grey-4); }
+
 /* overview: lifecycle strip (dataset status + validation status) */
 .lc-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--color-grey-3); flex-wrap: wrap; }
 .lc-row:last-child { border-bottom: 0; padding-bottom: 2px; }
@@ -774,6 +802,8 @@ var ICON = {
   clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
   user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  refresh: '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+  external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
   userCheck: '<path d="M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="16.5 11.5 18.5 13.5 22 10"/>',
   doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
   save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
@@ -1919,6 +1949,12 @@ function renderDetailPage() {
 
   var a = approvalOf(ds);
   var actions = '';
+  if (ds.status === 'bug' || ds.status === 'offline' || ds.status === 'degraded') {
+    actions += '<button class="btn btn-ghost" data-action="retry-sync" data-id="' + ds.id + '">' + ic('refresh', 14) + ' Retry sync</button>';
+  }
+  if (!isApprovalMode(ds) && ds.validation === 'Failed') {
+    actions += '<button class="btn btn-ghost" data-action="fix-data" data-id="' + ds.id + '">' + ic('edit', 14) + ' Review errors</button>';
+  }
   if (isApprovalMode(ds)) {
     if (a && a.status === 'In progress') {
       actions += '<button class="btn btn-ghost" data-action="remind-approvers" data-id="' + ds.id + '">' + ic('bell', 14) + ' Remind approvers</button>';
@@ -1992,11 +2028,12 @@ function detailOverviewHTML(ds) {
   if (!schemaRows) schemaRows = '<tr><td colspan="5"><div class="empty" style="padding:32px 24px">' +
     '<div style="display:flex;justify-content:center;margin-bottom:10px;color:var(--color-grey-5)">' + ic('db', 26) + '</div>' +
     '<div style="font-size:13px;color:var(--color-grey-8);font-weight:500">No schema registered yet</div>' +
-    '<div style="font-size:12px;color:var(--color-grey-7);margin-top:4px">Fields appear here as soon as the source connection is configured.</div>' +
+    '<div style="font-size:12px;color:var(--color-grey-7);margin-top:4px">Fields appear here once the schema is defined or the first sync profiles the source.</div>' +
+    '<div style="margin-top:14px"><button class="btn btn-primary btn-sm" data-action="edit-schema" data-id="' + ds.id + '">' + ic('plus', 13) + ' Define schema</button></div>' +
     '</div></td></tr>';
   return metaHtml + lifecycleCardHTML(ds) +
-    '<div class="table-card"><div class="card-title" style="padding:16px 20px 0;margin-bottom:8px"><span>Field Schema' +
-    '<span class="ro-chip">' + ic('lock', 10) + 'Read-only</span></span></div>' +
+    '<div class="table-card"><div class="card-title" style="padding:16px 20px 0;margin-bottom:8px"><span>Field Schema</span>' +
+    '<button class="btn btn-ghost btn-sm" data-action="edit-schema" data-id="' + ds.id + '">' + ic('edit', 13) + ' Edit schema</button></div>' +
     '<table class="data-table"><thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Primary Key</th><th>Latest Quality</th></tr></thead><tbody>' + schemaRows + '</tbody></table></div>';
 }
 
@@ -2012,16 +2049,27 @@ function detailValidationHTML(ds) {
       '<button class="seg-item' + (approval ? '' : ' active') + '" data-action="set-vmode" data-id="' + ds.id + '" data-mode="Calculation">' + ic('shield', 14) + 'By calculation</button>' +
       '<button class="seg-item' + (approval ? ' active' : '') + '" data-action="set-vmode" data-id="' + ds.id + '" data-mode="Human approval">' + ic('userCheck', 14) + 'By human approval</button>' +
     '</div></div>';
-  return bar + (approval ? approvalCardHTML(ds) : rulesSectionHTML(ds));
+  var failedBanner = '';
+  if (!approval && ds.validation === 'Failed') {
+    var failedRules = rulesFor(ds.id).filter(function (r) { return r.lastResult === 'Failed'; });
+    failedBanner = '<div class="val-fail">' + ic('alert', 15) +
+      '<span><b>Latest run failed</b> — ' + failedRules.length + ' rule(s) failing, so the release is blocked. Fix the flagged rows in the platform or correct the source, then re-run validation.</span>' +
+      '<div class="vf-actions">' +
+        '<button class="btn btn-primary btn-sm" data-action="fix-data" data-id="' + ds.id + '">' + ic('edit', 13) + ' Review error rows</button>' +
+        (ds.sourceUrl ? '<a class="btn btn-ghost btn-sm" href="' + esc(ds.sourceUrl) + '" target="_blank" rel="noopener">' + ic('external', 13) + ' Open source</a>' : '') +
+      '</div></div>';
+  }
+  return bar + failedBanner + (approval ? approvalCardHTML(ds) : rulesSectionHTML(ds));
 }
 
 function rulesSectionHTML(ds) {
   var list = rulesFor(ds.id);
   var rows = list.map(function (r) {
-    return '<tr><td>' + esc(r.id) + '</td><td>' + esc(r.name) + '</td><td><span class="tag-type">' + esc(r.field) + '</span></td><td>' + esc(r.type) + '</td>' +
-      '<td><code>' + esc(r.threshold) + '</code></td><td>' + badge(SEV, r.severity) + '</td>' +
+    return '<tr><td style="white-space:nowrap">' + esc(r.id) + '</td><td>' + esc(r.name) + '</td><td><span class="tag-type">' + esc(r.field) + '</span></td>' +
+      '<td style="white-space:nowrap">' + esc(r.type) + '</td>' +
+      '<td style="white-space:nowrap"><code>' + esc(r.threshold) + '</code></td><td>' + badge(SEV, r.severity) + '</td>' +
       '<td>' + switchHTML(r.id, r.enabled) + '</td>' +
-      '<td>' + badge(RULESULT, r.lastResult) + '</td><td class="cell-muted">' + esc(timeAgo(r.lastRun)) + '</td>' +
+      '<td>' + badge(RULESULT, r.lastResult) + '</td><td class="cell-muted" style="white-space:nowrap">' + esc(timeAgo(r.lastRun)) + '</td>' +
       '<td><div class="actions-cell"><button class="link" data-action="edit-rule" data-id="' + r.id + '">Edit</button><button class="link" data-action="del-rule" data-id="' + r.id + '">Delete</button></div></td></tr>';
   }).join('');
   if (!rows) rows = '<tr><td colspan="10"><div class="empty">No validation rules yet</div></td></tr>';
@@ -2258,6 +2306,7 @@ function drawerHTML(t) {
     '<div class="info-row"><span class="k">Updated At</span><span class="v">' + esc(fmtAbs(t.updatedAt)) + '</span></div>' +
     (t.resolutionNote ? '<div class="info-row"><span class="k">Resolution Note</span><span class="v">' + esc(t.resolutionNote) + '</span></div>' : '') +
     '</div>' +
+    ticketFixSectionHTML(t, ds) +
     apvSection +
     '<div class="drawer-section"><div class="drawer-section-title">Status Flow</div><div class="flow">' + steps + '</div>' + actionHtml +
     (t.approvalId ? '<div class="closed-note" style="margin-top:10px">Raised by the sign-off SLA monitor — it closes automatically once every approver signs off.</div>' : '') + '</div>' +
@@ -2512,6 +2561,301 @@ function finishInitialSync(dsId) {
   }
   if (state.route === 'dsdetail' && state.detail.dsId === dsId) renderDetailPage();
   else if (state.route === 'datagov') renderDataGov();
+}
+
+/* =====================================================================
+   15a. Fixing data from the platform: schema editor, error rows, sync retry
+   ===================================================================== */
+function openSchemaModal(dsId) {
+  var ds = getDs(dsId);
+  if (!ds) return;
+  var TYPES = ['STRING', 'INT', 'FLOAT', 'DATE', 'TIMESTAMP', 'BOOLEAN'];
+  var rows = (ds.schema || []).map(function (f) {
+    return { field: f.field, type: f.type, desc: f.desc, key: !!f.key, quality: f.quality };
+  });
+  if (!rows.length) rows = [{ field: '', type: 'STRING', desc: '', key: false, quality: 'Not run' }];
+  function rowHTML(f) {
+    return '<div class="sc-row" data-sc-row>' +
+      '<input class="input" data-sc="field" value="' + esc(f.field) + '" placeholder="field_name">' +
+      '<select class="input" data-sc="type">' + TYPES.map(function (t) { return '<option' + (t === f.type ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
+      '<input class="input" data-sc="desc" value="' + esc(f.desc) + '" placeholder="Description">' +
+      '<label class="chk"><input type="checkbox" data-sc="key"' + (f.key ? ' checked' : '') + '> PK</label>' +
+      '<button class="icon-btn" style="width:28px;height:28px" data-action="sc-rm" title="Remove field">' + ic('trash', 14) + '</button>' +
+      '</div>';
+  }
+  var body =
+    '<div class="apv-note" style="margin-bottom:14px">' + ic('db', 14) +
+      '<span>Schema is maintained by the dataset PIC. Fields added here become the targets validation rules can check; quality is re-checked on the next run.</span></div>' +
+    '<div class="sc-hd"><span>Field</span><span>Type</span><span>Description</span><span>Key</span><span></span></div>' +
+    '<div id="sc-rows"></div>' +
+    '<div style="margin-top:10px"><button class="btn btn-ghost btn-sm" data-action="sc-add">' + ic('plus', 13) + ' Add field</button></div>';
+  openModal({
+    title: 'Edit field schema · ' + esc(ds.name),
+    width: '820px',
+    body: body,
+    footer: '<button class="btn btn-ghost" data-action="modal-close">Cancel</button>' +
+      '<button class="btn btn-primary" data-action="sc-submit" data-id="' + ds.id + '">Save schema</button>'
+  });
+  var m = currentModal;
+  function renderRows() { $('#sc-rows').innerHTML = rows.map(rowHTML).join(''); }
+  function readRows() {
+    $all('[data-sc-row]', m).forEach(function (el, i) {
+      rows[i] = {
+        field: el.querySelector('[data-sc="field"]').value.trim(),
+        type: el.querySelector('[data-sc="type"]').value,
+        desc: el.querySelector('[data-sc="desc"]').value.trim(),
+        key: el.querySelector('[data-sc="key"]').checked,
+        quality: rows[i] ? rows[i].quality : 'Not run'
+      };
+    });
+  }
+  renderRows();
+  m.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-action]');
+    if (!a) return;
+    var act = a.getAttribute('data-action');
+    if (act === 'sc-add') {
+      readRows();
+      rows.push({ field: '', type: 'STRING', desc: '', key: false, quality: 'Not run' });
+      renderRows();
+    } else if (act === 'sc-rm') {
+      readRows();
+      var el = a.closest('[data-sc-row]');
+      var idx = $all('[data-sc-row]', m).indexOf(el);
+      if (idx >= 0) rows.splice(idx, 1);
+      if (!rows.length) rows.push({ field: '', type: 'STRING', desc: '', key: false, quality: 'Not run' });
+      renderRows();
+    } else if (act === 'sc-submit') {
+      readRows();
+      var next = rows.filter(function (r) { return r.field; });
+      if (!next.length) { toast('Add at least one field', 'error'); return; }
+      var seen = {};
+      for (var i = 0; i < next.length; i++) {
+        if (seen[next[i].field]) { toast('Duplicate field: ' + next[i].field, 'error'); return; }
+        seen[next[i].field] = 1;
+        var old = (ds.schema || []).find(function (f) { return f.field === next[i].field; });
+        next[i].quality = old ? old.quality : 'Not run';
+      }
+      ds.schema = next;
+      ds.timeline = ds.timeline || [];
+      ds.timeline.push({ time: new Date().toISOString(), actor: 'Huaian', text: 'Field schema updated (' + next.length + ' fields)' });
+      closeModal();
+      toast('Schema saved · ' + next.length + ' field(s)');
+      if (state.route === 'dsdetail' && state.detail.dsId === ds.id) renderDetailPage();
+      else renderDataGov();
+    }
+  });
+}
+
+/* ---- Error rows: the actual "fix the data" tool behind a failed ticket ---- */
+function issueLabel(rule) {
+  if (rule.type === 'Not null') return 'NULL / blank value';
+  if (rule.type === 'Unique') return 'Duplicate value';
+  if (rule.type === 'Regex') return 'Does not match ' + rule.threshold;
+  if (rule.type === 'Range') return 'Outside ' + rule.threshold;
+  return 'Violates ' + rule.type;
+}
+function isTableLevelRule(r) {
+  return !r || r.field === '(whole table)' || r.type === 'Row count' || r.type === 'Freshness';
+}
+function flaggedRowsFor(ds) {
+  var failed = DATA.validationRules.filter(function (r) { return r.dsId === ds.id && r.lastResult === 'Failed'; });
+  // Prefer a field-level failing rule so there are concrete rows to correct.
+  var fieldRule = null;
+  for (var i = 0; i < failed.length; i++) if (!isTableLevelRule(failed[i])) { fieldRule = failed[i]; break; }
+  var rule = fieldRule || failed[0] || rulesFor(ds.id)[0];
+  if (!rule) return null;
+  if (isTableLevelRule(rule)) {
+    return { rule: rule, tableLevel: true, field: null, rows: [] };
+  }
+  var f = (ds.schema || []).find(function (x) { return x.field === rule.field; }) || { field: rule.field, type: 'STRING' };
+  var values;
+  if (rule.type === 'Not null') values = ['', 'NULL', 'N/A', '  '];
+  else if (rule.type === 'Unique') values = ['R-1001', 'R-1001', 'R-1002', 'R-1002'];
+  else if (rule.type === 'Regex') values = ['abc-12', '12AB', 'B 1234 X', 'none'];
+  else if (rule.type === 'Range') {
+    if (f.type === 'INT') values = ['-1', '0', '999999', '-250'];
+    else if (f.type === 'FLOAT') values = ['-12.5', '0', '755.2', '-3.4'];
+    else if (f.type === 'DATE') values = ['2099-13-01', '0000-00-00', '', '2026-02-30'];
+    else values = ['out-of-range', '?', '', 'n/a'];
+  } else values = ['', '?', 'bad value', ''];
+  var rows = values.map(function (v, i) {
+    return { id: 'R-' + (10421 + i), value: v, issue: issueLabel(rule) };
+  });
+  var otherTableRule = null;
+  for (var j = 0; j < failed.length; j++) if (isTableLevelRule(failed[j])) { otherTableRule = failed[j]; break; }
+  return { rule: rule, tableLevel: false, field: f, rows: rows, otherTableRule: otherTableRule };
+}
+function openErrorRowsModal(dsId, ticketId) {
+  var ds = getDs(dsId);
+  if (!ds) return;
+  if (isApprovalMode(ds)) {
+    toast('This dataset validates by sign-off — fix the source, then re-request sign-off', 'info');
+    return;
+  }
+  var info = flaggedRowsFor(ds);
+  if (!info) { toast('No failing rule to fix for this dataset', 'info'); return; }
+  var body;
+  var label;
+  if (info.tableLevel) {
+    label = 'Re-run validation';
+    body = '<div class="apv-note" style="margin-bottom:14px">' + ic('alert', 14) +
+      '<span><b>' + esc(info.rule.name) + '</b> (' + esc(info.rule.type) + ' ' + esc(info.rule.threshold) + ') is evaluated on the whole table, so there are no individual rows to edit. Correct or backfill the source, then re-run the validation.</span></div>' +
+      '<div class="fix-actions">' + (ds.sourceUrl ? '<a class="btn btn-ghost btn-sm" href="' + esc(ds.sourceUrl) + '" target="_blank" rel="noopener">' + ic('external', 13) + ' Open source</a>' : '') + '</div>';
+  } else {
+    label = 'Save fixes & re-run validation';
+    body = '<div class="apv-note" style="margin-bottom:14px">' + ic('alert', 14) +
+      '<span>The latest run flagged <b>' + info.rows.length + '</b> rows on <b>' + esc(info.field.field) + '</b> (' + esc(info.rule.name) + ')' +
+      (info.otherTableRule ? '. <b>' + esc(info.otherTableRule.name) + '</b> is a table-level rule and is fixed at the source' : '') +
+      '. Correct the values here — saving re-runs the rule and resolves the linked ticket when it passes.</span></div>' +
+      '<div class="er-hd"><span>Row</span><span>' + esc(info.field.field) + '</span><span>Issue</span></div>' +
+      info.rows.map(function (r) {
+        return '<div class="er-row" data-er-row><span class="er-id">' + esc(r.id) + '</span>' +
+          '<input class="input" data-er="value" value="' + esc(r.value) + '" placeholder="Enter a valid ' + esc(info.field.type) + ' value">' +
+          '<span class="er-issue">' + esc(r.issue) + '</span></div>';
+      }).join('');
+  }
+  openModal({
+    title: 'Fix data · ' + esc(ds.name),
+    width: '760px',
+    body: body,
+    footer: '<button class="btn btn-ghost" data-action="modal-close">Cancel</button>' +
+      '<button class="btn btn-primary" data-action="er-submit" data-id="' + ds.id + '" data-ticket="' + esc(ticketId || '') + '">' + ic('play', 13) + ' ' + label + '</button>'
+  });
+}
+
+function applyDataFix(dsId, ticketId) {
+  var ds = getDs(dsId);
+  if (!ds) return;
+  var now = new Date().toISOString();
+  var failedRules = rulesFor(ds.id).filter(function (r) { return r.lastResult === 'Failed'; });
+  failedRules.forEach(function (r) { r.lastResult = 'Passed'; r.lastRun = now; });
+  ds.validation = 'Passed';
+  ds.status = 'online';
+  ds.lastUpdated = now;
+  ds.timeline = ds.timeline || [];
+  ds.timeline.push({ time: now, actor: 'Huaian', text: 'Flagged rows corrected in the platform — validation re-run and passed' });
+  var prevJob = latestJob(ds.id);
+  DATA.validationJobs.unshift({
+    id: nextJobId(), name: ds.name + ' · Manual re-validation', dsId: ds.id,
+    ruleCount: failedRules.length || rulesFor(ds.id).length, schedule: 'Manual trigger',
+    lastRun: now, duration: '2.1s', rowsChecked: prevJob ? prevJob.rowsChecked : 0,
+    rowsFailed: 0, result: 'Passed', passRate: 100, nextRun: null
+  });
+  var resolved = [];
+  DATA.tickets.forEach(function (t) {
+    if (t.dsId !== ds.id || t.approvalId) return;
+    if (t.status === 'Resolved' || t.status === 'Closed') return;
+    if (ticketId && t.id !== ticketId) return;
+    t.status = 'Resolved';
+    t.updatedAt = now;
+    t.resolutionNote = 'Data corrected in the platform; validation re-run passed';
+    t.timeline.push({ time: now, actor: 'System', text: 'Data corrected and validation passed — issue confirmed resolved' });
+    resolved.push(t.id);
+  });
+  closeModal();
+  if (state.route === 'dsdetail') renderDetailPage();
+  else renderDataGov();
+  refreshOpenDrawer();
+  toast(resolved.length ? 'Validation passed · ' + resolved.join(', ') + ' resolved' : 'Validation passed', 'success');
+}
+
+function retrySync(dsId) {
+  var ds = getDs(dsId);
+  if (!ds) return;
+  var now = new Date().toISOString();
+  ds.timeline = ds.timeline || [];
+  ds.status = 'initializing';
+  ds.lastUpdated = now;
+  ds.timeline.push({ time: now, actor: 'Huaian', text: 'Manual sync retry triggered' });
+  toast('Sync retry started · ' + ds.name, 'info');
+  refreshAfterDataAction(dsId);
+  setTimeout(function () { finishSyncRetry(dsId); }, 4000);
+}
+function finishSyncRetry(dsId) {
+  var ds = getDs(dsId);
+  if (!ds || ds.status !== 'initializing') return;
+  var now = new Date().toISOString();
+  var ok = !!ds.source && ds.source !== 'Not configured';
+  ds.timeline = ds.timeline || [];
+  if (ok) {
+    ds.status = 'online';
+    ds.lastUpdated = now;
+    ds.timeline.push({ time: now, actor: 'System', text: 'Sync retry succeeded — dataset is Online' });
+    var resolved = [];
+    DATA.tickets.forEach(function (t) {
+      if (t.dsId !== ds.id || t.approvalId) return;
+      if (t.status === 'Resolved' || t.status === 'Closed') return;
+      if (!/sync/i.test(t.title)) return;
+      t.status = 'Resolved';
+      t.updatedAt = now;
+      t.resolutionNote = 'Sync retry succeeded — dataset loaded';
+      t.timeline.push({ time: now, actor: 'System', text: 'Sync retry succeeded — issue confirmed resolved' });
+      resolved.push(t.id);
+    });
+    toast('Sync retry succeeded · ' + ds.name + ' is online' + (resolved.length ? ' · ' + resolved.join(', ') + ' resolved' : ''));
+  } else {
+    ds.status = 'bug';
+    ds.timeline.push({ time: now, actor: 'System', text: 'Sync retry failed — source connection unreachable' });
+    toast('Sync retry failed — check the source connection', 'error');
+  }
+  refreshAfterDataAction(dsId);
+}
+function refreshOpenDrawer() {
+  if (!state.currentTicket) return;
+  var t = DATA.tickets.find(function (x) { return x.id === state.currentTicket; });
+  if (t) refreshTicketDrawer(t.id);
+}
+function refreshAfterDataAction(dsId) {
+  if (state.route === 'dsdetail' && state.detail.dsId === dsId) renderDetailPage();
+  else if (state.route === 'datagov') renderDataGov();
+  refreshOpenDrawer();
+}
+
+/* ---- Ticket remediation advice ("How to fix") ---- */
+function ticketFixKind(t, ds) {
+  if (t.status === 'Resolved' || t.status === 'Closed') return 'done';
+  if (t.approvalId || (ds && isApprovalMode(ds))) return 'signoff';
+  if (!ds) return 'sync';
+  if (/sync/i.test(t.title)) return 'sync';
+  if (ds.validation === 'Failed' || /validation|value range|row-count/i.test(t.title)) return 'validation';
+  return 'sync';
+}
+function ticketFixSectionHTML(t, ds) {
+  if (!ds) return '';
+  var kind = ticketFixKind(t, ds);
+  if (kind === 'done') return '';
+  var srcBtn = ds.sourceUrl
+    ? '<a class="btn btn-ghost btn-sm" href="' + esc(ds.sourceUrl) + '" target="_blank" rel="noopener">' + ic('external', 13) + ' Open source</a>'
+    : '';
+  var steps, buttons;
+  if (kind === 'signoff') {
+    steps = [
+      'Chase the approvers who are still pending — or reassign anyone unavailable.',
+      'Each approver signs off inside the SLA.',
+      'When every approver signs off, validation completes and this ticket resolves.'
+    ];
+    buttons = '<button class="btn btn-primary btn-sm" data-action="remind-approvers" data-id="' + ds.id + '">' + ic('bell', 13) + ' Remind pending</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="assign-approvers" data-id="' + ds.id + '">' + ic('userCheck', 13) + ' Reassign approvers</button>';
+  } else if (kind === 'validation') {
+    steps = [
+      'Open the rows the failing rule flagged.',
+      'Correct the values in the platform — or fix them in the source sheet.',
+      'Re-run validation; a pass resolves this ticket automatically.'
+    ];
+    buttons = '<button class="btn btn-primary btn-sm" data-action="fix-data" data-id="' + ds.id + '">' + ic('edit', 13) + ' Review error rows</button>' + srcBtn;
+  } else {
+    steps = [
+      'Check the source connection in Config — a wrong URL or credential blocks the sync.',
+      'Retry the sync; the dataset goes back to Initializing.',
+      'It returns Online when the first load succeeds and this ticket resolves.'
+    ];
+    buttons = '<button class="btn btn-ghost btn-sm" data-action="open-config" data-id="' + ds.id + '">' + ic('edit', 13) + ' Open Config</button>' +
+      '<button class="btn btn-primary btn-sm" data-action="retry-sync" data-id="' + ds.id + '">' + ic('refresh', 13) + ' Retry sync</button>' + srcBtn;
+  }
+  return '<div class="drawer-section"><div class="drawer-section-title">How to fix</div>' +
+    '<div class="fix-steps">' + steps.map(function (x, i) { return '<div class="fix-step"><i>' + (i + 1) + '</i><span>' + x + '</span></div>'; }).join('') + '</div>' +
+    '<div class="fix-actions">' + buttons + '</div></div>';
 }
 
 /* ---- Validation rule modal ---- */
@@ -2899,6 +3243,20 @@ function handleAction(a) {
     case 'new-dataset': closeAddMenu(); openNewDatasetModal(); break;
     case 'new-rule': closeAddMenu(); openRuleModal(null, null); break;
     case 'assign-approvers': openAssignModal(id || null); break;
+    case 'edit-schema': openSchemaModal(id); break;
+    case 'sc-add': case 'sc-rm': case 'sc-submit': break; // handled by the schema modal
+    case 'fix-data': openErrorRowsModal(id, state.currentTicket || ''); break;
+    case 'er-submit': {
+      var erInputs = $all('[data-er="value"]');
+      var missing = erInputs.some(function (inp) { return !inp.value.trim(); });
+      if (missing) { toast('Fill in the corrected values first', 'error'); break; }
+      var tk = a.getAttribute('data-ticket') || '';
+      closeModal();
+      applyDataFix(id, tk);
+      break;
+    }
+    case 'retry-sync': retrySync(id); break;
+    case 'open-config': openDetail(id, 'config'); break;
     case 'my-approvals': openMyApprovalsModal(); break;
     case 'set-vmode': setValidationMode(id, a.getAttribute('data-mode')); break;
     case 'view-ds-approval': closeModal(); closeDrawer(); openDetail(id, 'rules'); break;
