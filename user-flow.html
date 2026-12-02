@@ -43,6 +43,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
 .lane-head{padding:14px 16px;color:#fff;background:var(--accent)}
 .lane-head .lh-title{font-size:15px;font-weight:700}
 .lane-head .lh-persona{font-size:12px;opacity:.9;margin-top:2px}
+.lh-phase{display:inline-flex;align-items:center;height:18px;padding:0 8px;margin-top:7px;border-radius:2px;background:rgba(255,255,255,.2);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .lane-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--g4);border-radius:6px;padding:12px 14px;background:var(--g1)}
 .step-num{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
@@ -82,7 +83,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
   <header class="page-head">
     <div>
       <h1>DataGov — User Flow</h1>
-      <p class="sub">Three journeys on one governed data layer: monitor health and resolve issues, find and manage a data source, or reference it directly inside an upstream app — no setup, no spreadsheet. Validation clears either by rule calculation or by assigned human sign-off.</p>
+      <p class="sub">Two live journeys on one governed data layer — Feihan monitors health and resolves issues, dataset owners register, validate and configure their sources — plus how upstream apps will reference DataGov sources in the next phase.</p>
     </div>
     <div class="head-actions">
       <a class="btn" href="architecture.html">Architecture ↗</a>
@@ -93,9 +94,9 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
   <div class="entry">
     <div>
       <div class="entry-title">Open DataGov</div>
-      <div class="entry-sub">The single horizontal module for all data used by LH Planner / LH Copilot — one page: KPI band, tickets, datasets.</div>
+      <div class="entry-sub">The single horizontal module for all data used by LH Planner / LH Copilot — one page: 4 KPI cards, tickets, datasets.</div>
     </div>
-    <span class="badge">10 data sources · 2 validation methods</span>
+    <span class="badge">10 datasets · 4 statuses · 2 validation mechanisms</span>
   </div>
 
   <div class="lanes">
@@ -104,16 +105,16 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
     <section class="lane" style="--accent:var(--info2)">
       <div class="lane-head">
         <div class="lh-title">Monitor &amp; Resolve</div>
-        <div class="lh-persona">For: Data Gov PIC</div>
+        <div class="lh-persona">For: Feihan — Data Gov PIC</div>
       </div>
       <div class="lane-body">
 
         <div class="step">
           <span class="step-num">1</span>
           <div>
-            <div class="step-title">Read the KPI cards</div>
-            <div class="step-desc">Six at-a-glance numbers on the Data Gov page, including pending sign-offs.</div>
-            <div class="tags"><span class="tag t-grey">Total</span><span class="tag t-green">Online</span><span class="tag t-grey">Offline</span><span class="tag t-red">Issues</span><span class="tag t-orange">Open Tickets</span><span class="tag t-orange">Approvals Pending</span><span class="tag t-green">Pass Rate</span></div>
+            <div class="step-title">Read the 4 KPI cards</div>
+            <div class="step-desc">Datasets, Online, Data issues (Degraded + Offline) and Open tickets — the health of the whole governed layer at a glance.</div>
+            <div class="tags"><span class="tag t-grey">Datasets</span><span class="tag t-green">Online</span><span class="tag t-red">Data issues</span><span class="tag t-orange">Open tickets</span></div>
           </div>
         </div>
 
@@ -122,9 +123,9 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
         <div class="step">
           <span class="step-num">2</span>
           <div>
-            <div class="step-title">Scan the Tickets table</div>
-            <div class="step-desc">Data issues and missed sign-off SLAs are auto-created and assigned to the owner — no manual step.</div>
-            <div class="tags"><span class="tag t-grey">ID</span><span class="tag t-grey">title</span><span class="tag t-grey">dataset</span><span class="tag t-grey">priority</span><span class="tag t-grey">assignee</span><span class="tag t-grey">status</span></div>
+            <div class="step-title">Watch the ticket list</div>
+            <div class="step-desc">Tickets are created automatically by the validation engine, the sign-off SLA monitor and failed first syncs — assigned to the dataset PIC, never raised by hand.</div>
+            <div class="tags"><span class="tag t-orange">auto-created</span><span class="tag t-orange">assigned to PIC</span><span class="tag t-red">sign-off SLA</span></div>
           </div>
         </div>
 
@@ -133,9 +134,9 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
         <div class="step">
           <span class="step-num">3</span>
           <div>
-            <div class="step-title">Review the ticket (drawer)</div>
-            <div class="step-desc">Auto-generated and assigned — open it to see info, status flow, timeline and comments.</div>
-            <div class="tags"><span class="tag t-grey">auto-generated</span><span class="tag t-grey">timeline</span><span class="tag t-grey">comments</span></div>
+            <div class="step-title">Open a ticket</div>
+            <div class="step-desc">Click a ticket to open its drawer: dataset, assignee, the sign-off it came from, status flow, timeline and comments.</div>
+            <div class="tags"><span class="tag t-blue">status flow</span><span class="tag t-grey">timeline</span><span class="tag t-grey">comments</span></div>
           </div>
         </div>
 
@@ -144,9 +145,9 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
         <div class="step">
           <span class="step-num">4</span>
           <div>
-            <div class="step-title">Advance the ticket</div>
-            <div class="step-desc">Step through the status flow — “How to fix” opens the error-rows editor or a sync retry; a passing re-validation resolves the ticket.</div>
-            <div class="tags"><span class="tag t-blue">Open</span><span class="tag t-orange">In Progress</span><span class="tag t-teal">Validating</span><span class="tag t-green">Resolved</span><span class="tag t-grey">Closed</span><span class="tag t-brand">Fix data</span><span class="tag t-brand">Retry sync</span></div>
+            <div class="step-title">Use “How to fix”</div>
+            <div class="step-desc">Each ticket type gets its own actions: correct flagged rows and re-run validation, retry the sync, or chase / reassign the approvers.</div>
+            <div class="tags"><span class="tag t-brand">Review error rows</span><span class="tag t-brand">Retry sync</span><span class="tag t-brand">Remind approvers</span></div>
           </div>
         </div>
 
@@ -155,9 +156,9 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
         <div class="step">
           <span class="step-num">5</span>
           <div>
-            <div class="step-title">KPI refreshes</div>
-            <div class="step-desc">Open Tickets count drops; health is restored on the dashboard.</div>
-            <div class="tags"><span class="tag t-green">healthy again</span></div>
+            <div class="step-title">Close the loop</div>
+            <div class="step-desc">A passing re-validation resolves the ticket; all approvers signed off completes the sign-off; the dataset returns to Online and the counts refresh.</div>
+            <div class="tags"><span class="tag t-green">Resolved</span><span class="tag t-green">Online</span><span class="tag t-grey">counts refresh</span></div>
           </div>
         </div>
 
@@ -168,16 +169,16 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
     <section class="lane" style="--accent:var(--info)">
       <div class="lane-head">
         <div class="lh-title">Find &amp; Manage a Data Source</div>
-        <div class="lh-persona">For: Data Owner</div>
+        <div class="lh-persona">For: Data Owner — dataset PIC</div>
       </div>
       <div class="lane-body">
 
         <div class="step">
           <span class="step-num">1</span>
           <div>
-            <div class="step-title">Open Data Sources</div>
-            <div class="step-desc">The governed catalog of all 10 datasets in the LH domain.</div>
-            <div class="tags"><span class="tag t-blue">type</span><span class="tag t-blue">owner</span><span class="tag t-blue">updated</span><span class="tag t-blue">freq</span><span class="tag t-blue">status</span><span class="tag t-blue">validation</span><span class="tag t-blue">apps</span></div>
+            <div class="step-title">Register a dataset</div>
+            <div class="step-desc">Name, type, owner PIC and source. Types are HIVE / API / .csv / Google Sheet; the <b>instructions</b> link explains what source to paste for each.</div>
+            <div class="tags"><span class="tag t-blue">HIVE</span><span class="tag t-blue">API</span><span class="tag t-blue">.csv</span><span class="tag t-blue">Google Sheet</span></div>
           </div>
         </div>
 
@@ -186,9 +187,9 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
         <div class="step">
           <span class="step-num">2</span>
           <div>
-            <div class="step-title">Search &amp; filter</div>
-            <div class="step-desc">Narrow the list by status, type, owner or referenced app — filtering is live.</div>
-            <div class="tags"><span class="tag t-blue">Status</span><span class="tag t-blue">Type</span><span class="tag t-blue">Owner</span><span class="tag t-blue">Referenced App</span></div>
+            <div class="step-title">Let the first sync run</div>
+            <div class="step-desc">The dataset starts as Initializing. On success it turns Online and the schema is auto-profiled (read-only); a failed first load goes Offline and raises a ticket.</div>
+            <div class="tags"><span class="tag t-blue">Initializing</span><span class="tag t-grey">auto-profiled schema</span><span class="tag t-red">Offline on failure</span></div>
           </div>
         </div>
 
@@ -197,9 +198,9 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
         <div class="step">
           <span class="step-num">3</span>
           <div>
-            <div class="step-title">Open a source detail</div>
-            <div class="step-desc">Four tabs to understand the dataset — the schema is auto-profiled by the first sync; validation can be rule-based and signed off at the same time.</div>
-            <div class="tags"><span class="tag t-blue">Overview</span><span class="tag t-blue">Validation</span><span class="tag t-blue">Run History</span><span class="tag t-blue">Config</span></div>
+            <div class="step-title">Find it in the catalog</div>
+            <div class="step-desc">Search and filter by data status and validation method. The Validation column shows the combined result plus each mechanism in use.</div>
+            <div class="tags"><span class="tag t-blue">status filter</span><span class="tag t-blue">validation filter</span><span class="tag t-grey">search</span></div>
           </div>
         </div>
 
@@ -208,9 +209,9 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
         <div class="step">
           <span class="step-num">4</span>
           <div>
-            <div class="step-title">Act on it</div>
-            <div class="step-desc">Configure metadata in Config, run a rule validation, or assign approvers with an SLA when the dataset uses human approval.</div>
-            <div class="tags"><span class="tag t-brand">Config</span><span class="tag t-brand">Run Validation</span><span class="tag t-brand">Assign approvers</span></div>
+            <div class="step-title">Validate it</div>
+            <div class="step-desc">Calculation rules and human sign-off are independent and can both be on: add rules and run validation, and assign approvers with an SLA. The dataset is validated only when every enabled check passes.</div>
+            <div class="tags"><span class="tag t-brand">By calculation</span><span class="tag t-brand">By human approval</span><span class="tag t-green">both can coexist</span></div>
           </div>
         </div>
 
@@ -220,19 +221,20 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
           <span class="step-num">5</span>
           <div>
             <div class="step-title">Configure &amp; audit</div>
-            <div class="step-desc">Change Owner PIC, frequency, SLA, retention or sensitivity — every change is logged.</div>
-            <div class="tags"><span class="tag t-orange">Owner PIC</span><span class="tag t-blue">freq</span><span class="tag t-blue">SLA</span><span class="tag t-grey">change log</span></div>
+            <div class="step-desc">Config edits owner PIC, freshness SLA, retention and sensitivity — every change is logged. HIVE / API update frequency is read-only because it comes from the upstream source.</div>
+            <div class="tags"><span class="tag t-orange">Owner PIC</span><span class="tag t-blue">Freshness SLA</span><span class="tag t-grey">read-only freq</span><span class="tag t-grey">change log</span></div>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- Lane C: Reference in Upstream App -->
+    <!-- Lane C: Reference in Upstream App (next phase) -->
     <section class="lane" style="--accent:var(--info3)">
       <div class="lane-head">
         <div class="lh-title">Reference in Upstream App</div>
         <div class="lh-persona">For: Data Consumer · LH Planner / LH Copilot / Network Toolbox</div>
+        <div class="lh-phase">Next phase</div>
       </div>
       <div class="lane-body">
 
@@ -251,7 +253,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
           <span class="step-num">2</span>
           <div>
             <div class="step-title">Add a data input</div>
-            <div class="step-desc">Sources surface directly from the DataGov catalog — no manual config or Sheet import.</div>
+            <div class="step-desc">Planned for the next phase: sources surface directly from the DataGov catalog — no manual config or Sheet import.</div>
             <div class="tags"><span class="tag t-brand">pick from catalog</span></div>
           </div>
         </div>
@@ -262,8 +264,8 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
           <span class="step-num">3</span>
           <div>
             <div class="step-title">Pick a data source</div>
-            <div class="step-desc">Check owner, freshness, status and validation before you trust it.</div>
-            <div class="tags"><span class="tag t-grey">owner</span><span class="tag t-grey">status</span><span class="tag t-green">validation</span></div>
+            <div class="step-desc">Check the dataset status, owner and the combined validation result before trusting it.</div>
+            <div class="tags"><span class="tag t-grey">owner</span><span class="tag t-grey">status</span><span class="tag t-green">validation</span><span class="tag t-grey">planned</span></div>
           </div>
         </div>
 
@@ -284,7 +286,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
           <span class="step-num">5</span>
           <div>
             <div class="step-title">Stay in sync</div>
-            <div class="step-desc">If a source breaks, the owner gets an auto-ticket and health surfaces in your app.</div>
+            <div class="step-desc">If a source breaks, the owner gets a ticket and the impact surfaces in your app.</div>
             <div class="tags"><span class="tag t-brand">auto-ticket to owner</span></div>
           </div>
         </div>
@@ -296,7 +298,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
 
   <div class="foot">
     <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-    <div><b>Auto-ticketing.</b> When a dataset is delayed or fails validation, DataGov automatically creates a ticket and assigns it to the data owner. The same rule covers human approval: if assigned approvers do not sign off inside the SLA, a ticket is raised for the dataset PIC to chase them. Users never manually turn an alert into a ticket — they just monitor and resolve.</div>
+    <div><b>Auto-ticketing, then fix it in place.</b> Validation failures, missed sign-off SLAs and failed first syncs all create a ticket assigned to the dataset PIC — nobody raises tickets by hand. Every ticket carries a <b>How to fix</b> block (correct flagged rows and re-run validation, retry the sync, or chase / reassign approvers), so the owner can repair the data where it broke; a passing re-validation resolves the ticket.</div>
   </div>
 
   <div class="statusflows">
@@ -310,19 +312,29 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
       <span class="sf-note">— Degraded = this update failed, previous version still served; Offline = 2+ versions behind; a failed first sync opens a ticket</span>
     </div>
     <div class="sf-row">
+      <span class="sf-label">Dataset validation</span>
+      <span class="tag t-grey">Not configured</span><span class="sf-sep">→</span>
+      <span class="tag t-blue">Running</span><span class="sf-sep">/</span>
+      <span class="tag t-orange">In progress</span><span class="sf-sep">→</span>
+      <span class="tag t-green">Passed</span>
+      <span class="tag t-red">Failed</span>
+      <span class="tag t-red">Rejected</span>
+      <span class="sf-note">— combined over every enabled mechanism: valid only when all pass</span>
+    </div>
+    <div class="sf-row">
       <span class="sf-label">Validation (calculation)</span>
       <span class="tag t-green">Passed</span>
       <span class="tag t-red">Failed</span>
       <span class="tag t-blue">Running</span>
       <span class="tag t-grey">Not configured</span>
-      <span class="sf-note">— the validation engine runs the rule set on every refresh</span>
+      <span class="sf-note">— the validation engine runs the rule set on every refresh; can run alongside sign-off</span>
     </div>
     <div class="sf-row">
       <span class="sf-label">Validation (human approval)</span>
       <span class="tag t-orange">In progress</span><span class="sf-sep">→</span>
       <span class="tag t-green">Approved</span>
       <span class="tag t-red">Rejected</span>
-      <span class="sf-note">— all approvers signed off → Approved; a missed SLA raises a ticket</span>
+      <span class="sf-note">— optional, works alongside rule calculation; all approvers signed off → passed; a missed SLA raises a ticket</span>
     </div>
     <div class="sf-row">
       <span class="sf-label">Ticket Status</span>
@@ -331,14 +343,14 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
       <span class="tag t-teal">Validating</span><span class="sf-sep">→</span>
       <span class="tag t-green">Resolved</span><span class="sf-sep">→</span>
       <span class="tag t-grey">Closed</span>
-      <span class="sf-note">— “Mark Resolved” triggers system validation (Validating)</span>
+      <span class="sf-note">— “Mark Resolved” triggers system validation (Validating); a passing re-validation auto-resolves validation tickets</span>
     </div>
   </div>
 
   <div class="legend">
-    <span class="lg"><span class="pdot" style="background:var(--info2)"></span> Monitor &amp; Resolve — Data Gov PIC</span>
-    <span class="lg"><span class="pdot" style="background:var(--info)"></span> Find &amp; Manage — Data Owner</span>
-    <span class="lg"><span class="pdot" style="background:var(--info3)"></span> Reference in Upstream App — Data Consumer</span>
+    <span class="lg"><span class="pdot" style="background:var(--info2)"></span> Monitor &amp; Resolve — Feihan (Data Gov PIC)</span>
+    <span class="lg"><span class="pdot" style="background:var(--info)"></span> Find &amp; Manage — Data Owner (dataset PIC)</span>
+    <span class="lg"><span class="pdot" style="background:var(--info3)"></span> Reference in Upstream App — Data Consumer · next phase</span>
     <span class="lg"><span class="pdot" style="background:var(--brand)"></span> Entry</span>
   </div>
 

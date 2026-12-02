@@ -413,13 +413,9 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .owner-cell-sm { display: flex; align-items: center; gap: 6px; font-size: 11.5px; white-space: nowrap; }
 .gov-foot { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-top: 1px solid var(--color-grey-3); font-size: 11px; color: var(--color-grey-7); flex: none; }
 
-/* Affected-dataset strip (ticket -> dataset link) */
-.affected { margin: 9px 12px 0; padding: 7px 10px; background: var(--color-brand-bg); border: 1px solid #FFD9CB; border-radius: var(--radius-md); }
-.af-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
-.af-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-brand); flex: none; }
-.af-k { font-size: 10.5px; font-weight: 600; color: var(--color-brand); font-variant-numeric: tabular-nums; }
-.af-name { font-size: 12px; font-weight: 600; color: var(--color-grey-8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.af-meta { font-size: 10.5px; color: var(--color-grey-7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* hint above the dataset table (the ticket drawer carries the dataset context) */
+.ds-hint { display: flex; align-items: center; gap: 6px; padding: 10px 14px; font-size: 11.5px; color: var(--color-grey-7); }
+.ds-hint .ico { color: var(--color-grey-5); flex: none; }
 
 /* =====================================================================
    Validation method: by calculation (rules) or by human approval (sign-off)
@@ -1800,23 +1796,6 @@ function datasetsTableHTML() {
     '</tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
-function affectedBannerHTML() {
-  var selT = null;
-  for (var i = 0; i < DATA.tickets.length; i++) if (DATA.tickets[i].id === state.selectedTicket) selT = DATA.tickets[i];
-  if (!selT) return '<div style="padding:11px 14px 0;font-size:11.5px;color:var(--color-grey-7)">Click a ticket on the left to open its detail and trace the dataset it affects.</div>';
-  var d = getDs(selT.dsId);
-  if (!d) return '';
-  return '<div class="affected">' +
-    '<div class="af-row"><span class="af-dot"></span>' +
-    '<span class="af-k">' + esc(selT.id) + '</span>' +
-    '<span class="af-name">' + esc(d.name) + '</span>' + statusBadge(d.status, true) + tinyBadge(VALID, d.validation) +
-    '<span class="af-meta">' + esc(d.owner.name) + ' · ' + esc(d.freq) + ' · ' + fmtNum(d.usage) + ' uses</span>' +
-    '<span style="flex:1"></span>' +
-    '<button class="link" style="font-size:11.5px" data-action="view-ds" data-id="' + d.id + '">Open dataset →</button>' +
-    '<button class="link" style="font-size:11.5px" data-action="open-ticket" data-id="' + selT.id + '">Ticket</button>' +
-    '</div></div>';
-}
-
 function datasetsPanelHTML() {
   var statusOpts = [{ v: '', l: 'All status' }, { v: 'initializing', l: 'Initializing' }, { v: 'online', l: 'Online' },
     { v: 'degraded', l: 'Degraded' }, { v: 'offline', l: 'Offline' }];
@@ -1838,15 +1817,13 @@ function datasetsPanelHTML() {
       '</div>' +
     '</div>' +
     '</div>' +
-    '<div id="ds-affected-region">' + affectedBannerHTML() + '</div>' +
+    '<div class="ds-hint">' + ic('ticket', 12) + ' Open a ticket on the left to see its detail — the dataset it affects is highlighted in the table.</div>' +
     '<div class="panel-body"><div id="ds-table-region">' + datasetsTableHTML() + '</div></div>';
 }
 
 function refreshTicketPanels() {
   var tp = $('#tickets-panel');
   if (tp) tp.innerHTML = ticketsPanelHTML();
-  var af = $('#ds-affected-region');
-  if (af) af.innerHTML = affectedBannerHTML();
   var tr = $('#ds-table-region');
   if (tr) tr.innerHTML = datasetsTableHTML();
 }
@@ -2388,6 +2365,10 @@ function drawerHTML(t) {
     '<div class="drawer-section"><div class="drawer-section-title">Basic Info</div>' +
     '<div class="info-row"><span class="k">Dataset</span><span class="v">' + esc(ds ? ds.name : t.dsId) + ' (' + esc(t.dsId) + ')' +
       ' <button class="link" style="font-size:12.5px;margin-left:4px" data-action="view-ds" data-id="' + esc(t.dsId) + '">Open dataset →</button></span></div>' +
+    (ds ? '<div class="info-row"><span class="k">Dataset status</span><span class="v">' + statusBadge(ds.status, true) + ' ' + tinyBadge(VALID, ds.validation) +
+        (hasSignoff(ds) ? ' <span class="cell-muted" style="font-size:11px">· sign-off ' + approvalCounts(approvalOf(ds)).approved + '/' + approvalCounts(approvalOf(ds)).total + '</span>' : '') + '</span></div>' +
+      '<div class="info-row"><span class="k">Update frequency</span><span class="v">' + esc(ds.freq) + '</span></div>' +
+      '<div class="info-row"><span class="k">Usage</span><span class="v">' + fmtNum(ds.usage) + ' uses by consuming modules</span></div>' : '') +
     '<div class="info-row"><span class="k">Assignee</span><span class="v">' + personChip(t.assignee) + '</span></div>' +
     '<div class="info-row"><span class="k">Creator</span><span class="v">' + esc(t.creator) + '</span></div>' +
     '<div class="info-row"><span class="k">Created At</span><span class="v">' + esc(fmtAbs(t.createdAt)) + '</span></div>' +
