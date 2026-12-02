@@ -123,7 +123,10 @@ input, select, textarea { font-family: inherit; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px;
   position: sticky; top: 0; z-index: 50;
 }
+.topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .topbar-right { display: flex; align-items: center; gap: 10px; }
+body.sidebar-hidden .sidebar { display: none; }
+body.sidebar-hidden .main { margin-left: 0; }
 .user-pill { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 4px 6px; border-radius: var(--radius-md); }
 .user-pill:hover { background: rgba(0,0,0,0.04); }
 .topbar-link { display: inline-flex; align-items: center; gap: 5px; color: var(--color-grey-7); font-size: 12.5px; text-decoration: none; padding: 5px 8px; border-radius: var(--radius-md); white-space: nowrap; }
@@ -134,7 +137,6 @@ input, select, textarea { font-family: inherit; }
 }
 .demo-chip::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--color-brand); }
 .user-name { font-size: 13px; }
-.lv-badge { display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: 8px; background: var(--color-brand); color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .2px; }
 .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 13px; flex-wrap: wrap; color: var(--color-grey-7); }
 .breadcrumb .sep { color: var(--color-grey-5); }
 .bc-link { color: var(--color-grey-7); cursor: pointer; border: none; background: none; font-size: 13px; padding: 0; display: inline-flex; align-items: center; gap: 4px; }
@@ -336,7 +338,7 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .btn-sm { height: 26px; padding: 0 10px; font-size: 12px; border-radius: var(--radius-md); }
 .input-sm { height: 26px; font-size: 11.5px; padding: 0 8px; }
 
-.kpi-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
 .kpi-card {
   position: relative; background: #fff; border: 1px solid var(--color-grey-4);
   border-radius: var(--radius-md); padding: 13px 15px; overflow: hidden; min-width: 0;
@@ -441,6 +443,13 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .fix-step { display: flex; gap: 8px; padding: 2px 0; font-size: 12.5px; color: var(--color-grey-8); line-height: 1.55; }
 .fix-step i { font-style: normal; font-weight: 700; font-size: 11px; color: var(--color-grey-6); flex: none; width: 13px; }
 .fix-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* instructions modal */
+.ins-item { padding: 11px 0; border-bottom: 1px solid var(--color-grey-3); }
+.ins-item:last-child { border-bottom: 0; }
+.ins-type { font-size: 12.5px; font-weight: 600; color: var(--color-grey-8); }
+.ins-desc { font-size: 12px; color: var(--color-grey-7); margin-top: 3px; line-height: 1.6; }
+.ins-desc code { font-size: 11px; background: var(--color-grey-2); padding: 1px 4px; border-radius: 2px; }
 
 /* error rows editor */
 .er-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) 186px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--color-grey-3); }
@@ -563,6 +572,8 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .apv-pick label:hover { background: var(--color-grey-1); }
 .apv-pick .avatar { pointer-events: none; }
 .apv-pick input { accent-color: var(--color-brand); }
+.task-sec-t { display: flex; align-items: center; gap: 8px; padding: 2px 2px 6px; font-size: 12px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; color: var(--color-grey-7); }
+.task-sec-d { font-size: 10.5px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--color-grey-6); }
 .myapr-row { display: flex; align-items: center; gap: 10px; padding: 12px 2px; border-bottom: 1px solid var(--color-grey-3); }
 .myapr-row:last-child { border-bottom: 0; }
 .btn .cnt {
@@ -570,6 +581,9 @@ table.data-table { width: 100%; border-collapse: collapse; }
   padding: 0 4px; margin-left: 2px; border-radius: 8px; background: var(--color-brand); color: #fff;
   font-size: 9.5px; font-weight: 700;
 }
+.btn-primary .cnt { background: #fff; color: var(--color-brand); }
+.btn-tasks { height: 36px; padding: 0 18px; font-size: 14px; font-weight: 600; box-shadow: 0 2px 6px rgba(238,77,45,.28); }
+.btn-tasks .ico { margin-right: 2px; }
 @media (max-width: 640px) { .apv-pick { grid-template-columns: 1fr; } }
 
 /* =====================================================================
@@ -710,7 +724,7 @@ table.data-table { width: 100%; border-collapse: collapse; }
   .gov-grid { grid-template-columns: 340px minmax(0, 1fr); }
 }
 @media (max-width: 1280px) {
-  .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gov-grid { grid-template-columns: 320px minmax(0, 1fr); }
 }
 @media (max-width: 1100px) {
@@ -734,14 +748,16 @@ table.data-table { width: 100%; border-collapse: collapse; }
 
 <div class="main">
   <header class="topbar">
-    <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb"></nav>
+    <div class="topbar-left">
+      <button class="icon-btn" id="sidebar-toggle" data-action="toggle-sidebar" title="Hide sidebar" aria-label="Hide sidebar" aria-expanded="true"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb"></nav>
+    </div>
     <div class="topbar-right">
       <span id="topbar-extra" style="display:flex;align-items:center;gap:2px"></span>
       <span class="demo-chip">Demo</span>
       <div class="user-pill">
         <span class="avatar" style="width:28px;height:28px;line-height:28px;background:#8B4A2B">H</span>
         <span class="user-name">Huaian</span>
-        <span class="lv-badge">Lv4</span>
       </div>
     </div>
   </header>
@@ -794,6 +810,7 @@ var ICON = {
   clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
   user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  menu: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
   refresh: '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
   external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
   userCheck: '<path d="M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="16.5 11.5 18.5 13.5 22 10"/>',
@@ -967,7 +984,7 @@ function findPerson(name) {
 var DATA = {
   dataSources: [
     {
-      id: 'ds_lh_001', name: 'Linehaul Network Routes', enName: 'lh_network_routes', type: 'DB',
+      id: 'ds_lh_001', name: 'Linehaul Network Routes', enName: 'lh_network_routes', type: 'HIVE',
       source: 'PostgreSQL · jkt-db-prd.lh-routing / table lh_network_routes',
       owner: { name: 'Lena Wang', color: '#EE4D2D' },
       lastUpdated: ISO(2), freq: 'Every 5 min', status: 'online', validation: 'Passed', usage: 1284500,
@@ -999,7 +1016,7 @@ var DATA = {
       description: 'Time-phased capacity of each sortation center, used for network planning and capacity validation.'
     },
     {
-      id: 'ds_lh_003', name: 'Fleet Master Data', enName: 'lh_vehicle_fleet', type: 'DB',
+      id: 'ds_lh_003', name: 'Fleet Master Data', enName: 'lh_vehicle_fleet', type: 'HIVE',
       source: 'MySQL · sg-db.lh_fleet / table lh_vehicle_fleet',
       owner: { name: 'Ayu Putri', color: '#1BAF9D' },
       lastUpdated: ISO(18), freq: 'Daily', status: 'online', validation: 'Running', usage: 234500,
@@ -1015,7 +1032,7 @@ var DATA = {
       description: 'Linehaul vehicles and own-fleet master data.'
     },
     {
-      id: 'ds_lh_004', name: 'Volume Forecast', enName: 'shipment_volume_forecast', type: 'DB',
+      id: 'ds_lh_004', name: 'Volume Forecast', enName: 'shipment_volume_forecast', type: 'HIVE',
       source: 'Hive · datasuite.shipment_volume_forecast',
       owner: { name: 'Marcus Tan', color: '#7C5BD6' },
       lastUpdated: ISO(42), freq: 'Hourly', status: 'degraded', validation: 'Failed', usage: 1520000,
@@ -1078,7 +1095,7 @@ var DATA = {
       description: 'Route transport cost and fuel surcharge master data.'
     },
     {
-      id: 'ds_lh_008', name: 'Customer SLA Master', enName: 'customer_sla_master', type: 'DB',
+      id: 'ds_lh_008', name: 'Customer SLA Master', enName: 'customer_sla_master', type: 'HIVE',
       source: 'MySQL · sg-db.customer / table customer_sla_master',
       owner: { name: 'Sofia Lim', color: '#B78B2E' },
       lastUpdated: ISO(12), freq: 'Hourly', status: 'online', validation: 'Passed', usage: 732100,
@@ -1234,20 +1251,16 @@ var DATA = {
 };
 
 /* =====================================================================
-   Validation method + human-approval sign-off requests
-   'Calculation'    = the validation engine runs the rule set on each refresh
-   'Human approval' = the Data PIC assigns approvers; validation completes
-                      only when every approver signs off inside the SLA, and a
-                      missed SLA raises a ticket assigned to the dataset PIC.
+   Two independent validation mechanisms, both can be used on one dataset:
+   - rule calculation: the validation engine runs the rule set on each refresh
+   - human sign-off:   assigned approvers must sign off inside an SLA; a
+                       missed SLA raises a ticket assigned to the dataset PIC
+   A dataset is validated only when every mechanism it uses has passed.
    ===================================================================== */
-DATA.dataSources.forEach(function (d) { if (!d.validationMode) d.validationMode = 'Calculation'; });
-
 function seedApproval(dsId, a) {
   var ds = getDs(dsId);
   if (!ds) return;
-  ds.validationMode = 'Human approval';
   ds.approval = a;
-  ds.validation = a.status === 'Completed' ? 'Approved' : (a.status === 'Rejected' ? 'Rejected' : 'In progress');
 }
 
 /* completed sign-off — every approver signed off inside the SLA */
@@ -1286,9 +1299,6 @@ seedApproval('ds_lh_007', {
   ]
 });
 
-/* human approval selected, but no approver assigned yet */
-getDs('ds_lh_010').validationMode = 'Human approval';
-
 /* Where "Open source" in the dataset overview points to. Illustrative links only —
    this demo has no live connection to any of them. */
 var SOURCE_LINKS = {
@@ -1306,9 +1316,12 @@ var SOURCE_LINKS = {
 DATA.dataSources.forEach(function (d) { if (!d.sourceUrl && SOURCE_LINKS[d.id]) d.sourceUrl = SOURCE_LINKS[d.id]; });
 
 /* Types offered when registering a dataset; short forms keep the catalog table narrow. */
-var DS_TYPES = ['DB', 'API', '.csv', 'Google Sheet', 'Others'];
+var DS_TYPES = ['HIVE', 'API', '.csv', 'Google Sheet'];
 var DS_TYPE_SHORT = { '.csv': 'CSV', 'Google Sheet': 'Sheet' };
 function typeShort(t) { return DS_TYPE_SHORT[t] || t; }
+/* HIVE / API frequency is defined by the upstream source, so it cannot be edited. */
+function freqLockedForType(t) { return t === 'HIVE' || t === 'API'; }
+function freqDefaultForType(t) { return t === 'API' ? 'Hourly' : (t === 'HIVE' ? 'Daily' : 'Weekly'); }
 
 /* =====================================================================
    3. Runtime state
@@ -1333,6 +1346,7 @@ function moduleByKey(k) {
 var state = {
   route: 'datagov',
   navOpen: true,
+  sidebarOpen: true,
   dsSearch: '',
   dsStatus: '',
   dsValid: '',
@@ -1387,9 +1401,46 @@ function nextApprovalId() {
   return 'APR-' + (max + 1);
 }
 
-/* ---- Validation mode / human approval helpers ---- */
-function isApprovalMode(ds) { return !!ds && ds.validationMode === 'Human approval'; }
+/* ---- Validation: calculation + sign-off are independent and can coexist ---- */
+function hasSignoff(ds) { return !!(ds && ds.approval); }
 function approvalOf(ds) { return ds && ds.approval ? ds.approval : null; }
+function calcStatus(ds) {
+  var rules = rulesFor(ds.id).filter(function (r) { return r.enabled; });
+  var job = latestJob(ds.id);
+  if (job && job.result === 'Running') return 'Running';
+  if (!rules.length) return 'Not configured';
+  if (rules.some(function (r) { return r.lastResult === 'Failed'; })) return 'Failed';
+  if (rules.every(function (r) { return r.lastResult === 'Passed'; })) return 'Passed';
+  return 'Not configured';
+}
+function signoffStatus(ds) {
+  var a = approvalOf(ds);
+  if (!a) return 'Not configured';
+  if (a.status === 'Completed') return 'Passed';
+  if (a.status === 'Rejected') return 'Rejected';
+  return 'In progress';
+}
+function signoffLabel(ds) {
+  var st = signoffStatus(ds);
+  return st === 'Passed' ? 'Approved' : st;
+}
+var SO_STATUS = {
+  'Not configured': { label: 'Not configured', cls: 'b-neutral' },
+  'In progress': { label: 'In progress', cls: 'b-info2' },
+  'Passed': { label: 'Approved', cls: 'b-success' },
+  'Rejected': { label: 'Rejected', cls: 'b-error' }
+};
+function validationStatus(ds) {
+  var c = calcStatus(ds), so = signoffStatus(ds);
+  if (c === 'Failed') return 'Failed';
+  if (so === 'Rejected') return 'Rejected';
+  if (so === 'In progress') return 'In progress';
+  if (c === 'Running') return 'Running';
+  if (c === 'Passed' || so === 'Passed') return 'Passed';
+  return 'Not configured';
+}
+/* cached on the record for the table / filters / lifecycle */
+function syncDsValidation(ds) { if (ds) ds.validation = validationStatus(ds); }
 function approvalInProgress(a) { return !!a && a.status === 'In progress'; }
 function approvalCounts(a) {
   var c = { total: 0, approved: 0, rejected: 0, pending: 0 };
@@ -1421,18 +1472,25 @@ function myPendingApprovals() {
   var out = [];
   DATA.dataSources.forEach(function (d) {
     var a = approvalOf(d);
-    if (!isApprovalMode(d) || !approvalInProgress(a)) return;
+    if (!approvalInProgress(a)) return;
     a.approvers.forEach(function (x) {
       if (x.name === 'Huaian' && x.status === 'Pending') out.push({ ds: d, approval: a, approver: x });
     });
   });
   return out;
 }
+function myOpenTickets() {
+  return DATA.tickets.filter(function (t) {
+    if (t.status === 'Resolved' || t.status === 'Closed') return false;
+    return t.assignee === 'Huaian' || t.creator === 'Huaian';
+  });
+}
+function myTaskCount() { return myPendingApprovals().length + myOpenTickets().length; }
 function pendingSignoffStats() {
   var s = { pending: 0, datasets: 0, overdue: 0 };
   DATA.dataSources.forEach(function (d) {
     var a = approvalOf(d);
-    if (!isApprovalMode(d) || !approvalInProgress(a)) return;
+    if (!approvalInProgress(a)) return;
     s.datasets++;
     s.pending += pendingApprovers(a).length;
     if (isApprovalOverdue(a)) s.overdue++;
@@ -1464,7 +1522,7 @@ function approvalTimelineHTML(a) {
 function ensureApprovalTickets() {
   DATA.dataSources.forEach(function (d) {
     var a = approvalOf(d);
-    if (!isApprovalMode(d) || !isApprovalOverdue(a) || a.ticketId) return;
+    if (!isApprovalOverdue(a) || a.ticketId) return;
     var now = new Date().toISOString();
     var pend = pendingApprovers(a);
     var t = {
@@ -1511,7 +1569,7 @@ function renderSidebar() {
   h += '</div>';
 
   h += '<div class="sb-foot">' + avatar('Huaian', '#8B4A2B', 28) +
-    '<div><div class="sb-foot-name">Huaian</div><div class="sb-foot-meta">Admin · Lv4</div></div></div>';
+    '<div><div class="sb-foot-name">Huaian</div><div class="sb-foot-meta">Admin</div></div></div>';
   $('#sidebar').innerHTML = h;
 }
 
@@ -1557,10 +1615,21 @@ function navigate(route) {
 /* =====================================================================
    6. Render entry
    ===================================================================== */
+function applyShell() {
+  var main = $('.main'), btn = $('#sidebar-toggle');
+  document.body.classList.toggle('sidebar-hidden', !state.sidebarOpen);
+  if (btn) {
+    btn.setAttribute('title', state.sidebarOpen ? 'Hide sidebar' : 'Show sidebar');
+    btn.setAttribute('aria-label', state.sidebarOpen ? 'Hide sidebar' : 'Show sidebar');
+    btn.setAttribute('aria-expanded', String(state.sidebarOpen));
+  }
+}
+
 function render() {
   renderSidebar();
   renderBreadcrumb();
   renderTopbarExtra();
+  applyShell();
   closeDrawer();
   var r = state.route;
   if (r === 'lh-copilot') renderCopilot();
@@ -1608,30 +1677,23 @@ function renderDataGov() {
   var attention = degraded + offline;
   var initializing = ds.filter(function (d) { return d.status === 'initializing'; }).length;
   var openTickets = DATA.tickets.filter(function (t) { return t.status === 'Open' || t.status === 'In Progress' || t.status === 'Validating'; }).length;
-  var done = DATA.validationJobs.filter(function (j) { return j.result !== 'Running'; });
-  var pass = done.filter(function (j) { return j.result === 'Passed'; }).length;
-  var passRate = done.length ? Math.round(pass / done.length * 100) : 0;
-
   var appSet = {};
   ds.forEach(function (d) { (d.apps || []).forEach(function (a) { appSet[a] = 1; }); });
   var appCount = Object.keys(appSet).length;
-  var signoff = pendingSignoffStats();
-  var myTodo = myPendingApprovals().length;
+  var todo = myTaskCount();
   var kpis = [
     { label: 'Datasets', value: ds.length, unit: 'tracked', chip: ['All sources', 'st-neutral'], sub: 'Consumed by ' + appCount + ' upstream middle-mile products' + (initializing ? ' · ' + initializing + ' initializing' : '') },
     { label: 'Online', value: online, chip: ['Healthy', 'st-ok'], sub: Math.round(online / ds.length * 100) + '% refreshing on time · ' + offline + ' offline', accent: 'var(--color-success)' },
     { label: 'Data issues', value: attention, chip: ['Degraded / Offline', 'st-bad'], sub: degraded + ' degraded (previous version) · ' + offline + ' offline (2+ versions behind)', accent: 'var(--color-error)' },
-    { label: 'Approvals pending', value: signoff.pending, unit: 'sign-offs', chip: ['SLA watch', 'st-warn'], sub: 'Awaiting ' + signoff.datasets + ' dataset(s) · ' + signoff.overdue + ' overdue', accent: 'var(--color-info2)' },
-    { label: 'Open tickets', value: openTickets, chip: ['Auto-assigned', 'st-warn'], sub: 'Raised by the validation engine and the sign-off SLA monitor', accent: 'var(--color-info2)' },
-    { label: 'Validation pass rate', value: passRate + '%', chip: ['Today', 'st-ok'], sub: 'Passed ' + pass + ' / ' + done.length + ' scheduled rule runs today', accent: 'var(--color-success)' }
+    { label: 'Open tickets', value: openTickets, chip: ['Auto-assigned', 'st-warn'], sub: 'Raised by the validation engine and the sign-off SLA monitor', accent: 'var(--color-info2)' }
   ];
 
   $('#content').innerHTML =
     '<div class="ph">' +
-      '<div><div class="ph-title">Data Governance</div>' +
-      '<div class="ph-desc">One control plane for every dataset the middle-mile products consume — status, owner PIC, validation results and the tickets raised when data breaks an upstream product. Validation clears either <b>by calculation</b> (rule runs) or <b>by human approval</b> (assigned sign-offs). Select a ticket to trace the dataset behind it.</div></div>' +
+      '<div><div class="ph-title">Data Governance</div></div>' +
       '<div class="ph-actions">' +
-        '<button class="btn btn-ghost" data-action="my-approvals">' + ic('userCheck', 14) + ' My approvals' + (myTodo ? '<span class="cnt">' + myTodo + '</span>' : '') + '</button>' +
+        '<button class="btn btn-primary btn-tasks" data-action="my-tasks" title="Approvals waiting for you and tickets assigned to you">' +
+          ic('checkCircle', 15) + ' My tasks' + (todo ? '<span class="cnt">' + todo + '</span>' : '') + '</button>' +
       '</div>' +
     '</div>' +
     '<div class="kpi-row">' + kpis.map(kpiCard).join('') + '</div>' +
@@ -1678,36 +1740,33 @@ function ticketsPanelHTML() {
 }
 
 /* ---- Datasets panel (right) ---- */
-/* Validation cell in the dataset table: result badge + how it was validated. */
+/* Validation cell: combined result + one line per mechanism the dataset uses. */
 function validationCellHTML(d) {
+  var rules = rulesFor(d.id);
+  var enabled = rules.filter(function (r) { return r.enabled; }).length;
   var a = approvalOf(d);
-  if (!isApprovalMode(d)) {
-    var n = rulesFor(d.id).filter(function (r) { return r.enabled; }).length;
-    return '<div class="vcell">' + tinyBadge(VALID, d.validation) +
-      '<span class="vmode">' + ic('shield', 10) + 'Calc · ' + n + ' rule' + (n === 1 ? '' : 's') + '</span></div>';
+  var lines = [];
+  if (rules.length) {
+    lines.push('<span class="vmode">' + ic('shield', 10) + 'Calc · ' + enabled + ' rule' + (enabled === 1 ? '' : 's') +
+      (calcStatus(d) === 'Failed' ? ' · failing' : '') + '</span>');
   }
-  if (!a) {
-    return '<div class="vcell">' + tinyBadge(VALID, d.validation) +
-      '<span class="vmode">' + ic('userCheck', 10) + 'Sign-off · none yet</span></div>';
+  if (a) {
+    var c = approvalCounts(a);
+    var over = isApprovalOverdue(a);
+    var label = over ? 'SLA missed' : 'Sign-off · ' + c.approved + '/' + c.total;
+    lines.push('<span class="vmode' + (over ? ' bad' : (a.status === 'Completed' ? ' ok' : '')) + '"' +
+      (over ? ' title="' + c.pending + ' approver(s) still pending past the SLA — ticket ' + esc(a.ticketId || 'raised') + '"' : '') + '>' +
+      ic(over ? 'warn' : 'userCheck', 10) + label + '</span>');
   }
-  var c = approvalCounts(a);
-  var over = isApprovalOverdue(a);
-  var label;
-  if (over) label = 'SLA missed';
-  else if (a.status === 'Completed') label = 'Sign-off · ' + c.approved + '/' + c.total;
-  else if (a.status === 'Rejected') label = 'Sign-off · rejected';
-  else label = 'Sign-off · ' + c.approved + '/' + c.total;
-  return '<div class="vcell">' + tinyBadge(VALID, d.validation) +
-    '<span class="vmode' + (over ? ' bad' : (a.status === 'Completed' ? ' ok' : '')) + '"' +
-    (over ? ' title="' + c.pending + ' approver(s) still pending past the SLA — ticket ' + esc(a.ticketId || 'raised') + '"' : '') + '>' +
-    ic(over ? 'warn' : 'userCheck', 10) + label + '</span></div>';
+  if (!lines.length) lines.push('<span class="vmode">' + ic('alert', 10) + 'Nothing configured</span>');
+  return '<div class="vcell">' + tinyBadge(VALID, d.validation) + lines.join('') + '</div>';
 }
 
 function matchValidFilter(d, v) {
   if (!v) return true;
-  if (v === 'calc') return !isApprovalMode(d);
-  if (v === 'approval') return isApprovalMode(d);
-  if (v === 'awaiting') return isApprovalMode(d) && approvalInProgress(approvalOf(d));
+  if (v === 'calc') return rulesFor(d.id).length > 0;
+  if (v === 'approval') return hasSignoff(d);
+  if (v === 'awaiting') return approvalInProgress(approvalOf(d));
   if (v === 'overdue') return isApprovalOverdue(approvalOf(d));
   return true;
 }
@@ -1956,19 +2015,18 @@ function renderDetailPage() {
   if (ds.status === 'offline' || ds.status === 'degraded') {
     actions += '<button class="btn btn-ghost" data-action="retry-sync" data-id="' + ds.id + '">' + ic('refresh', 14) + ' Retry sync</button>';
   }
-  if (!isApprovalMode(ds) && ds.validation === 'Failed') {
+  if (calcStatus(ds) === 'Failed') {
     actions += '<button class="btn btn-ghost" data-action="fix-data" data-id="' + ds.id + '">' + ic('edit', 14) + ' Review errors</button>';
   }
-  if (isApprovalMode(ds)) {
-    if (a && a.status === 'In progress') {
-      actions += '<button class="btn btn-ghost" data-action="remind-approvers" data-id="' + ds.id + '">' + ic('bell', 14) + ' Remind approvers</button>';
-    } else if (a) {
-      actions += '<button class="btn btn-ghost" data-action="assign-approvers" data-id="' + ds.id + '">' + ic('userCheck', 14) + ' ' +
-        (a.status === 'Completed' ? 'Re-request sign-off' : 'Re-assign approvers') + '</button>';
-    } else if (tab !== 'rules') {
-      actions += '<button class="btn btn-primary" data-action="assign-approvers" data-id="' + ds.id + '">' + ic('userCheck', 14) + ' Assign approvers</button>';
-    }
-  } else {
+  if (a && a.status === 'In progress') {
+    actions += '<button class="btn btn-ghost" data-action="remind-approvers" data-id="' + ds.id + '">' + ic('bell', 14) + ' Remind approvers</button>';
+  } else if (a) {
+    actions += '<button class="btn btn-ghost" data-action="assign-approvers" data-id="' + ds.id + '">' + ic('userCheck', 14) + ' ' +
+      (a.status === 'Completed' ? 'Re-request sign-off' : 'Re-assign approvers') + '</button>';
+  } else if (tab !== 'rules') {
+    actions += '<button class="btn btn-ghost" data-action="assign-approvers" data-id="' + ds.id + '">' + ic('userCheck', 14) + ' Assign approvers</button>';
+  }
+  if (rulesFor(ds.id).length) {
     actions += '<button class="btn btn-primary" data-action="run-validation" data-id="' + ds.id + '"' +
       (ds.status === 'initializing' ? ' disabled title="Waiting for the initial sync to finish"' : '') + '>' + ic('play', 14) + ' Run Validation</button>';
   }
@@ -1979,7 +2037,7 @@ function renderDetailPage() {
     '<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">' +
     '<div>' +
     '<div class="detail-title-row"><span class="detail-name">' + esc(ds.name) + '</span>' + statusBadge(ds.status) + typeTag(ds.type) +
-      (isApprovalMode(ds) ? '<span class="tag-type">' + ic('userCheck', 12) + ' Human approval</span>' : '') + appTags(ds.apps) + '</div>' +
+      (hasSignoff(ds) ? '<span class="tag-type">' + ic('userCheck', 12) + ' Sign-off</span>' : '') + appTags(ds.apps) + '</div>' +
     '<div class="detail-desc">' + esc(ds.id) + ' · ' + esc(ds.enName) + ' — ' + esc(ds.description) + '</div>' +
     '</div>' +
     '<div class="detail-actions">' + actions + '</div>' +
@@ -1997,6 +2055,18 @@ function renderDetailPage() {
 
   $('#content').innerHTML = header +
     (ds.status === 'initializing' ? syncBannerHTML(ds) : '') + tabBar + body;
+  if (tab === 'config') applyConfigFreqLock(ds);
+}
+
+function applyConfigFreqLock(ds) {
+  var typeEl = $('#cfg-type'), sel = $('#cfg-freq'), hint = $('#cfg-freq-hint');
+  if (!typeEl || !sel) return;
+  var locked = freqLockedForType(typeEl.value);
+  if (locked) sel.value = freqDefaultForType(typeEl.value);
+  sel.disabled = locked;
+  if (hint) hint.innerHTML = locked
+    ? 'Set by the upstream source — not editable for ' + (typeEl.value === 'HIVE' ? 'HIVE tables' : 'APIs') + '.'
+    : 'How often the source is refreshed.';
 }
 
 function syncBannerHTML(ds) {
@@ -2007,9 +2077,12 @@ function syncBannerHTML(ds) {
 function detailOverviewHTML(ds) {
   var meta = [
     ['Owner PIC', personChip(ds.owner.name)],
-    ['Validation method', isApprovalMode(ds)
-      ? ic('userCheck', 13) + ' Human approval — assigned approvers sign off'
-      : ic('shield', 13) + ' Calculation — the validation engine runs the rules'],
+    ['Calculation validation', rulesFor(ds.id).length
+      ? ic('shield', 13) + ' ' + rulesFor(ds.id).length + ' rule(s) · ' + esc(calcStatus(ds))
+      : ic('shield', 13) + ' No rules configured'],
+    ['Sign-off validation', hasSignoff(ds)
+      ? ic('userCheck', 13) + ' ' + approvalCounts(approvalOf(ds)).approved + ' of ' + approvalCounts(approvalOf(ds)).total + ' signed · ' + esc(signoffLabel(ds))
+      : ic('userCheck', 13) + ' No sign-off requested'],
     ['Source Connection', sourceLinkHTML(ds)],
     ['Last Updated', esc(timeAgo(ds.lastUpdated)) + ' · ' + esc(fmtAbs(ds.lastUpdated))],
     ['Update Frequency', esc(ds.freq) + ' <span class="cell-muted" style="font-size:11px">· how often the source refreshes</span>'],
@@ -2044,43 +2117,51 @@ function detailOverviewHTML(ds) {
 }
 
 function detailValidationHTML(ds) {
-  var approval = isApprovalMode(ds);
-  var a = approvalOf(ds);
-  var desc = approval
-    ? 'Sign-off replaces the rule run: the assigned approvers must approve and the request must clear inside its SLA. A missed SLA raises a ticket to chase the pending approvers.'
-    : 'The validation engine runs the rule set below on every refresh; a failed rule blocks the release.';
-  var bar = '<div class="card valmode">' +
-    '<div><div class="valmode-t">Validation method</div><div class="valmode-d">' + desc + '</div></div>' +
-    '<div class="seg" role="group" aria-label="Validation method">' +
-      '<button class="seg-item' + (approval ? '' : ' active') + '" data-action="set-vmode" data-id="' + ds.id + '" data-mode="Calculation">' + ic('shield', 14) + 'By calculation</button>' +
-      '<button class="seg-item' + (approval ? ' active' : '') + '" data-action="set-vmode" data-id="' + ds.id + '" data-mode="Human approval">' + ic('userCheck', 14) + 'By human approval</button>' +
+  return calcSectionHTML(ds) + approvalCardHTML(ds);
+}
+
+/* Calculation validation: its own section so it can coexist with sign-off. */
+function calcSectionHTML(ds) {
+  var list = rulesFor(ds.id);
+  var st = calcStatus(ds);
+  var failed = list.filter(function (r) { return r.lastResult === 'Failed'; });
+  var head = '<div class="apv-head">' +
+    '<div style="min-width:0">' +
+      '<div class="apv-title">By calculation ' + tinyBadge(VALID, st) +
+        '<span class="apv-sla">' + list.length + ' rule' + (list.length === 1 ? '' : 's') + '</span></div>' +
+      '<div class="apv-meta">The validation engine runs this rule set on every refresh — used on its own, or together with sign-off below.</div>' +
+    '</div>' +
+    '<div class="apv-actions">' +
+      '<button class="btn btn-ghost btn-sm" data-action="open-add-rule" data-ds="' + ds.id + '">' + ic('plus', 13) + ' Add rule</button>' +
+      (list.length ? '<button class="btn btn-primary btn-sm" data-action="run-validation" data-id="' + ds.id + '"' +
+        (ds.status === 'initializing' ? ' disabled title="Waiting for the initial sync to finish"' : '') + '>' + ic('play', 13) + ' Run validation</button>' : '') +
     '</div></div>';
-  var failedBanner = '';
-  if (!approval && ds.validation === 'Failed') {
-    var failedRules = rulesFor(ds.id).filter(function (r) { return r.lastResult === 'Failed'; });
-    failedBanner = '<div class="val-fail">' + ic('alert', 15) +
-      '<span><b>Latest run failed</b> — ' + failedRules.length + ' rule(s) failing, so the release is blocked. Fix the flagged rows in the platform or correct the source, then re-run validation.</span>' +
+  var banner = '';
+  if (st === 'Failed') {
+    banner = '<div class="val-fail" style="margin:14px 18px 0">' + ic('alert', 15) +
+      '<span><b>Latest run failed</b> — ' + failed.length + ' rule(s) failing. Fix the flagged rows in the platform or correct the source, then re-run validation.</span>' +
       '<div class="vf-actions">' +
         '<button class="btn btn-primary btn-sm" data-action="fix-data" data-id="' + ds.id + '">' + ic('edit', 13) + ' Review error rows</button>' +
         (ds.sourceUrl ? '<a class="btn btn-ghost btn-sm" href="' + esc(ds.sourceUrl) + '" target="_blank" rel="noopener">' + ic('external', 13) + ' Open source</a>' : '') +
       '</div></div>';
   }
-  return bar + failedBanner + (approval ? approvalCardHTML(ds) : rulesSectionHTML(ds));
-}
-
-function rulesSectionHTML(ds) {
-  var list = rulesFor(ds.id);
-  var rows = list.map(function (r) {
-    return '<tr><td style="white-space:nowrap">' + esc(r.id) + '</td><td>' + esc(r.name) + '</td><td><span class="tag-type">' + esc(r.field) + '</span></td>' +
-      '<td style="white-space:nowrap">' + esc(r.type) + '</td>' +
-      '<td style="white-space:nowrap"><code>' + esc(r.threshold) + '</code></td><td>' + badge(SEV, r.severity) + '</td>' +
-      '<td>' + switchHTML(r.id, r.enabled) + '</td>' +
-      '<td>' + badge(RULESULT, r.lastResult) + '</td><td class="cell-muted" style="white-space:nowrap">' + esc(timeAgo(r.lastRun)) + '</td>' +
-      '<td><div class="actions-cell"><button class="link" data-action="edit-rule" data-id="' + r.id + '">Edit</button><button class="link" data-action="del-rule" data-id="' + r.id + '">Delete</button></div></td></tr>';
-  }).join('');
-  if (!rows) rows = '<tr><td colspan="10"><div class="empty">No validation rules yet</div></td></tr>';
-  return '<div class="page-head"><div><div class="page-title" style="font-size:16px">Validation Rules</div><div class="page-desc">Rule set for ' + esc(ds.name) + ' (' + list.length + ') — evaluated by the validation engine on every refresh.</div></div><button class="btn btn-primary" data-action="open-add-rule" data-ds="' + ds.id + '">' + ic('plus', 16) + ' Add Rule</button></div>' +
-    '<div class="table-card"><table class="data-table"><thead><tr><th>Rule ID</th><th>Rule Name</th><th>Field</th><th>Type</th><th>Threshold</th><th>Severity</th><th>Enabled</th><th>Latest Result</th><th>Last Run</th><th>Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  var body;
+  if (list.length) {
+    var rows = list.map(function (r) {
+      return '<tr><td style="white-space:nowrap">' + esc(r.id) + '</td><td>' + esc(r.name) + '</td><td><span class="tag-type">' + esc(r.field) + '</span></td>' +
+        '<td style="white-space:nowrap">' + esc(r.type) + '</td>' +
+        '<td style="white-space:nowrap"><code>' + esc(r.threshold) + '</code></td><td>' + badge(SEV, r.severity) + '</td>' +
+        '<td>' + switchHTML(r.id, r.enabled) + '</td>' +
+        '<td>' + badge(RULESULT, r.lastResult) + '</td><td class="cell-muted" style="white-space:nowrap">' + esc(timeAgo(r.lastRun)) + '</td>' +
+        '<td><div class="actions-cell"><button class="link" data-action="edit-rule" data-id="' + r.id + '">Edit</button><button class="link" data-action="del-rule" data-id="' + r.id + '">Delete</button></div></td></tr>';
+    }).join('');
+    body = '<div class="table-card"><table class="data-table"><thead><tr><th>Rule ID</th><th>Rule Name</th><th>Field</th><th>Type</th><th>Threshold</th><th>Severity</th><th>Enabled</th><th>Latest Result</th><th>Last Run</th><th>Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  } else {
+    body = '<div class="empty" style="padding:26px 20px"><div style="font-size:13px;font-weight:500;color:var(--color-grey-8)">No calculation rules yet</div>' +
+      '<div style="font-size:12px;color:var(--color-grey-7);margin-top:4px">Add a rule — or rely on sign-off only by assigning approvers below.</div></div>';
+  }
+  return '<div class="apv" style="margin-bottom:16px">' + head + banner +
+    '<div style="padding:14px 18px 16px">' + body + '</div></div>';
 }
 
 /* ---- Lifecycle card (Overview): makes the data / validation state machines visible ---- */
@@ -2096,24 +2177,23 @@ function lifecycleCardHTML(ds) {
   }).join('') +
     '<span class="lc-note">Degraded keeps the previous version live · Offline means 2+ updates missed</span>';
 
-  var valHtml;
-  if (isApprovalMode(ds)) {
-    valHtml = [lcChip(VALID, 'Not configured', ds.validation === 'Not configured'),
-      lcArrow(), lcChip(VALID, 'In progress', ds.validation === 'In progress'),
-      lcArrow(), lcChip(VALID, 'Approved', ds.validation === 'Approved'),
-      '<span class="lc-sep">/</span>', lcChip(VALID, 'Rejected', ds.validation === 'Rejected')].join('');
-  } else {
-    valHtml = [lcChip(VALID, 'Not configured', ds.validation === 'Not configured'),
-      lcArrow(), lcChip(VALID, 'Running', ds.validation === 'Running'),
-      lcArrow(), lcChip(VALID, 'Passed', ds.validation === 'Passed'),
-      '<span class="lc-sep">/</span>', lcChip(VALID, 'Failed', ds.validation === 'Failed')].join('');
-  }
-  valHtml += '<span class="lc-note">' + (isApprovalMode(ds) ? 'sign-off by the assigned approvers' : 'rule run by the validation engine') + '</span>';
+  var calcSt = calcStatus(ds);
+  var calcHtml = ['Not configured', 'Running', 'Passed', 'Failed'].map(function (k, i) {
+    return (i ? lcArrow() : '') + lcChip(VALID, k, calcSt === k);
+  }).join('') + '<span class="lc-note">every refresh, rule by rule</span>';
+
+  var soSt = signoffStatus(ds);
+  var soHtml = [lcChip(SO_STATUS, 'Not configured', soSt === 'Not configured'),
+    lcArrow(), lcChip(SO_STATUS, 'In progress', soSt === 'In progress'),
+    lcArrow(), lcChip(SO_STATUS, 'Passed', soSt === 'Passed'),
+    '<span class="lc-sep">/</span>', lcChip(SO_STATUS, 'Rejected', soSt === 'Rejected')].join('') +
+    '<span class="lc-note">assigned approvers, inside the SLA</span>';
 
   return '<div class="card" style="margin-bottom:20px"><div class="card-title" style="margin-bottom:6px">' +
     '<span>Lifecycle<span class="lc-note" style="margin-left:8px;font-weight:400;text-transform:none;letter-spacing:0">current state highlighted</span></span></div>' +
     '<div class="lc-row"><span class="lc-k">Data status</span><div class="lc-flow">' + dataHtml + '</div></div>' +
-    '<div class="lc-row"><span class="lc-k">Validation</span><div class="lc-flow">' + valHtml + '</div></div>' +
+    '<div class="lc-row"><span class="lc-k">Calc validation</span><div class="lc-flow">' + calcHtml + '</div></div>' +
+    '<div class="lc-row"><span class="lc-k">Sign-off</span><div class="lc-flow">' + soHtml + '</div></div>' +
     '</div>';
 }
 
@@ -2125,7 +2205,7 @@ function approvalCardHTML(ds) {
       '<div class="apv-empty-ic">' + ic('userCheck', 22) + '</div>' +
       '<div style="font-size:14px;font-weight:600;color:var(--color-grey-8)">No sign-off requested yet</div>' +
       '<div style="font-size:12px;color:var(--color-grey-7);margin:6px auto 0;max-width:540px;line-height:1.65">' +
-        'The dataset PIC assigns who approves. Validation stays <b>In progress</b> until every approver signs off inside the SLA; if the deadline passes, a ticket is raised automatically to chase the pending approvers.' +
+        'Sign-off is optional and works alongside rule calculation. The dataset PIC assigns who approves; validation stays <b>In progress</b> until every approver signs off inside the SLA, and a missed SLA raises a ticket automatically.' +
       '</div>' +
       '<div style="margin-top:16px"><button class="btn btn-primary" data-action="assign-approvers" data-id="' + ds.id + '">' + ic('userCheck', 14) + ' Assign approvers</button></div>' +
       '</div></div>';
@@ -2139,7 +2219,7 @@ function approvalCardHTML(ds) {
 
   var head = '<div class="apv-head">' +
     '<div style="min-width:0">' +
-      '<div class="apv-title">Human approval ' + tinyBadge(VALID, ds.validation) +
+      '<div class="apv-title">By human approval ' + tinyBadge(SO_STATUS, signoffStatus(ds)) +
         '<span class="apv-sla">' + esc(a.id) + ' · SLA ' + a.slaHours + 'h</span>' +
         (over ? '<span class="apv-breach">SLA missed</span>' : '') + '</div>' +
       '<div class="apv-meta">Requested by <b>' + esc(a.assigner) + '</b> (dataset PIC) · ' + esc(fmtAbs(a.createdAt)) +
@@ -2231,12 +2311,15 @@ function detailConfigHTML(ds) {
     '<div class="form-item"><label class="form-label">Type</label>' + selectWrap('id="cfg-type"', typeOpts, ds.type, '') + '</div>' +
     '<div class="form-item"><label class="form-label">Data Version</label><input id="cfg-version" class="input" style="width:100%" value="' + esc(ds.meta.version) + '"></div>' +
     '</div>' +
-    '<div class="form-item"><label class="form-label">Source Connection</label><input id="cfg-source" class="input" style="width:100%" value="' + esc(ds.source) + '">' +
+    '<div class="form-item"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
+    '<label class="form-label" style="margin-bottom:0">Source Connection</label>' +
+    '<button class="link" style="font-size:12px" data-action="source-instructions">instructions</button></div>' +
+    '<input id="cfg-source" class="input" style="width:100%" value="' + esc(ds.source) + '">' +
     '<div class="form-hint">Paste a URL (or a spreadsheet link) to make the Overview show a jump link to the source system.</div></div>' +
     '<div class="form-item"><label class="form-label">Owner PIC</label>' + personSelect('cfg-pic', ds.owner.name) + '</div>' +
     '<div class="form-grid">' +
     '<div class="form-item"><label class="form-label">Update Frequency</label>' + selectWrap('id="cfg-freq"', opts(freqOpts), ds.freq, '') +
-    '<div class="form-hint">How often the source is refreshed.</div></div>' +
+    '<div class="form-hint" id="cfg-freq-hint">How often the source is refreshed.</div></div>' +
     '<div class="form-item"><label class="form-label">Freshness SLA</label>' + selectWrap('id="cfg-sla"', opts(slaOpts), ds.meta.sla, '') +
     '<div class="form-hint">How late a refresh may be before Data Gov flags it and raises a ticket.</div></div>' +
     '<div class="form-item"><label class="form-label">Retention</label>' + selectWrap('id="cfg-retention"', opts(retOpts), ds.meta.retention, '') + '</div>' +
@@ -2467,17 +2550,32 @@ function openNewDatasetModal() {
     '<div class="form-item"><label class="form-label">Dataset name <span class="req">*</span></label>' +
     '<input id="nds-name" class="input" style="width:100%" placeholder="e.g. Linehaul Dock Master"></div>' +
     '<div class="form-grid">' +
-    '<div class="form-item"><label class="form-label">Type <span class="req">*</span></label>' + selectWrap('id="nds-type"', typeOpts, 'DB') + '</div>' +
-    '<div class="form-item"><label class="form-label">Update frequency</label>' + selectWrap('id="nds-freq"', freqOpts, 'Hourly') + '</div>' +
+    '<div class="form-item"><label class="form-label">Type <span class="req">*</span></label>' + selectWrap('id="nds-type"', typeOpts, 'HIVE') + '</div>' +
+    '<div class="form-item"><label class="form-label">Update frequency</label>' + selectWrap('id="nds-freq"', freqOpts, 'Daily') +
+    '<div class="form-hint" id="nds-freq-hint"></div></div>' +
     '</div>' +
     '<div class="form-item"><label class="form-label">Owner PIC <span class="req">*</span></label>' + personSelect('nds-owner', 'Huaian') + '</div>' +
-    '<div class="form-item"><label class="form-label">Source connection</label>' +
+    '<div class="form-item"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
+    '<label class="form-label" style="margin-bottom:0">Source connection</label>' +
+    '<button class="link" style="font-size:12px" data-action="source-instructions">instructions</button></div>' +
     '<input id="nds-source" class="input" style="width:100%" placeholder="Paste a URL or a spreadsheet link">' +
     '<div class="form-hint">Used for the <b>Open source</b> link on the Overview. Paste a URL to make it clickable.</div></div>' +
     '<div class="form-item" style="margin-bottom:0"><label class="form-label">Description</label>' +
     '<textarea id="nds-desc" class="input" style="width:100%;min-height:64px" placeholder="What this dataset is used for"></textarea></div>' +
     '<div class="apv-note" style="margin-top:14px">' + ic('clock', 13) +
     '<span>The dataset is registered immediately and starts as <b>Initializing</b>. It moves to <b>Online</b> when the first sync succeeds, or to <b>Offline</b> with a ticket when the source cannot be read. Validation is configured later from the dataset detail.</span></div>';
+
+  function applyNewDsFreqLock() {
+    var type = $('#nds-type').value;
+    var locked = freqLockedForType(type);
+    var sel = $('#nds-freq');
+    if (locked) sel.value = freqDefaultForType(type);
+    sel.disabled = locked;
+    var hint = $('#nds-freq-hint');
+    if (hint) hint.innerHTML = locked
+      ? 'Set by the upstream source — not editable for ' + (type === 'HIVE' ? 'HIVE tables' : 'APIs') + '.'
+      : 'How often the source is refreshed.';
+  }
 
   openModal({
     title: 'New dataset',
@@ -2486,7 +2584,11 @@ function openNewDatasetModal() {
       '<button class="btn btn-primary" data-action="nds-submit">Create dataset</button>'
   });
 
+  applyNewDsFreqLock();
   var m = currentModal;
+  m.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'nds-type') applyNewDsFreqLock();
+  });
   m.addEventListener('click', function (e) {
     var a = e.target.closest('[data-action="nds-submit"]');
     if (!a) return;
@@ -2507,7 +2609,6 @@ function openNewDatasetModal() {
       freq: $('#nds-freq').value,
       status: 'initializing',
       validation: 'Not configured',
-      validationMode: 'Calculation',
       usage: 0,
       apps: [],
       schema: [],
@@ -2643,10 +2744,6 @@ function flaggedRowsFor(ds) {
 function openErrorRowsModal(dsId, ticketId) {
   var ds = getDs(dsId);
   if (!ds) return;
-  if (isApprovalMode(ds)) {
-    toast('This dataset validates by sign-off — fix the source, then re-request sign-off', 'info');
-    return;
-  }
   var info = flaggedRowsFor(ds);
   if (!info) { toast('No failing rule to fix for this dataset', 'info'); return; }
   var body;
@@ -2684,7 +2781,7 @@ function applyDataFix(dsId, ticketId) {
   var now = new Date().toISOString();
   var failedRules = rulesFor(ds.id).filter(function (r) { return r.lastResult === 'Failed'; });
   failedRules.forEach(function (r) { r.lastResult = 'Passed'; r.lastRun = now; });
-  ds.validation = 'Passed';
+  syncDsValidation(ds);
   ds.status = 'online';
   ds.lastUpdated = now;
   ds.timeline = ds.timeline || [];
@@ -2773,10 +2870,10 @@ function refreshAfterDataAction(dsId) {
 /* ---- Ticket remediation advice ("How to fix") ---- */
 function ticketFixKind(t, ds) {
   if (t.status === 'Resolved' || t.status === 'Closed') return 'done';
-  if (t.approvalId || (ds && isApprovalMode(ds))) return 'signoff';
+  if (t.approvalId) return 'signoff';
   if (!ds) return 'sync';
   if (/sync/i.test(t.title)) return 'sync';
-  if (ds.validation === 'Failed' || /validation|value range|row-count/i.test(t.title)) return 'validation';
+  if (calcStatus(ds) === 'Failed' || /validation|value range|row-count/i.test(t.title)) return 'validation';
   return 'sync';
 }
 function ticketFixSectionHTML(t, ds) {
@@ -2814,6 +2911,27 @@ function ticketFixSectionHTML(t, ds) {
   return '<div class="drawer-section"><div class="drawer-section-title">How to fix</div>' +
     '<div class="fix-steps">' + steps.map(function (x, i) { return '<div class="fix-step"><i>' + (i + 1) + '</i><span>' + x + '</span></div>'; }).join('') + '</div>' +
     '<div class="fix-actions">' + buttons + '</div></div>';
+}
+
+/* ---- "instructions" link: how to register each type of dataset ---- */
+function openSourceInstructionsModal() {
+  var items = [
+    ['HIVE', 'Table path as <code>db.table</code> (e.g. <code>datasuite.shipment_volume_forecast</code>). Ingestion runs on the table\'s upstream schedule, so <b>update frequency is read-only</b>.'],
+    ['API', 'Endpoint URL plus the auth token name in the vault. Polling follows the API contract, so <b>update frequency is read-only</b>.'],
+    ['.csv', 'Object-storage path or the uploaded file (e.g. <code>s3://mileage-matrix/2026.parquet</code>). Frequency = when the file is dropped; set it here.'],
+    ['Google Sheet', 'Share the sheet with the Data Gov service account and paste the <code>/edit</code> link. Frequency = sheet update cadence; set it here.']
+  ];
+  var body = '<div class="apv-note" style="margin-bottom:14px">' + ic('db', 14) +
+    '<span>Register the dataset with a source the platform can actually read. After creation it stays <b>Initializing</b> until the first sync succeeds and profiles the schema.</span></div>' +
+    items.map(function (it) {
+      return '<div class="ins-item"><div class="ins-type">' + it[0] + '</div><div class="ins-desc">' + it[1] + '</div></div>';
+    }).join('');
+  openModal({
+    title: 'How to register a dataset',
+    width: '680px',
+    body: body,
+    footer: '<button class="btn btn-primary" data-action="modal-close">Got it</button>'
+  });
 }
 
 /* ---- Validation rule modal ---- */
@@ -2873,6 +2991,8 @@ function openRuleModal(editId, dsId) {
       DATA.validationRules.push(rec);
       toast('Rule added ' + rec.id);
     }
+    var ruleDs = getDs($('#mr-ds').value);
+    if (ruleDs) syncDsValidation(ruleDs);
     closeModal();
     render();
   });
@@ -2881,31 +3001,6 @@ function openRuleModal(editId, dsId) {
 /* =====================================================================
    15b. Human approval validation — assign, approve, reject, remind
    ===================================================================== */
-function setValidationMode(dsId, mode) {
-  var ds = getDs(dsId);
-  if (!ds || ds.validationMode === mode) return;
-  if (mode === 'Calculation' && approvalInProgress(approvalOf(ds))) {
-    toast('Finish or reject the open sign-off request before switching to calculation', 'error');
-    return;
-  }
-  ds.timeline = ds.timeline || [];
-  var now = new Date().toISOString();
-  // Keep the calculation result so switching back does not lose it.
-  if (ds.validationMode === 'Calculation') ds.calcValidation = ds.validation;
-  ds.validationMode = mode;
-  var a = approvalOf(ds);
-  if (mode === 'Calculation') {
-    ds.validation = ds.calcValidation || 'Not configured';
-    ds.timeline.push({ time: now, actor: 'Huaian', text: 'Validation method changed to calculation' });
-    toast('Validation method: by calculation');
-  } else {
-    ds.validation = !a ? 'Not configured' : (a.status === 'Completed' ? 'Approved' : (a.status === 'Rejected' ? 'Rejected' : 'In progress'));
-    ds.timeline.push({ time: now, actor: 'Huaian', text: 'Validation method changed to human approval' });
-    toast('Validation method: by human approval');
-  }
-  renderDetailPage();
-}
-
 function refreshApprovalView(dsId) {
   if (currentModal) return;
   if (state.route === 'dsdetail') renderDetailPage();
@@ -2929,9 +3024,6 @@ function createApprovalRequest(dsId, names, slaHours, note) {
       pt.timeline.push({ time: now, actor: 'System', text: 'Closed — a new sign-off request was raised with a fresh approver list' });
     }
   }
-  if (ds.validationMode === 'Calculation') ds.calcValidation = ds.validation;
-  ds.validationMode = 'Human approval';
-  ds.validation = 'In progress';
   ds.approval = {
     id: nextApprovalId(), status: 'In progress', slaHours: slaHours,
     assigner: ds.owner.name, createdAt: now, dueAt: due, completedAt: null,
@@ -2939,6 +3031,7 @@ function createApprovalRequest(dsId, names, slaHours, note) {
     approvers: names.map(function (n) { return { name: n, status: 'Pending', decidedAt: null, note: '' }; })
   };
   ds.timeline.push({ time: now, actor: 'Huaian', text: 'Sign-off requested from ' + names.length + ' approver(s) · SLA ' + slaHours + 'h' });
+  syncDsValidation(ds);
   return ds.approval;
 }
 
@@ -2982,7 +3075,7 @@ function openAssignModal(dsId) {
     var sel = $('#apv-ds');
     var d = sel ? getDs(sel.value) : null;
     var el = $('#apv-pic');
-    if (el && d) el.innerHTML = 'Data PIC who assigns: <b>' + esc(d.owner.name) + '</b> · current method: ' + esc(d.validationMode);
+    if (el && d) el.innerHTML = 'Data PIC who assigns: <b>' + esc(d.owner.name) + '</b> · ' + (rulesFor(d.id).length ? rulesFor(d.id).length + ' calculation rule(s)' : 'no calculation rules');
   }
   if (!pre) picLine();
   var m = currentModal;
@@ -3006,35 +3099,54 @@ function openAssignModal(dsId) {
   });
 }
 
-function openMyApprovalsModal() {
-  var list = myPendingApprovals();
-  var body;
-  if (!list.length) {
+function openMyTasksModal() {
+  var approvals = myPendingApprovals();
+  var tickets = myOpenTickets();
+  var total = approvals.length + tickets.length;
+  var body = '';
+  if (!total) {
     body = '<div class="empty" style="padding:40px">' +
-      '<div style="font-size:14px;font-weight:600;color:var(--color-grey-8);margin-bottom:6px">No sign-offs waiting for you</div>' +
-      '<div style="font-size:12px;color:var(--color-grey-7);line-height:1.6">When a dataset PIC assigns you as an approver, the request appears here with its SLA deadline.</div></div>';
+      '<div style="font-size:14px;font-weight:600;color:var(--color-grey-8);margin-bottom:6px">No tasks waiting for you</div>' +
+      '<div style="font-size:12px;color:var(--color-grey-7);line-height:1.6">Sign-offs assigned to you and tickets assigned to or raised by you appear here.</div></div>';
   } else {
-    body = '<div class="apv-note" style="margin-bottom:10px">' + ic('clock', 14) +
-      '<span>Sign off before the SLA deadline. If it passes, a ticket is raised automatically to chase the approvers who are still pending.</span></div>' +
-      list.map(function (it) {
-        var a = it.approval, d = it.ds, over = isApprovalOverdue(a), c = approvalCounts(a);
-        return '<div class="myapr-row">' + avatar('Huaian', findPerson('Huaian').color, 28) +
-          '<div style="flex:1;min-width:0">' +
-            '<div class="apv-name">' + esc(d.name) + '<span class="badge badge-sm b-info">' + esc(a.id) + '</span>' +
-              (over ? '<span class="badge badge-sm b-error">SLA missed</span>' : '') + '</div>' +
-            '<div class="apv-sub">Requested by ' + esc(a.assigner) + ' (dataset PIC) · ' + c.approved + ' of ' + c.total + ' signed off</div>' +
-          '</div>' +
-          '<span class="apv-due' + (over ? ' bad' : '') + '">' + esc(dueLabel(a.dueAt)) + '</span>' +
-          '<span class="apv-act">' +
-            '<button class="btn btn-primary btn-xs" data-action="apr-approve" data-id="' + d.id + '" data-name="Huaian">Approve</button>' +
-            '<button class="btn btn-ghost btn-xs" data-action="apr-reject" data-id="' + d.id + '" data-name="Huaian">Reject</button>' +
-            '<button class="btn btn-ghost btn-xs" data-action="view-ds-approval" data-id="' + d.id + '">Open</button>' +
-          '</span></div>';
-      }).join('');
+    if (approvals.length) {
+      body += '<div class="task-sec-t">Approvals<span class="panel-count">' + approvals.length + '</span>' +
+        '<span class="task-sec-d">Sign off before the SLA deadline — a missed SLA raises a ticket.</span></div>' +
+        approvals.map(function (it) {
+          var a = it.approval, d = it.ds, over = isApprovalOverdue(a), c = approvalCounts(a);
+          return '<div class="myapr-row">' + avatar('Huaian', findPerson('Huaian').color, 28) +
+            '<div style="flex:1;min-width:0">' +
+              '<div class="apv-name">' + esc(d.name) + '<span class="badge badge-sm b-info">' + esc(a.id) + '</span>' +
+                (over ? '<span class="badge badge-sm b-error">SLA missed</span>' : '') + '</div>' +
+              '<div class="apv-sub">Requested by ' + esc(a.assigner) + ' (dataset PIC) · ' + c.approved + ' of ' + c.total + ' signed off</div>' +
+            '</div>' +
+            '<span class="apv-due' + (over ? ' bad' : '') + '">' + esc(dueLabel(a.dueAt)) + '</span>' +
+            '<span class="apv-act">' +
+              '<button class="btn btn-primary btn-xs" data-action="apr-approve" data-id="' + d.id + '" data-name="Huaian">Approve</button>' +
+              '<button class="btn btn-ghost btn-xs" data-action="apr-reject" data-id="' + d.id + '" data-name="Huaian">Reject</button>' +
+              '<button class="btn btn-ghost btn-xs" data-action="view-ds-approval" data-id="' + d.id + '">Open</button>' +
+            '</span></div>';
+        }).join('');
+    }
+    if (tickets.length) {
+      body += '<div class="task-sec-t" style="margin-top:14px">Tickets<span class="panel-count">' + tickets.length + '</span>' +
+        '<span class="task-sec-d">Assigned to or raised by you, still open.</span></div>' +
+        tickets.map(function (t) {
+          var d = getDs(t.dsId);
+          var p = findPerson(t.assignee);
+          return '<div class="myapr-row">' + avatar(t.assignee, p.color, 28) +
+            '<div style="flex:1;min-width:0">' +
+              '<div class="apv-name"><span class="tk-id" style="margin-right:6px">' + esc(t.id) + '</span>' + esc(t.title) + '</div>' +
+              '<div class="apv-sub">' + esc(d ? d.name : t.dsId) + ' · ' + esc(t.assignee) + ' · ' + esc(timeAgo(t.updatedAt)) + '</div>' +
+            '</div>' +
+            tinyBadge(PRI, t.priority) + tinyBadge(TSTATUS, t.status) +
+            '<span class="apv-act"><button class="btn btn-ghost btn-xs" data-action="open-task-ticket" data-id="' + t.id + '">Open</button></span></div>';
+        }).join('');
+    }
   }
   openModal({
-    title: 'My approvals <span class="panel-count" style="margin-left:8px">' + list.length + '</span>',
-    width: '760px',
+    title: 'My tasks <span class="panel-count" style="margin-left:8px">' + total + '</span>',
+    width: '780px',
     body: body,
     footer: '<button class="btn btn-ghost" data-action="modal-close">Close</button>'
   });
@@ -3068,13 +3180,14 @@ function approveStep(dsId, name) {
   var c = approvalCounts(a);
   if (c.pending === 0) completeApproval(ds, a, now);
   else toast(name + ' approved · ' + c.approved + ' of ' + c.total + ' signed off');
+  syncDsValidation(ds);
   refreshApprovalView(dsId);
 }
 
 function completeApproval(ds, a, now) {
   a.status = 'Completed';
   a.completedAt = now;
-  ds.validation = 'Approved';
+  syncDsValidation(ds);
   ds.timeline = ds.timeline || [];
   ds.timeline.push({ time: now, actor: 'System', text: 'All approvers signed off — validation completed (In progress → Approved)' });
   if (a.ticketId) {
@@ -3086,7 +3199,9 @@ function completeApproval(ds, a, now) {
       t.timeline.push({ time: now, actor: 'System', text: 'Approval completed — issue confirmed resolved' });
     }
   }
-  toast('All approvers signed off → validation completed', 'success');
+  toast(ds.validation === 'Passed'
+    ? 'All approvers signed off → validation completed'
+    : 'All approvers signed off — calculation validation still needs to pass', ds.validation === 'Passed' ? 'success' : 'info');
 }
 
 function rejectStep(dsId, name, reason) {
@@ -3100,7 +3215,7 @@ function rejectStep(dsId, name, reason) {
   x.decidedAt = now;
   x.note = reason || '';
   a.status = 'Rejected';
-  ds.validation = 'Rejected';
+  syncDsValidation(ds);
   ds.timeline = ds.timeline || [];
   ds.timeline.push({ time: now, actor: name, text: 'Rejected the dataset — ' + (reason || 'no reason given') });
   if (!a.ticketId) {
@@ -3125,6 +3240,7 @@ function rejectStep(dsId, name, reason) {
       ex.timeline.push({ time: now, actor: name, text: 'Sign-off rejected — ' + (reason || 'no reason given') });
     }
   }
+  syncDsValidation(ds);
   toast('Sign-off rejected — ticket raised for the fix', 'error');
   refreshApprovalView(dsId);
 }
@@ -3212,6 +3328,7 @@ function handleAction(a) {
     case 'toggle-rule': toggleRule(id, a); break;
     case 'select-ticket': selectTicket(id); openTicketDrawer(id); break;
     case 'toggle-add-menu': toggleAddMenu(); break;
+    case 'toggle-sidebar': state.sidebarOpen = !state.sidebarOpen; applyShell(); break;
     case 'new-dataset': closeAddMenu(); openNewDatasetModal(); break;
     case 'new-rule': closeAddMenu(); openRuleModal(null, null); break;
     case 'assign-approvers': openAssignModal(id || null); break;
@@ -3227,8 +3344,9 @@ function handleAction(a) {
     }
     case 'retry-sync': retrySync(id); break;
     case 'open-config': openDetail(id, 'config'); break;
-    case 'my-approvals': openMyApprovalsModal(); break;
-    case 'set-vmode': setValidationMode(id, a.getAttribute('data-mode')); break;
+    case 'my-tasks': openMyTasksModal(); break;
+    case 'open-task-ticket': closeModal(); openTicketDrawer(id); break;
+    case 'source-instructions': openSourceInstructionsModal(); break;
     case 'view-ds-approval': closeModal(); closeDrawer(); openDetail(id, 'rules'); break;
     case 'remind-approvers': remindApprovers(id); break;
     case 'apr-approve': {
@@ -3236,7 +3354,7 @@ function handleAction(a) {
       var wasModal = !!currentModal;
       if (wasModal) closeModal();
       approveStep(id, name);
-      if (wasModal && myPendingApprovals().length) setTimeout(openMyApprovalsModal, 80);
+      if (wasModal && myTaskCount()) setTimeout(openMyTasksModal, 80);
       break;
     }
     case 'apr-reject': {
@@ -3321,6 +3439,8 @@ document.addEventListener('change', function (e) {
     state.dsValid = el.value;
     var tv = $('#ds-table-region');
     if (tv) tv.innerHTML = datasetsTableHTML();
+  } else if (el.id === 'cfg-type') {
+    applyConfigFreqLock(getDs(state.detail.dsId));
   }
 });
 
@@ -3363,6 +3483,11 @@ function runValidation(dsId) {
     if (j) {
       j.result = 'Passed'; j.passRate = 100; j.duration = '2.8s';
       j.rowsChecked = Math.floor(100000 + Math.random() * 900000); j.rowsFailed = 0;
+    }
+    var runDs = getDs(dsId);
+    if (runDs) {
+      rulesFor(dsId).forEach(function (r) { if (r.enabled) { r.lastResult = 'Passed'; r.lastRun = new Date().toISOString(); } });
+      syncDsValidation(runDs);
     }
     if (state.route === 'dsdetail') renderDetailPage();
     else render();
@@ -3410,7 +3535,9 @@ function saveConfig(dsId) {
 }
 
 function deleteRule(id) {
+  var rec = DATA.validationRules.find(function (r) { return r.id === id; });
   DATA.validationRules = DATA.validationRules.filter(function (r) { return r.id !== id; });
+  if (rec) syncDsValidation(getDs(rec.dsId));
   toast('Rule deleted');
   render();
 }
@@ -3419,6 +3546,7 @@ function toggleRule(id, checkbox) {
   var r = DATA.validationRules.find(function (x) { return x.id === id; });
   if (r) {
     r.enabled = checkbox.checked;
+    syncDsValidation(getDs(r.dsId));
     toast(r.enabled ? 'Rule enabled' : 'Rule disabled', 'info');
   }
 }
@@ -3430,6 +3558,7 @@ function setAlertStatus(id, status, label) {
 /* =====================================================================
    18. Boot
    ===================================================================== */
+DATA.dataSources.forEach(syncDsValidation);
 ensureApprovalTickets();
 render();
 

@@ -44,16 +44,19 @@ architecture.html               ← 产品架构图
 
 `modules/lh-copilot-workspace.html` 是 LH Copilot 真实 dashboard 里那块 iframe（case list + dock chart + lane heatmap）的整页快照，所以视觉 1:1；它偏大（约 1.2MB，含 84 条 lane × 71 个时段的渲染数据）。要更新它，用真实 app 重新抓一次 iframe 的 HTML 覆盖这个文件即可，`index.html` 不需要动。
 
-## 数据校验：规则计算 vs 人工审批
+## 数据校验：规则计算 + 人工审批（可以并存）
 
-每个 dataset 二选一，在数据集详情 → `Validation` tab 顶部切换：
+两种机制互相独立，**同一个 dataset 可以同时用**；dataset 只有在它启用的所有机制都通过后才算 validated。
 
-- **By calculation**（默认）：校验引擎按规则集跑（Not null / Unique / Range / Regex / Row count / Freshness），结果是 `Passed` / `Failed` / `Running`。
-- **By human approval**：dataset 的 Data PIC 指定 approver 和 SLA 截止时间；每个 approver 在截止时间内签核；**全部签完** → dataset 的 validation 从 `In progress` 流转到 `Approved`；**到期没签完** → 系统自动建 ticket 派给 dataset PIC 去催。
+- **By calculation**：校验引擎按规则集跑（Not null / Unique / Range / Regex / Row count / Freshness），结果是 `Passed` / `Failed` / `Running`。
+- **By human approval**：dataset 的 Data PIC 指定 approver 和 SLA 截止时间；每个 approver 在截止时间内签核；全部签完 → 该机制通过；到期没签完 → 系统自动建 ticket 派给 dataset PIC 去催。
+
+数据集详情的 `Validation` tab 现在是两段：`By calculation`（规则表 + Add rule / Run validation）和 `By human approval`（签核卡 / 空状态），都常驻，按需使用。
 
 页面上的入口：
 
-- Data Gov → 数据集表 `Validation` 列：结果 badge + 第二行是校验方式（`Calc · 2 rules` / `Sign-off · 2/3` / `SLA missed`）；表格上方 `My approvals` 打开"待我签核"清单。
+- Data Gov → 数据集表 `Validation` 列：综合结果 badge + 每种机制一行（`Calc · 2 rules · failing` / `Sign-off · 2/3` / `SLA missed`）。
+- Data Gov 右上角 `My tasks`：待你签核的 approval + 指派给你（或你创建）且未关闭的 ticket，一个入口处理完。
 - 数据集详情 → `Validation` tab：approver 列表（各自截止倒计时 + Approve / Reject）、进度条、审批 timeline；SLA 超时后卡片顶部出现 `SLA missed` 和关联 ticket 按钮。
 - Data Gov → 数据集面板 `+` → `Request sign-off`：选 dataset、勾 approver、选 SLA（4 / 8 / 24 / 48h）、写备注，发起签核。
 
@@ -61,16 +64,18 @@ architecture.html               ← 产品架构图
 
 | dataset | 状态 |
 |---|---|
-| `ds_lh_002` Sortation Center Capacity | 已完成：3/3 签完，`Approved` |
-| `ds_lh_005` Linehaul Trip Schedule | 进行中：你（Huaian）是最后一个待签 approver，点 Approve 立即完成 |
-| `ds_lh_007` Route Cost Master | 已超 SLA：2 个 approver 未签 → 自动生成 `TKT-2044`，可 Approve / Reject / Remind |
-| `ds_lh_010` Driver Availability | 选了人工审批但还没发起请求：空状态引导 Assign approvers |
+| `ds_lh_002` Sortation Center Capacity | 规则 + 签核都启用且都通过：`Passed` + `Approved` |
+| `ds_lh_005` Linehaul Trip Schedule | 只有签核在跑（规则 1 条但未启用）：last approver 是你，Approve 后 `In progress → Passed` |
+| `ds_lh_007` Route Cost Master | 规则失败 + 签核超 SLA：`Failed` + `TKT-2044`，可 Review errors / Remind / Reassign |
+| `ds_lh_010` Driver Availability | 没有规则、没有签核：Validate tab 显示两段空状态，可按需加规则或派签核 |
 
-其余 6 个 dataset 走规则计算。全部是假数据、无后端，刷新页面回到初始状态。
+其余 dataset 按启用的机制组合。全部是假数据、无后端，刷新页面回到初始状态。
 
 ## Dataset 注册与管理
 
-- `+ → New dataset` 只填：名称、**Type**（`DB` / `API` / `.csv` / `Google Sheet` / `Others`）、更新频率、Owner PIC、源连接 URL、描述。**校验方式和 Consumed by 不在创建时选**，前者进 dataset 详情再设，后者由接入的模块决定（新 dataset 在表里显示 `—`）。
+- `+ → New dataset` 只填：名称、**Type**（`HIVE` / `API` / `.csv` / `Google Sheet`）、更新频率、Owner PIC、源连接 URL、描述。**校验方式和 Consumed by 不在创建时选**，前者进 dataset 详情再设，后者由接入的模块决定（新 dataset 在表里显示 `—`）。
+- **HIVE / API 的 Update frequency 只读**（由上游表/接口的调度决定，创建和 Config 里都不可改）；`.csv` / `Google Sheet` 可自己设。
+- 源连接旁边的 `instructions` 打开「How to register a dataset」，按类型给出写法（HIVE 表路径、API endpoint、S3/文件路径、Sheet 共享链接）。
 - 创建后立刻出现在 Data Gov，状态是 **`Initializing`**（蓝色呼吸点）：后台做首次同步 / 探查。演示里约 6 秒后：
   - 源连接可读 → `Online`：同时自动 profiling 出字段 schema（Overview 的 Field Schema 此时出现），开始按频率刷新，校验和 ticketing 从这时才生效；
   - 源不可读（比如创建时没填源连接）→ `Offline`（没有可用版本），并自动建一张 ticket 派给 dataset PIC。
