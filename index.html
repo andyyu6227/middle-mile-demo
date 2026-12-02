@@ -849,17 +849,15 @@ function timeAgo(iso) {
 var STATUS = {
   initializing: { label: 'Initializing', cls: 'b-syncing' },
   online: { label: 'Online', cls: 'b-success' },
-  offline: { label: 'Offline', cls: 'b-neutral' },
   degraded: { label: 'Degraded', cls: 'b-info2' },
-  bug: { label: 'Bug', cls: 'b-error' }
+  offline: { label: 'Offline', cls: 'b-neutral' }
 };
 /* What each data status means — surfaced as a tooltip on the badge. */
 var STATUS_DESC = {
-  initializing: 'First sync in progress — the dataset is not available to consumers yet',
-  online: 'Refreshing on schedule and within its freshness SLA',
-  degraded: 'Refresh is late or the data has quality warnings — still usable, but at risk',
-  offline: 'No refresh beyond its freshness SLA — consumers must not trust it',
-  bug: 'Data error or sync failure that blocks downstream use'
+  initializing: 'First sync in progress — no usable version yet',
+  online: 'Latest update succeeded — serving the current version',
+  degraded: 'This update failed — the previous version is still being served',
+  offline: 'The source has missed 2+ updates — only an old version is available'
 };
 var VALID = {
   'Passed': { label: 'Passed', cls: 'b-success' },
@@ -1036,7 +1034,7 @@ var DATA = {
       id: 'ds_lh_005', name: 'Linehaul Trip Schedule', enName: 'linehaul_trip_schedule', type: 'Google Sheet',
       source: 'Google Sheet · 1q9x_manual / linehaul_trip_schedule',
       owner: { name: 'Xiang Li', color: '#FF831D' },
-      lastUpdated: ISO(2880), freq: 'Weekly', status: 'offline', validation: 'Not configured', usage: 12800,
+      lastUpdated: ISO(2880), freq: 'Weekly', status: 'online', validation: 'Not configured', usage: 12800,
       apps: ['LH Planner'],
       schema: [
         { field: 'trip_id', type: 'STRING', desc: 'Trip ID', key: true, quality: 'Not configured' },
@@ -1067,7 +1065,7 @@ var DATA = {
       id: 'ds_lh_007', name: 'Route Cost Master', enName: 'route_cost_master', type: 'Google Sheet',
       source: 'Google Sheet · route_cost_master / managed by Finance',
       owner: { name: 'Qiang Wang', color: '#1CC461' },
-      lastUpdated: ISO(180), freq: 'Daily', status: 'bug', validation: 'Failed', usage: 45200,
+      lastUpdated: ISO(180), freq: 'Daily', status: 'degraded', validation: 'Failed', usage: 45200,
       apps: ['LH Planner'],
       schema: [
         { field: 'route_id', type: 'STRING', desc: 'Route ID', key: true, quality: 'Failed' },
@@ -1589,7 +1587,7 @@ function tinyBadge(map, key) {
   var m = map[key] || { label: key, cls: 'b-neutral' };
   return '<span class="badge badge-sm ' + m.cls + '">' + esc(m.label) + '</span>';
 }
-/* status badge with the definition on hover (keeps Degraded / Bug / Offline distinguishable) */
+/* status badge with the definition on hover (keeps Degraded / Offline distinguishable) */
 function statusBadge(key, small) {
   var m = STATUS[key] || { label: key, cls: 'b-neutral' };
   return '<span class="badge' + (small ? ' badge-sm' : '') + ' ' + m.cls + '" title="' + esc(STATUS_DESC[key] || '') + '">' + esc(m.label) + '</span>';
@@ -1606,7 +1604,8 @@ function renderDataGov() {
   var ds = DATA.dataSources;
   var online = ds.filter(function (d) { return d.status === 'online'; }).length;
   var offline = ds.filter(function (d) { return d.status === 'offline'; }).length;
-  var abnormal = ds.filter(function (d) { return d.status === 'bug' || d.status === 'degraded'; }).length;
+  var degraded = ds.filter(function (d) { return d.status === 'degraded'; }).length;
+  var attention = degraded + offline;
   var initializing = ds.filter(function (d) { return d.status === 'initializing'; }).length;
   var openTickets = DATA.tickets.filter(function (t) { return t.status === 'Open' || t.status === 'In Progress' || t.status === 'Validating'; }).length;
   var done = DATA.validationJobs.filter(function (j) { return j.result !== 'Running'; });
@@ -1621,7 +1620,7 @@ function renderDataGov() {
   var kpis = [
     { label: 'Datasets', value: ds.length, unit: 'tracked', chip: ['All sources', 'st-neutral'], sub: 'Consumed by ' + appCount + ' upstream middle-mile products' + (initializing ? ' · ' + initializing + ' initializing' : '') },
     { label: 'Online', value: online, chip: ['Healthy', 'st-ok'], sub: Math.round(online / ds.length * 100) + '% refreshing on time · ' + offline + ' offline', accent: 'var(--color-success)' },
-    { label: 'Data issues', value: abnormal, chip: ['Bug / Degraded', 'st-bad'], sub: 'Can block downstream plan generation', accent: 'var(--color-error)' },
+    { label: 'Data issues', value: attention, chip: ['Degraded / Offline', 'st-bad'], sub: degraded + ' degraded (previous version) · ' + offline + ' offline (2+ versions behind)', accent: 'var(--color-error)' },
     { label: 'Approvals pending', value: signoff.pending, unit: 'sign-offs', chip: ['SLA watch', 'st-warn'], sub: 'Awaiting ' + signoff.datasets + ' dataset(s) · ' + signoff.overdue + ' overdue', accent: 'var(--color-info2)' },
     { label: 'Open tickets', value: openTickets, chip: ['Auto-assigned', 'st-warn'], sub: 'Raised by the validation engine and the sign-off SLA monitor', accent: 'var(--color-info2)' },
     { label: 'Validation pass rate', value: passRate + '%', chip: ['Today', 'st-ok'], sub: 'Passed ' + pass + ' / ' + done.length + ' scheduled rule runs today', accent: 'var(--color-success)' }
@@ -1761,7 +1760,7 @@ function affectedBannerHTML() {
 
 function datasetsPanelHTML() {
   var statusOpts = [{ v: '', l: 'All status' }, { v: 'initializing', l: 'Initializing' }, { v: 'online', l: 'Online' },
-    { v: 'offline', l: 'Offline' }, { v: 'degraded', l: 'Degraded' }, { v: 'bug', l: 'Bug' }];
+    { v: 'degraded', l: 'Degraded' }, { v: 'offline', l: 'Offline' }];
   var validOpts = [{ v: '', l: 'All validation' }, { v: 'calc', l: 'By calculation' }, { v: 'approval', l: 'By human approval' },
     { v: 'awaiting', l: 'Awaiting sign-off' }, { v: 'overdue', l: 'SLA missed' }];
   return '<div class="panel-head">' +
@@ -1954,7 +1953,7 @@ function renderDetailPage() {
 
   var a = approvalOf(ds);
   var actions = '';
-  if (ds.status === 'bug' || ds.status === 'offline' || ds.status === 'degraded') {
+  if (ds.status === 'offline' || ds.status === 'degraded') {
     actions += '<button class="btn btn-ghost" data-action="retry-sync" data-id="' + ds.id + '">' + ic('refresh', 14) + ' Retry sync</button>';
   }
   if (!isApprovalMode(ds) && ds.validation === 'Failed') {
@@ -2002,7 +2001,7 @@ function renderDetailPage() {
 
 function syncBannerHTML(ds) {
   return '<div class="sync-banner">' + ic('clock', 14) +
-    '<span><b>Initial sync in progress</b> — the dataset was just registered. It becomes available to consuming modules after the first load succeeds; validation and ticketing start from that point. If the source is unreachable the dataset moves to <b>Bug</b> instead.</span></div>';
+    '<span><b>Initial sync in progress</b> — the dataset was just registered. It becomes available to consuming modules after the first load succeeds; validation and ticketing start from that point. If the source is unreachable the dataset moves to <b>Offline</b> and a ticket is raised.</span></div>';
 }
 
 function detailOverviewHTML(ds) {
@@ -2095,8 +2094,7 @@ function lifecycleCardHTML(ds) {
   var dataHtml = dataFlow.map(function (k, i) {
     return (i ? lcArrow() : '') + lcChip(STATUS, k, ds.status === k, STATUS_DESC[k]);
   }).join('') +
-    '<span class="lc-sep">·</span>' + lcChip(STATUS, 'bug', ds.status === 'bug', STATUS_DESC.bug) +
-    '<span class="lc-note">Bug is a parallel error state, reachable from any status</span>';
+    '<span class="lc-note">Degraded keeps the previous version live · Offline means 2+ updates missed</span>';
 
   var valHtml;
   if (isApprovalMode(ds)) {
@@ -2479,7 +2477,7 @@ function openNewDatasetModal() {
     '<div class="form-item" style="margin-bottom:0"><label class="form-label">Description</label>' +
     '<textarea id="nds-desc" class="input" style="width:100%;min-height:64px" placeholder="What this dataset is used for"></textarea></div>' +
     '<div class="apv-note" style="margin-top:14px">' + ic('clock', 13) +
-    '<span>The dataset is registered immediately and starts as <b>Initializing</b>. It moves to <b>Online</b> when the first sync succeeds, or to <b>Bug</b> with a ticket when the source cannot be read. Validation is configured later from the dataset detail.</span></div>';
+    '<span>The dataset is registered immediately and starts as <b>Initializing</b>. It moves to <b>Online</b> when the first sync succeeds, or to <b>Offline</b> with a ticket when the source cannot be read. Validation is configured later from the dataset detail.</span></div>';
 
   openModal({
     title: 'New dataset',
@@ -2534,7 +2532,7 @@ function openNewDatasetModal() {
 }
 
 /* First load of a freshly registered dataset: Initializing -> Online (sync ok)
-   or Bug (source unreachable), with a ticket raised on failure. */
+   or Offline (source unreachable, no usable version), with a ticket on failure. */
 function startInitialSync(dsId) {
   setTimeout(function () { finishInitialSync(dsId); }, 6000);
 }
@@ -2555,8 +2553,8 @@ function finishInitialSync(dsId) {
     ds.timeline.push({ time: now, actor: 'System', text: 'Initial sync completed — schema profiled (' + (profiled || ds.schema.length) + ' fields), dataset is now Online' });
     toast('Initial sync completed · ' + ds.name + ' is online');
   } else {
-    ds.status = 'bug';
-    ds.timeline.push({ time: now, actor: 'System', text: 'Initial sync failed — no reachable source connection' });
+    ds.status = 'offline';
+    ds.timeline.push({ time: now, actor: 'System', text: 'Initial sync failed — no usable version, source connection unreachable' });
     var t = {
       id: nextTicketId(),
       title: 'Initial sync failed — ' + ds.name + ' could not be loaded',
@@ -2752,9 +2750,12 @@ function finishSyncRetry(dsId) {
     });
     toast('Sync retry succeeded · ' + ds.name + ' is online' + (resolved.length ? ' · ' + resolved.join(', ') + ' resolved' : ''));
   } else {
-    ds.status = 'bug';
-    ds.timeline.push({ time: now, actor: 'System', text: 'Sync retry failed — source connection unreachable' });
-    toast('Sync retry failed — check the source connection', 'error');
+    var hasVersion = !!(ds.schema && ds.schema.length);
+    ds.status = hasVersion ? 'degraded' : 'offline';
+    ds.timeline.push({ time: now, actor: 'System', text: hasVersion
+      ? 'Sync retry failed — previous version kept live'
+      : 'Sync retry failed — no usable version, source connection unreachable' });
+    toast('Sync retry failed — ' + (hasVersion ? 'still serving the previous version' : 'no usable version'), 'error');
   }
   refreshAfterDataAction(dsId);
 }

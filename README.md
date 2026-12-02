@@ -73,7 +73,7 @@ architecture.html               ← 产品架构图
 - `+ → New dataset` 只填：名称、**Type**（`DB` / `API` / `.csv` / `Google Sheet` / `Others`）、更新频率、Owner PIC、源连接 URL、描述。**校验方式和 Consumed by 不在创建时选**，前者进 dataset 详情再设，后者由接入的模块决定（新 dataset 在表里显示 `—`）。
 - 创建后立刻出现在 Data Gov，状态是 **`Initializing`**（蓝色呼吸点）：后台做首次同步 / 探查。演示里约 6 秒后：
   - 源连接可读 → `Online`：同时自动 profiling 出字段 schema（Overview 的 Field Schema 此时出现），开始按频率刷新，校验和 ticketing 从这时才生效；
-  - 源不可读（比如创建时没填源连接）→ `Bug`，并自动建一张 ticket 派给 dataset PIC。
+  - 源不可读（比如创建时没填源连接）→ `Offline`（没有可用版本），并自动建一张 ticket 派给 dataset PIC。
 - **Overview 只读**：Metadata 只读；**Field Schema 也由系统生成、不可手工编辑**——字段由首次同步自动 profiling 出来（`Auto-profiled`），保证字段名和数据内容一致。其他元数据编辑统一在 `Config` tab：名称、Type、源连接、Owner PIC、更新频率、Freshness SLA、版本、retention、敏感度，每次改动写进 Change Log。
 - Overview 的 `Source Connection` 带外链，点击在 source 系统里打开（demo 里是示意 URL，没有真实连接）。
 
@@ -89,13 +89,14 @@ Data Source Status（数据集可用性）和 Validation Status（这张数据�
 
 ### Data Source Status
 
+「版本」= 一次按 Update Frequency 的刷新/更新。状态按"这次更新成没成、数据源落后几个版本"来定，不再有 Bug 状态。
+
 | 状态 | 含义 | 怎么进入 | 怎么离开 |
 |---|---|---|---|
-| `Initializing` | 刚注册，首次同步 / 探查中，尚未对下游提供 | 新建 dataset | 同步成功 → `Online`；源不可读 → `Bug`（+ticket） |
-| `Online` | 按 Update Frequency 正常刷新，未超 SLA | 初始同步成功 / 从其他状态恢复 | 刷新延迟 → `Degraded`；超过 SLA → `Offline`；数据错误 → `Bug` |
-| `Degraded` | 刷新晚了或质量有告警，还能用 | 刷新晚于预期但未超 SLA / 质量告警 | 恢复 → `Online`；继续拖 → `Offline`；报错 → `Bug` |
-| `Offline` | 超过 Freshness SLA 没刷新，下游不可用 | 超 SLA / 手动下线 | 恢复刷新 → `Online`；数据错误 → `Bug` |
-| `Bug` | 数据错误 / 同步失败，阻塞下游 | 同步失败、源数据错误、校验定位到源问题 | 修复并重新同步 → `Online` |
+| `Initializing` | 刚注册，首次同步 / 探查中，还没有可用版本 | 新建 dataset | 同步成功 → `Online`；同步失败 → `Offline`（+ticket） |
+| `Online` | 本次更新成功，对外提供当前版本 | 初始同步成功 / 从其他状态恢复 | 本次更新失败 → `Degraded`；数据源连续 2+ 个版本没更新 → `Offline` |
+| `Degraded` | **本次数据更新失败，已启用上一版本的数据**，下游仍可用但是旧版本 | 刷新/同步/校验失败 | 下次更新成功 → `Online`；数据源连续 2+ 个版本没更新 → `Offline` |
+| `Offline` | **数据源超过两个及以上版本没有更新**，只剩很旧的版本 | 连续 2+ 个版本未更新（或首次同步失败、无可用版本） | 数据源恢复更新 → `Online`（可先 `Retry sync` → `Initializing`） |
 
 ### Validation Status
 
@@ -104,7 +105,7 @@ Data Source Status（数据集可用性）和 Validation Status（这张数据�
 | `By calculation`（规则计算） | `Not configured` → `Running` → `Passed` / `Failed`；`Failed` 会建 ticket，修复后重跑回到 `Running → Passed` |
 | `By human approval`（人工审批） | `Not configured` → `In progress` → `Approved` / `Rejected`；`In progress` 超 SLA 自动建 ticket（状态仍是 `In progress`，等人签）；任一 approver Reject → `Rejected` + 修复 ticket；全部签完 → `Approved`（完成） |
 
-页面上：Data Gov 表 `Status` 列看数据集可用性（`Initializing` 带呼吸点），`Validation` 列看校验方式 + 结果；dataset 详情顶部是当前数据集状态，`Initializing` 时会有蓝色提示条并禁用 `Run Validation`。 详情 `Overview` 的 **Lifecycle** 卡片把两套状态机直接画出来（当前状态高亮，Bug 标为并行错误态），方便对着 demo 讲状态流转。
+页面上：Data Gov 表 `Status` 列看数据集可用性（`Initializing` 带呼吸点），`Validation` 列看校验方式 + 结果；dataset 详情顶部是当前数据集状态，`Initializing` 时会有蓝色提示条并禁用 `Run Validation`。 详情 `Overview` 的 **Lifecycle** 卡片把两套状态机直接画出来（当前状态高亮），方便对着 demo 讲状态流转。
 
 ### Ticket Status
 
@@ -125,11 +126,11 @@ Data Gov 左侧 `Tickets` 列表点任意一条即打开右侧明细抽屉：Bas
 | ticket 类型 | 平台里的操作 |
 |---|---|
 | 校验失败（规则计算） | `Review error rows` 打开**错误行编辑器**：列出失败规则标记的行，直接改值 → `Save fixes & re-run validation` → 规则通过、dataset validation 变 `Passed`、相关 ticket 自动 `Resolved`（整表规则如 row count / freshness 不支持逐行改，改为 `Open source` + 重跑） |
-| 同步失败 / 数据延迟 | `Open Config` 检查源连接 → `Retry sync`：dataset 回到 `Initializing`，4s 后加载成功变 `Online`，sync ticket 自动 `Resolved`；源仍不可达则回 `Bug` 并记时间线 |
+| 同步失败 / 数据延迟 | `Open Config` 检查源连接 → `Retry sync`：dataset 回到 `Initializing`，4s 后加载成功变 `Online`，sync ticket 自动 `Resolved`；源仍不可达则回 `Degraded`（没有历史版本时回 `Offline`）并记时间线 |
 | 签核超时 | 走签核区块：`Remind` 催办、`Reassign approvers` 改派、`Open approval` 进签核详情 |
 | 任意 ticket | 抽屉里 `Open dataset →` 跳到 dataset，可在 `Config` 改源连接 / 频率 / SLA，在 `Validation` tab 直接 `Review error rows` 或 `Run validation` |
 
-dataset 详情还提供：`Retry sync`（`Bug` / `Offline` / `Degraded` 时出现在头部）、`Validation` tab 的红色失败 banner 直接进错误行编辑器。字段 schema 不可手改，由同步自动 profiling（新建 dataset 会先 `Initializing`，首次同步成功后在 Overview 出现字段列表）。
+dataset 详情还提供：`Retry sync`（`Offline` / `Degraded` 时出现在头部）、`Validation` tab 的红色失败 banner 直接进错误行编辑器。字段 schema 不可手改，由同步自动 profiling（新建 dataset 会先 `Initializing`，首次同步成功后在 Overview 出现字段列表）。
 
 demo 边界：改数据、重跑校验、重试同步都是前端模拟（写入本地状态），真实产品需要 connector 写回源库 / Sheet 的接口；`Open source` 是示意外链。
 

@@ -111,7 +111,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
     <span class="lg"><span class="dot" style="background:var(--info3)"></span> Presentation / UI</span>
     <span class="lg"><span class="dot" style="background:var(--g6)"></span> Data &amp; ingestion</span>
     <span class="lg"><span class="dot" style="background:var(--success)"></span> Online / Passed</span>
-    <span class="lg"><span class="dot" style="background:var(--error)"></span> Bug / Offline / Failed</span>
+    <span class="lg"><span class="dot" style="background:var(--error)"></span> Degraded / Offline / Failed</span>
   </div>
 
   <div class="arch-grid">
@@ -169,7 +169,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
         <div class="layer-head"><span class="layer-num">4</span><span class="layer-title">Governance Core</span><span class="layer-sub">Single source of truth for <b>who owns</b> and <b>how healthy</b> each dataset is</span></div>
         <div class="nodes">
           <div class="node"><div class="node-title">Metadata Registry</div><div class="node-desc">Owner PIC · SLA · Sensitivity · Retention · Version</div><div class="tags"><span class="tag t-orange">owner PIC</span><span class="tag t-orange">SLA</span></div></div>
-          <div class="node"><div class="node-title">Health Status</div><div class="node-desc">Computed per dataset from freshness + validation; new datasets start in Initializing</div><div class="tags"><span class="tag t-blue">Initializing</span><span class="tag t-green">Online</span><span class="tag t-grey">Offline</span><span class="tag t-orange">Degraded</span><span class="tag t-red">Bug</span></div></div>
+          <div class="node"><div class="node-title">Health Status</div><div class="node-desc">Degraded = this update failed, previous version served; Offline = 2+ versions behind; new datasets start in Initializing</div><div class="tags"><span class="tag t-blue">Initializing</span><span class="tag t-green">Online</span><span class="tag t-orange">Degraded</span><span class="tag t-grey">Offline</span></div></div>
           <div class="node"><div class="node-title">Change Log</div><div class="node-desc">Audit trail of owner / freq / SLA / retention edits</div><div class="tags"><span class="tag t-grey">audit</span></div></div>
         </div>
       </section>
