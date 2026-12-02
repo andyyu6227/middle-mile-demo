@@ -13,7 +13,7 @@
 | LH Copilot | 可用（dashboard tab，按真实组件 1:1 复刻） | `index.html` + `modules/lh-copilot-workspace.html` |
 | Network Optimization Toolbox | **Usable demo**（首页是 Network Plan Studio 首页 1:1 静态截图，右上角 Open demo 打开线上工具；需 VPN + 工具账号） | `modules/network-opt.html` + `modules/network-opt-home.png` |
 | Simulation Analysis | **Concept demo**（Scenario canvas + 导入 LH Planner plan 版本 + plan check） | `modules/simulation.html` |
-| Data Gov | 可用（KPI + 工单 + 数据集单页；校验支持**规则计算**和**人工审批**两种方式，右上角 + 可新增 dataset / 校验规则 / 发起签核） | `index.html` 内置 |
+| Data Gov | 可用（KPI + 工单 + 数据集单页；校验支持**规则计算**和**人工审批**；新 dataset 有 `Initializing` 生命周期；右上角 + 可新增 dataset / 校验规则 / 发起签核） | `index.html` 内置 |
 
 另外 `user-flow.html`（用户流程）和 `architecture.html`（产品架构）是两张说明图，在 Data Gov 页顶栏可点开。
 
@@ -53,7 +53,7 @@ architecture.html               ← 产品架构图
 
 页面上的入口：
 
-- Data Gov → 数据集表 `Validation` 列：结果 badge + 第二行是校验方式（`Calc · 2 rules` / `Sign-off · 2/3` / `SLA missed · 2 left`）；表格上方 `My approvals` 打开"待我签核"清单。
+- Data Gov → 数据集表 `Validation` 列：结果 badge + 第二行是校验方式（`Calc · 2 rules` / `Sign-off · 2/3` / `SLA missed`）；表格上方 `My approvals` 打开"待我签核"清单。
 - 数据集详情 → `Validation` tab：approver 列表（各自截止倒计时 + Approve / Reject）、进度条、审批 timeline；SLA 超时后卡片顶部出现 `SLA missed` 和关联 ticket 按钮。
 - Data Gov → 数据集面板 `+` → `Request sign-off`：选 dataset、勾 approver、选 SLA（4 / 8 / 24 / 48h）、写备注，发起签核。
 
@@ -67,6 +67,56 @@ architecture.html               ← 产品架构图
 | `ds_lh_010` Driver Availability | 选了人工审批但还没发起请求：空状态引导 Assign approvers |
 
 其余 6 个 dataset 走规则计算。全部是假数据、无后端，刷新页面回到初始状态。
+
+## Dataset 注册与管理
+
+- `+ → New dataset` 只填：名称、**Type**（`DB` / `API` / `.csv` / `Google Sheet` / `Others`）、更新频率、Owner PIC、源连接 URL、描述。**校验方式和 Consumed by 不在创建时选**，前者进 dataset 详情再设，后者由接入的模块决定（新 dataset 在表里显示 `—`）。
+- 创建后立刻出现在 Data Gov，状态是 **`Initializing`**（蓝色呼吸点）：后台做首次同步 / 探查。演示里约 6 秒后：
+  - 源连接可读 → `Online`，开始按频率刷新，校验和 ticketing 从这时才生效；
+  - 源不可读（比如创建时没填源连接）→ `Bug`，并自动建一张 ticket 派给 dataset PIC。
+- **Overview 是纯只读页**（Schema 标了 `READ-ONLY`）；所有编辑统一在 `Config` tab：名称、Type、源连接、Owner PIC、更新频率、Freshness SLA、版本、retention、敏感度，每次改动写进 Change Log。
+- Overview 的 `Source Connection` 带外链，点击在 source 系统里打开（demo 里是示意 URL，没有真实连接）。
+
+### Update Frequency 和 Freshness SLA 的区别
+
+- **Update Frequency** = 这个数据源**多久刷新一次**（ingestion cadence），决定同步任务怎么排。例：`Hourly`。
+- **Freshness SLA** = 数据**最多能晚多久**还不算事故（允许的延迟上限 + 优先级），超了 Data Gov 就把 dataset 标成延迟 / Offline 并建 ticket。例：`P1 · 1h` 意味着每小时刷一次、晚于 1h 就报警。
+- 两者配对使用：`Every 5 min + P1 · 5min`、`Daily + P2 · 24h`；改频率通常要一起改 SLA。
+
+## 数据状态机
+
+Data Source Status（数据集可用性）和 Validation Status（这张数据能不能用）是两套独立状态：一个 dataset 可以 `Online` 但校验 `Failed`。
+
+### Data Source Status
+
+| 状态 | 含义 | 怎么进入 | 怎么离开 |
+|---|---|---|---|
+| `Initializing` | 刚注册，首次同步 / 探查中，尚未对下游提供 | 新建 dataset | 同步成功 → `Online`；源不可读 → `Bug`（+ticket） |
+| `Online` | 按 Update Frequency 正常刷新，未超 SLA | 初始同步成功 / 从其他状态恢复 | 刷新延迟 → `Degraded`；超过 SLA → `Offline`；数据错误 → `Bug` |
+| `Degraded` | 刷新晚了或质量有告警，还能用 | 刷新晚于预期但未超 SLA / 质量告警 | 恢复 → `Online`；继续拖 → `Offline`；报错 → `Bug` |
+| `Offline` | 超过 Freshness SLA 没刷新，下游不可用 | 超 SLA / 手动下线 | 恢复刷新 → `Online`；数据错误 → `Bug` |
+| `Bug` | 数据错误 / 同步失败，阻塞下游 | 同步失败、源数据错误、校验定位到源问题 | 修复并重新同步 → `Online` |
+
+### Validation Status
+
+| 方式 | 状态流 |
+|---|---|
+| `By calculation`（规则计算） | `Not configured` → `Running` → `Passed` / `Failed`；`Failed` 会建 ticket，修复后重跑回到 `Running → Passed` |
+| `By human approval`（人工审批） | `Not configured` → `In progress` → `Approved` / `Rejected`；`In progress` 超 SLA 自动建 ticket（状态仍是 `In progress`，等人签）；任一 approver Reject → `Rejected` + 修复 ticket；全部签完 → `Approved`（完成） |
+
+页面上：Data Gov 表 `Status` 列看数据集可用性（`Initializing` 带呼吸点），`Validation` 列看校验方式 + 结果；dataset 详情顶部是当前数据集状态，`Initializing` 时会有蓝色提示条并禁用 `Run Validation`。
+
+### Ticket Status
+
+`Open` → `In Progress` → `Validating` → `Resolved` → `Closed`
+
+- `Open`：由校验引擎 / 签核 SLA 监控 / 首次同步失败自动创建，自动指派给 dataset PIC；
+- `In Progress`：owner 点 `Start → In Progress`；
+- `Validating`：owner 填 resolution note 后点 `Mark Resolved → Validate`，系统重跑校验（demo 里约 2.5s 自动通过）；
+- `Resolved`：确认修复；签核类 ticket 在所有 approver 签完后也会自动变成 `Resolved`；
+- `Closed`：手动关闭。
+
+Data Gov 左侧 `Tickets` 列表点任意一条即打开右侧明细抽屉：Basic Info、签核信息（如果是签核类 ticket）、Status Flow + 操作按钮、Timeline、Comments；抽屉里的 `Open dataset →` 可以跳到对应 dataset。
 
 ## 本地打开
 

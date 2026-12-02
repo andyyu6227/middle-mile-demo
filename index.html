@@ -387,6 +387,8 @@ table.data-table { width: 100%; border-collapse: collapse; }
   background: var(--color-grey-2); color: var(--color-grey-8); border-radius: 3px; padding: 1px 6px; font-size: 10.5px;
 }
 .tk-when { margin-left: auto; white-space: nowrap; }
+.tk-go { display: inline-flex; align-items: center; color: var(--color-grey-5); flex: none; }
+.tk-item:hover .tk-go { color: var(--color-brand); }
 .badge.badge-sm { font-size: 10px; padding: 1px 6px; line-height: 15px; }
 
 /* Dataset table (right column) */
@@ -420,6 +422,31 @@ table.data-table { width: 100%; border-collapse: collapse; }
 /* =====================================================================
    Validation method: by calculation (rules) or by human approval (sign-off)
    ===================================================================== */
+/* dataset status: initialising (first sync) pulse dot */
+.badge.b-syncing { position: relative; background: var(--color-info-bg); color: var(--color-info); }
+.badge.b-syncing::before {
+  content: ''; display: inline-block; width: 5px; height: 5px; margin-right: 5px; border-radius: 50%;
+  background: currentColor; animation: sync-pulse 1.1s ease-in-out infinite;
+}
+@keyframes sync-pulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* overview: link out to the source system + read-only markers */
+.src-link { display: inline-flex; align-items: center; gap: 5px; color: var(--color-info); text-decoration: none; }
+.src-link:hover { text-decoration: underline; }
+.src-link .ico { flex: none; }
+.ro-chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 18px; padding: 0 6px; border-radius: 3px;
+  background: var(--color-grey-2); color: var(--color-grey-7); font-size: 9.5px; font-weight: 600;
+  letter-spacing: .4px; text-transform: uppercase; margin-left: 8px;
+}
+.form-hint { font-size: 11px; color: var(--color-grey-7); margin-top: 5px; line-height: 1.5; }
+.sync-banner {
+  display: flex; align-items: flex-start; gap: 8px; margin-bottom: 16px; padding: 10px 14px;
+  background: var(--color-info-bg); border: 1px solid #CFE2FF; border-radius: var(--radius-md);
+  font-size: 12px; color: #1D4FA8; line-height: 1.55;
+}
+.sync-banner .ico { flex: none; margin-top: 1px; color: var(--color-info); }
+
 /* dataset table — validation cell: status badge + method line */
 .vcell { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .vmode { display: inline-flex; align-items: center; gap: 3px; font-size: 9.5px; line-height: 1.3; color: var(--color-grey-6); white-space: nowrap; }
@@ -480,6 +507,14 @@ table.data-table { width: 100%; border-collapse: collapse; }
 .apv-empty { padding: 34px 24px; text-align: center; }
 .apv-empty-ic { width: 46px; height: 46px; border-radius: 50%; background: var(--color-grey-2); color: var(--color-grey-6); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
 .apv-note { display: flex; align-items: flex-start; gap: 7px; padding: 9px 11px; border-radius: var(--radius-md); background: var(--color-grey-1); font-size: 11.5px; color: var(--color-grey-7); line-height: 1.55; }
+.apv-ds-fixed {
+  display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px;
+  border: 1px solid var(--color-grey-4); border-radius: var(--radius-md); background: var(--color-grey-1);
+}
+.apv-ds-fixed .ico { color: var(--color-grey-6); margin-top: 2px; flex: none; }
+.apv-ds-name { display: flex; align-items: center; font-size: 13.5px; font-weight: 600; color: var(--color-grey-8); }
+.apv-ds-sub { font-size: 11.5px; color: var(--color-grey-7); margin-top: 3px; }
+
 .apv-pick {
   display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; max-height: 208px; overflow: auto;
   border: 1px solid var(--color-grey-4); border-radius: var(--radius-md); padding: 8px;
@@ -718,6 +753,7 @@ var ICON = {
   play: '<polygon points="5 3 19 12 5 21 5 3"/>',
   clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
   user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   userCheck: '<path d="M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="16.5 11.5 18.5 13.5 22 10"/>',
   doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
   save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
@@ -769,6 +805,7 @@ function timeAgo(iso) {
 
 // Semantic mappings (colors always from design spec tokens)
 var STATUS = {
+  initializing: { label: 'Initializing', cls: 'b-syncing' },
   online: { label: 'Online', cls: 'b-success' },
   offline: { label: 'Offline', cls: 'b-neutral' },
   degraded: { label: 'Degraded', cls: 'b-info2' },
@@ -809,6 +846,12 @@ function avatar(name, color, size) {
   return '<span class="avatar" style="width:' + size + 'px;height:' + size + 'px;line-height:' + size + 'px;background:' + color + '">' + esc(init) + '</span>';
 }
 function typeTag(t) { return '<span class="tag-type">' + esc(t) + '</span>'; }
+function sourceLinkHTML(ds) {
+  var label = esc(ds.source);
+  if (!ds.sourceUrl) return label;
+  var ext = '<svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+  return '<a class="src-link" href="' + esc(ds.sourceUrl) + '" target="_blank" rel="noopener" title="Open in the source system">' + label + ext + '</a>';
+}
 function appTags(apps) {
   return (apps || []).map(function (a) { return '<span class="tag-app">' + esc(a) + '</span>'; }).join('');
 }
@@ -940,7 +983,7 @@ var DATA = {
       description: 'Forecast parcel volume per lane for upcoming periods, used for scheduling and capacity planning.'
     },
     {
-      id: 'ds_lh_005', name: 'Linehaul Trip Schedule', enName: 'linehaul_trip_schedule', type: 'Sheet',
+      id: 'ds_lh_005', name: 'Linehaul Trip Schedule', enName: 'linehaul_trip_schedule', type: 'Google Sheet',
       source: 'Google Sheet · 1q9x_manual / linehaul_trip_schedule',
       owner: { name: 'Xiang Li', color: '#FF831D' },
       lastUpdated: ISO(2880), freq: 'Weekly', status: 'offline', validation: 'Not configured', usage: 12800,
@@ -971,7 +1014,7 @@ var DATA = {
       description: 'Dispatchable external vendor truck pool and availability windows.'
     },
     {
-      id: 'ds_lh_007', name: 'Route Cost Master', enName: 'route_cost_master', type: 'Sheet',
+      id: 'ds_lh_007', name: 'Route Cost Master', enName: 'route_cost_master', type: 'Google Sheet',
       source: 'Google Sheet · route_cost_master / managed by Finance',
       owner: { name: 'Qiang Wang', color: '#1CC461' },
       lastUpdated: ISO(180), freq: 'Daily', status: 'bug', validation: 'Failed', usage: 45200,
@@ -1002,7 +1045,7 @@ var DATA = {
       description: 'Customer SLA commitments and priority master data.'
     },
     {
-      id: 'ds_lh_009', name: 'Network Mileage Matrix', enName: 'network_mileage_matrix', type: 'File',
+      id: 'ds_lh_009', name: 'Network Mileage Matrix', enName: 'network_mileage_matrix', type: '.csv',
       source: 'S3 · mileage_matrix_2026.parquet',
       owner: { name: 'Wei Zhang', color: '#0E9AA7' },
       lastUpdated: ISO(60), freq: 'Weekly', status: 'online', validation: 'Passed', usage: 315600,
@@ -1197,6 +1240,27 @@ seedApproval('ds_lh_007', {
 
 /* human approval selected, but no approver assigned yet */
 getDs('ds_lh_010').validationMode = 'Human approval';
+
+/* Where "Open source" in the dataset overview points to. Illustrative links only —
+   this demo has no live connection to any of them. */
+var SOURCE_LINKS = {
+  ds_lh_001: 'https://db-console.shopee.io/postgres/jkt-db-prd/lh_network_routes',
+  ds_lh_002: 'https://internal.sortation.shopee.io/capacity',
+  ds_lh_003: 'https://db-console.shopee.io/mysql/sg-db/lh_vehicle_fleet',
+  ds_lh_004: 'https://datasuite.shopee.io/hive/datasuite.shipment_volume_forecast',
+  ds_lh_005: 'https://docs.google.com/spreadsheets/d/1q9x-manual-trip-schedule/edit',
+  ds_lh_006: 'https://internal.vendor.shopee.io/truck-pool',
+  ds_lh_007: 'https://docs.google.com/spreadsheets/d/route-cost-master/edit',
+  ds_lh_008: 'https://db-console.shopee.io/mysql/sg-db/customer_sla_master',
+  ds_lh_009: 'https://s3g.shopee.io/mileage-matrix/mileage_matrix_2026.parquet',
+  ds_lh_010: 'https://internal.driver.shopee.io/availability'
+};
+DATA.dataSources.forEach(function (d) { if (!d.sourceUrl && SOURCE_LINKS[d.id]) d.sourceUrl = SOURCE_LINKS[d.id]; });
+
+/* Types offered when registering a dataset; short forms keep the catalog table narrow. */
+var DS_TYPES = ['DB', 'API', '.csv', 'Google Sheet', 'Others'];
+var DS_TYPE_SHORT = { '.csv': 'CSV', 'Google Sheet': 'Sheet' };
+function typeShort(t) { return DS_TYPE_SHORT[t] || t; }
 
 /* =====================================================================
    3. Runtime state
@@ -1477,7 +1541,8 @@ function tinyBadge(map, key) {
 }
 function appTagsSmall(apps) {
   var short = { 'Network Optimization Toolbox': 'Network Opt.' };
-  return '<div class="ds-apps">' + (apps || []).map(function (a) {
+  if (!apps || !apps.length) return '<span class="cell-muted" style="font-size:10.5px">—</span>';
+  return '<div class="ds-apps">' + apps.map(function (a) {
     return '<span class="ds-app">' + esc(short[a] || a) + '</span>';
   }).join('') + '</div>';
 }
@@ -1487,6 +1552,7 @@ function renderDataGov() {
   var online = ds.filter(function (d) { return d.status === 'online'; }).length;
   var offline = ds.filter(function (d) { return d.status === 'offline'; }).length;
   var abnormal = ds.filter(function (d) { return d.status === 'bug' || d.status === 'degraded'; }).length;
+  var initializing = ds.filter(function (d) { return d.status === 'initializing'; }).length;
   var openTickets = DATA.tickets.filter(function (t) { return t.status === 'Open' || t.status === 'In Progress' || t.status === 'Validating'; }).length;
   var done = DATA.validationJobs.filter(function (j) { return j.result !== 'Running'; });
   var pass = done.filter(function (j) { return j.result === 'Passed'; }).length;
@@ -1498,7 +1564,7 @@ function renderDataGov() {
   var signoff = pendingSignoffStats();
   var myTodo = myPendingApprovals().length;
   var kpis = [
-    { label: 'Datasets', value: ds.length, unit: 'tracked', chip: ['All sources', 'st-neutral'], sub: 'Consumed by ' + appCount + ' upstream middle-mile products' },
+    { label: 'Datasets', value: ds.length, unit: 'tracked', chip: ['All sources', 'st-neutral'], sub: 'Consumed by ' + appCount + ' upstream middle-mile products' + (initializing ? ' · ' + initializing + ' initializing' : '') },
     { label: 'Online', value: online, chip: ['Healthy', 'st-ok'], sub: Math.round(online / ds.length * 100) + '% refreshing on time · ' + offline + ' offline', accent: 'var(--color-success)' },
     { label: 'Data issues', value: abnormal, chip: ['Bug / Degraded', 'st-bad'], sub: 'Can block downstream plan generation', accent: 'var(--color-error)' },
     { label: 'Approvals pending', value: signoff.pending, unit: 'sign-offs', chip: ['SLA watch', 'st-warn'], sub: 'Awaiting ' + signoff.datasets + ' dataset(s) · ' + signoff.overdue + ' overdue', accent: 'var(--color-info2)' },
@@ -1538,7 +1604,8 @@ function ticketItemsHTML() {
       '<div class="tk-title">' + esc(t.title) + '</div>' +
       '<div class="tk-meta">' + avatar(t.assignee, p.color, 16) + '<span>' + esc(t.assignee) + '</span>' +
       '<span class="tk-ds">' + esc(d ? d.name : t.dsId) + '</span>' +
-      '<span class="tk-when">' + esc(timeAgo(t.updatedAt)) + '</span></div></div>';
+      '<span class="tk-when">' + esc(timeAgo(t.updatedAt)) + '</span>' +
+      '<span class="tk-go">' + ic('chevRight', 12) + '</span></div></div>';
   }).join('');
 }
 
@@ -1605,7 +1672,7 @@ function datasetsTableHTML() {
   var rows = list.map(function (d) {
     var hl = selDs && selDs.id === d.id;
     return '<tr' + (hl ? ' class="hl"' : '') + ' data-ds-row="' + d.id + '">' +
-      '<td><div class="ds-name">' + esc(d.name) + '</div><div class="ds-id">' + esc(d.id) + ' · ' + esc(d.type) + '</div></td>' +
+      '<td><div class="ds-name">' + esc(d.name) + '</div><div class="ds-id">' + esc(d.id) + ' · ' + esc(typeShort(d.type)) + '</div></td>' +
       '<td><span class="owner-cell-sm">' + avatar(d.owner.name, d.owner.color, 20) + esc(d.owner.name) + '</span></td>' +
       '<td>' + tinyBadge(STATUS, d.status) + '</td>' +
       '<td>' + validationCellHTML(d) + '</td>' +
@@ -1623,7 +1690,7 @@ function datasetsTableHTML() {
 function affectedBannerHTML() {
   var selT = null;
   for (var i = 0; i < DATA.tickets.length; i++) if (DATA.tickets[i].id === state.selectedTicket) selT = DATA.tickets[i];
-  if (!selT) return '<div style="padding:11px 14px 0;font-size:11.5px;color:var(--color-grey-7)">Select a ticket on the left to trace the dataset it affects.</div>';
+  if (!selT) return '<div style="padding:11px 14px 0;font-size:11.5px;color:var(--color-grey-7)">Click a ticket on the left to open its detail and trace the dataset it affects.</div>';
   var d = getDs(selT.dsId);
   if (!d) return '';
   return '<div class="affected">' +
@@ -1638,8 +1705,8 @@ function affectedBannerHTML() {
 }
 
 function datasetsPanelHTML() {
-  var statusOpts = [{ v: '', l: 'All status' }, { v: 'online', l: 'Online' }, { v: 'offline', l: 'Offline' },
-    { v: 'degraded', l: 'Degraded' }, { v: 'bug', l: 'Bug' }];
+  var statusOpts = [{ v: '', l: 'All status' }, { v: 'initializing', l: 'Initializing' }, { v: 'online', l: 'Online' },
+    { v: 'offline', l: 'Offline' }, { v: 'degraded', l: 'Degraded' }, { v: 'bug', l: 'Bug' }];
   var validOpts = [{ v: '', l: 'All validation' }, { v: 'calc', l: 'By calculation' }, { v: 'approval', l: 'By human approval' },
     { v: 'awaiting', l: 'Awaiting sign-off' }, { v: 'overdue', l: 'SLA missed' }];
   return '<div class="panel-head">' +
@@ -1672,12 +1739,10 @@ function refreshTicketPanels() {
 }
 
 function selectTicket(id) {
-  state.selectedTicket = (state.selectedTicket === id) ? null : id;
+  state.selectedTicket = id;
   refreshTicketPanels();
-  if (state.selectedTicket) {
-    var row = $('#ds-table-region tr.hl');
-    if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' });
-  }
+  var row = $('#ds-table-region tr.hl');
+  if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' });
 }
 
 /* =====================================================================
@@ -1833,7 +1898,7 @@ function renderDetailPage() {
   var tabs = [['overview', 'Overview'], ['rules', 'Validation'], ['history', 'Run History'], ['config', 'Config']];
 
   var a = approvalOf(ds);
-  var actions = '<button class="btn btn-ghost" data-action="edit-ds" data-id="' + ds.id + '">' + ic('edit', 14) + ' Edit</button>';
+  var actions = '';
   if (isApprovalMode(ds)) {
     if (a && a.status === 'In progress') {
       actions += '<button class="btn btn-ghost" data-action="remind-approvers" data-id="' + ds.id + '">' + ic('bell', 14) + ' Remind approvers</button>';
@@ -1844,7 +1909,8 @@ function renderDetailPage() {
       actions += '<button class="btn btn-primary" data-action="assign-approvers" data-id="' + ds.id + '">' + ic('userCheck', 14) + ' Assign approvers</button>';
     }
   } else {
-    actions += '<button class="btn btn-primary" data-action="run-validation" data-id="' + ds.id + '">' + ic('play', 14) + ' Run Validation</button>';
+    actions += '<button class="btn btn-primary" data-action="run-validation" data-id="' + ds.id + '"' +
+      (ds.status === 'initializing' ? ' disabled title="Waiting for the initial sync to finish"' : '') + '>' + ic('play', 14) + ' Run Validation</button>';
   }
 
   var header =
@@ -1869,7 +1935,13 @@ function renderDetailPage() {
   else if (tab === 'history') body = detailHistoryHTML(ds);
   else if (tab === 'config') body = detailConfigHTML(ds);
 
-  $('#content').innerHTML = header + tabBar + body;
+  $('#content').innerHTML = header +
+    (ds.status === 'initializing' ? syncBannerHTML(ds) : '') + tabBar + body;
+}
+
+function syncBannerHTML(ds) {
+  return '<div class="sync-banner">' + ic('clock', 14) +
+    '<span><b>Initial sync in progress</b> — the dataset was just registered. It becomes available to consuming modules after the first load succeeds; validation and ticketing start from that point. If the source is unreachable the dataset moves to <b>Bug</b> instead.</span></div>';
 }
 
 function detailOverviewHTML(ds) {
@@ -1878,12 +1950,12 @@ function detailOverviewHTML(ds) {
     ['Validation method', isApprovalMode(ds)
       ? ic('userCheck', 13) + ' Human approval — assigned approvers sign off'
       : ic('shield', 13) + ' Calculation — the validation engine runs the rules'],
-    ['Source Connection', esc(ds.source)],
+    ['Source Connection', sourceLinkHTML(ds)],
     ['Last Updated', esc(timeAgo(ds.lastUpdated)) + ' · ' + esc(fmtAbs(ds.lastUpdated))],
-    ['Update Frequency', esc(ds.freq)],
+    ['Update Frequency', esc(ds.freq) + ' <span class="cell-muted" style="font-size:11px">· how often the source refreshes</span>'],
     ['Usage Count', fmtNum(ds.usage) + ' times'],
     ['Data Version', esc(ds.meta.version)],
-    ['SLA', esc(ds.meta.sla)],
+    ['Freshness SLA', esc(ds.meta.sla) + ' <span class="cell-muted" style="font-size:11px">· max refresh delay before it is flagged</span>'],
     ['Sensitivity', esc(ds.meta.sensitivity)],
     ['Retention', esc(ds.meta.retention)]
   ];
@@ -1903,7 +1975,8 @@ function detailOverviewHTML(ds) {
     '<div style="font-size:12px;color:var(--color-grey-7);margin-top:4px">Fields appear here as soon as the source connection is configured.</div>' +
     '</div></td></tr>';
   return metaHtml +
-    '<div class="table-card"><div class="card-title" style="padding:16px 20px 0;margin-bottom:8px">Field Schema</div>' +
+    '<div class="table-card"><div class="card-title" style="padding:16px 20px 0;margin-bottom:8px"><span>Field Schema' +
+    '<span class="ro-chip">' + ic('lock', 10) + 'Read-only</span></span></div>' +
     '<table class="data-table"><thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Primary Key</th><th>Latest Quality</th></tr></thead><tbody>' + schemaRows + '</tbody></table></div>';
 }
 
@@ -2041,14 +2114,23 @@ function detailConfigHTML(ds) {
     return '<div class="tl-item"><span class="tl-dot"></span><div class="tl-text">' + esc(e.text) + '</div><div class="tl-meta">' + esc(e.actor) + ' · ' + esc(fmtAbs(e.time)) + '</div></div>';
   }).join('') || '<div class="cell-muted" style="font-size:13px">No change history</div>';
 
+  var typeOpts = DS_TYPES.map(function (t) { return { v: t, l: t }; });
   return '<div class="card" style="max-width:1024px"><div class="card-title">Config</div>' +
     '<div class="cfg-cols">' +
     '<div class="cfg-form">' +
+    '<div class="form-item"><label class="form-label">Dataset Name</label><input id="cfg-name" class="input" style="width:100%" value="' + esc(ds.name) + '"></div>' +
+    '<div class="form-grid">' +
+    '<div class="form-item"><label class="form-label">Type</label>' + selectWrap('id="cfg-type"', typeOpts, ds.type, '') + '</div>' +
+    '<div class="form-item"><label class="form-label">Data Version</label><input id="cfg-version" class="input" style="width:100%" value="' + esc(ds.meta.version) + '"></div>' +
+    '</div>' +
+    '<div class="form-item"><label class="form-label">Source Connection</label><input id="cfg-source" class="input" style="width:100%" value="' + esc(ds.source) + '">' +
+    '<div class="form-hint">Paste a URL (or a spreadsheet link) to make the Overview show a jump link to the source system.</div></div>' +
     '<div class="form-item"><label class="form-label">Owner PIC</label>' + personSelect('cfg-pic', ds.owner.name) + '</div>' +
     '<div class="form-grid">' +
-    '<div class="form-item"><label class="form-label">Update Frequency</label>' + selectWrap('id="cfg-freq"', opts(freqOpts), ds.freq, '') + '</div>' +
-    '<div class="form-item"><label class="form-label">Data Version</label><input id="cfg-version" class="input" style="width:100%" value="' + esc(ds.meta.version) + '"></div>' +
-    '<div class="form-item"><label class="form-label">SLA</label>' + selectWrap('id="cfg-sla"', opts(slaOpts), ds.meta.sla, '') + '</div>' +
+    '<div class="form-item"><label class="form-label">Update Frequency</label>' + selectWrap('id="cfg-freq"', opts(freqOpts), ds.freq, '') +
+    '<div class="form-hint">How often the source is refreshed.</div></div>' +
+    '<div class="form-item"><label class="form-label">Freshness SLA</label>' + selectWrap('id="cfg-sla"', opts(slaOpts), ds.meta.sla, '') +
+    '<div class="form-hint">How late a refresh may be before Data Gov flags it and raises a ticket.</div></div>' +
     '<div class="form-item"><label class="form-label">Retention</label>' + selectWrap('id="cfg-retention"', opts(retOpts), ds.meta.retention, '') + '</div>' +
     '<div class="form-item"><label class="form-label">Data Sensitivity</label>' + selectWrap('id="cfg-sensitivity"', opts(sensOpts), ds.meta.sensitivity, '') + '</div>' +
     '</div>' +
@@ -2113,7 +2195,8 @@ function drawerHTML(t) {
     '</div><button class="icon-btn" data-action="drawer-close">' + ic('close', 16) + '</button></div>' +
     '<div class="drawer-body">' +
     '<div class="drawer-section"><div class="drawer-section-title">Basic Info</div>' +
-    '<div class="info-row"><span class="k">Dataset</span><span class="v">' + esc(ds ? ds.name : t.dsId) + ' (' + esc(t.dsId) + ')</span></div>' +
+    '<div class="info-row"><span class="k">Dataset</span><span class="v">' + esc(ds ? ds.name : t.dsId) + ' (' + esc(t.dsId) + ')' +
+      ' <button class="link" style="font-size:12.5px;margin-left:4px" data-action="view-ds" data-id="' + esc(t.dsId) + '">Open dataset →</button></span></div>' +
     '<div class="info-row"><span class="k">Assignee</span><span class="v">' + personChip(t.assignee) + '</span></div>' +
     '<div class="info-row"><span class="k">Creator</span><span class="v">' + esc(t.creator) + '</span></div>' +
     '<div class="info-row"><span class="k">Created At</span><span class="v">' + esc(fmtAbs(t.createdAt)) + '</span></div>' +
@@ -2246,84 +2329,6 @@ function closeModal() {
   if (!$('#drawer-root').classList.contains('open')) document.body.style.overflow = '';
 }
 
-/* ---- Data source edit modal ---- */
-function openDataSourceModal(editId) {
-  var editing = getDs(editId);
-  if (!editing) return;
-  var typeOpts = [{ v: 'DB', l: 'DB' }, { v: 'API', l: 'API' }, { v: 'File', l: 'File' }, { v: 'Sheet', l: 'Sheet' }, { v: 'Stream', l: 'Stream' }];
-  var freqOpts = [{ v: 'Every 5 min', l: 'Every 5 min' }, { v: 'Hourly', l: 'Hourly' }, { v: 'Daily', l: 'Daily' }, { v: 'Weekly', l: 'Weekly' }];
-
-  var body =
-    '<div class="form-item"><label class="form-label">Name <span class="req">*</span></label><input id="mds-name" class="input" style="width:100%" value="' + esc(editing.name) + '" placeholder="e.g. Linehaul Network Routes"></div>' +
-    '<div class="form-grid">' +
-    '<div class="form-item"><label class="form-label">Type <span class="req">*</span></label>' + selectWrap('id="mds-type"', typeOpts, editing.type) + '</div>' +
-    '<div class="form-item"><label class="form-label">Update Frequency</label>' + selectWrap('id="mds-freq"', freqOpts, editing.freq) + '</div>' +
-    '</div>' +
-    '<div class="form-item"><label class="form-label">Source Connection</label><input id="mds-source" class="input" style="width:100%" value="' + esc(editing.source) + '" placeholder="e.g. MySQL · sg-db / table"></div>' +
-    '<div class="form-item"><label class="form-label">Owner PIC <span class="req">*</span></label>' + personSelect('mds-owner', editing.owner.name) + '</div>' +
-    '<div class="form-item"><label class="form-label">Validation Rules (add at least one if needed)</label>' +
-    '<div id="mds-rule-list"></div>' +
-    '<div class="rule-add-row"><input id="mds-rule-field" class="input" style="flex:1" placeholder="Field name">' +
-    '<select id="mds-rule-type" class="input" style="flex:1"><option>Not null</option><option>Unique</option><option>Range</option><option>Regex</option><option>Row count</option><option>Freshness</option></select>' +
-    '<input id="mds-rule-th" class="input" style="flex:1" placeholder="Threshold"><button class="btn btn-ghost" data-action="mds-add-rule">Add</button></div></div>';
-
-  var tmpRules = rulesFor(editing.id).map(function (r) { return { field: r.field, type: r.type, threshold: r.threshold }; });
-
-  openModal({
-    title: 'Edit Data Source',
-    body: body,
-    footer: '<button class="btn btn-ghost" data-action="modal-close">Cancel</button><button class="btn btn-primary" data-action="mds-submit">Save</button>'
-  });
-
-  function renderRuleChips() {
-    $('#mds-rule-list').innerHTML = tmpRules.map(function (r, i) {
-      return '<span class="rule-chip">' + esc(r.field) + ' · ' + esc(r.type) + ' ' + esc(r.threshold) + '<button class="icon-btn" style="width:16px;height:16px" data-action="mds-rm-rule" data-idx="' + i + '">' + ic('close', 12) + '</button></span>';
-    }).join('');
-  }
-  renderRuleChips();
-
-  var m = currentModal;
-  m.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-action]');
-    if (!a) return;
-    var act = a.getAttribute('data-action');
-    if (act === 'mds-add-rule') {
-      var field = $('#mds-rule-field').value.trim() || '(whole table)';
-      var type = $('#mds-rule-type').value;
-      var th = $('#mds-rule-th').value.trim() || '100%';
-      tmpRules.push({ field: field, type: type, threshold: th });
-      $('#mds-rule-field').value = ''; $('#mds-rule-th').value = '';
-      renderRuleChips();
-    } else if (act === 'mds-rm-rule') {
-      tmpRules.splice(parseInt(a.getAttribute('data-idx'), 10), 1);
-      renderRuleChips();
-    } else if (act === 'mds-submit') {
-      var name = $('#mds-name').value.trim();
-      if (!name) { toast('Please enter a data source name', 'error'); return; }
-      editing.name = name;
-      editing.type = $('#mds-type').value;
-      editing.freq = $('#mds-freq').value;
-      editing.source = $('#mds-source').value.trim() || 'Not configured';
-      var owner = findPerson($('#mds-owner').value);
-      editing.owner = { name: owner.name, color: owner.color };
-      var nowIso = new Date().toISOString();
-      tmpRules.forEach(function (r) {
-        var found = rulesFor(editing.id).some(function (er) { return er.field === r.field && er.type === r.type && er.threshold === r.threshold; });
-        if (!found) {
-          DATA.validationRules.push({ id: nextRuleId(), dsId: editing.id, name: r.field + ' ' + r.type + ' check', field: r.field, type: r.type, threshold: r.threshold, severity: 'Medium', enabled: true, lastResult: 'Not run', lastRun: nowIso });
-        }
-      });
-      DATA.validationRules = DATA.validationRules.filter(function (r) {
-        if (r.dsId !== editing.id) return true;
-        return tmpRules.some(function (tr) { return r.field === tr.field && r.type === tr.type && r.threshold === tr.threshold; });
-      });
-      toast('Data source saved');
-      closeModal();
-      render();
-    }
-  });
-}
-
 /* ---- Create menu on the Datasets panel ---- */
 function closeAddMenu() {
   $all('.add-wrap').forEach(function (w) { w.classList.remove('open'); });
@@ -2346,9 +2351,8 @@ function nextDsId() {
   return 'ds_lh_' + String(max + 1).padStart(3, '0');
 }
 function openNewDatasetModal() {
-  var typeOpts = ['DB', 'API', 'File', 'Sheet', 'Stream'].map(function (t) { return { v: t, l: t }; });
+  var typeOpts = DS_TYPES.map(function (t) { return { v: t, l: t }; });
   var freqOpts = ['Every 5 min', 'Hourly', 'Daily', 'Weekly'].map(function (t) { return { v: t, l: t }; });
-  var appOpts = ['LH Planner', 'LH Copilot', 'Network Optimization Toolbox'];
 
   var body =
     '<div class="form-item"><label class="form-label">Dataset name <span class="req">*</span></label>' +
@@ -2357,17 +2361,14 @@ function openNewDatasetModal() {
     '<div class="form-item"><label class="form-label">Type <span class="req">*</span></label>' + selectWrap('id="nds-type"', typeOpts, 'DB') + '</div>' +
     '<div class="form-item"><label class="form-label">Update frequency</label>' + selectWrap('id="nds-freq"', freqOpts, 'Hourly') + '</div>' +
     '</div>' +
-    '<div class="form-item"><label class="form-label">Validation method</label>' +
-    selectWrap('id="nds-vmode"', [{ v: 'Calculation', l: 'By calculation (rule runs)' }, { v: 'Human approval', l: 'By human approval (sign-off)' }], 'Calculation') + '</div>' +
     '<div class="form-item"><label class="form-label">Owner PIC <span class="req">*</span></label>' + personSelect('nds-owner', 'Huaian') + '</div>' +
     '<div class="form-item"><label class="form-label">Source connection</label>' +
-    '<input id="nds-source" class="input" style="width:100%" placeholder="e.g. MySQL · sg-db / table"></div>' +
-    '<div class="form-item"><label class="form-label">Consumed by</label><div class="chk-row">' +
-    appOpts.map(function (a, i) {
-      return '<label class="chk"><input type="checkbox" name="nds-apps" value="' + esc(a) + '"' + (i === 0 ? ' checked' : '') + '> ' + esc(a) + '</label>';
-    }).join('') + '</div></div>' +
+    '<input id="nds-source" class="input" style="width:100%" placeholder="Paste a URL or a spreadsheet link">' +
+    '<div class="form-hint">Used for the <b>Open source</b> link on the Overview. Paste a URL to make it clickable.</div></div>' +
     '<div class="form-item" style="margin-bottom:0"><label class="form-label">Description</label>' +
-    '<textarea id="nds-desc" class="input" style="width:100%;min-height:64px" placeholder="What this dataset is used for"></textarea></div>';
+    '<textarea id="nds-desc" class="input" style="width:100%;min-height:64px" placeholder="What this dataset is used for"></textarea></div>' +
+    '<div class="apv-note" style="margin-top:14px">' + ic('clock', 13) +
+    '<span>The dataset is registered immediately and starts as <b>Initializing</b>. It moves to <b>Online</b> when the first sync succeeds, or to <b>Bug</b> with a ticket when the source cannot be read. Validation is configured later from the dataset detail.</span></div>';
 
   openModal({
     title: 'New dataset',
@@ -2382,36 +2383,80 @@ function openNewDatasetModal() {
     if (!a) return;
     var name = $('#nds-name').value.trim();
     if (!name) { toast('Please enter a dataset name', 'error'); return; }
-    var apps = $all('input[name="nds-apps"]', m).filter(function (c) { return c.checked; })
-      .map(function (c) { return c.value; });
     var owner = findPerson($('#nds-owner').value);
     var now = new Date().toISOString();
+    var source = $('#nds-source').value.trim();
     var ds = {
       id: nextDsId(),
       name: name,
       enName: name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''),
       type: $('#nds-type').value,
-      source: $('#nds-source').value.trim() || 'Not configured',
+      source: source || 'Not configured',
+      sourceUrl: /^https?:\/\//i.test(source) ? source : '',
       owner: { name: owner.name, color: owner.color },
       lastUpdated: now,
       freq: $('#nds-freq').value,
-      status: 'online',
+      status: 'initializing',
       validation: 'Not configured',
-      validationMode: $('#nds-vmode').value,
+      validationMode: 'Calculation',
       usage: 0,
-      apps: apps,
+      apps: [],
       schema: [],
       meta: { version: 'v1.0.0', sla: 'P2 · 24h', sensitivity: 'Internal', retention: '90 days' },
-      description: $('#nds-desc').value.trim() || name + ' — added from the Data Gov catalog.'
+      description: $('#nds-desc').value.trim() || name + ' — added from the Data Gov catalog.',
+      timeline: [
+        { time: now, actor: 'Huaian', text: 'Dataset registered from the Data Gov catalog' },
+        { time: now, actor: 'System', text: 'Initial sync queued — not available to consumers yet' }
+      ]
     };
     DATA.dataSources.unshift(ds);
     closeAddMenu();
     closeModal();
-    toast('Dataset ' + ds.name + ' created · ' + ds.id);
+    toast('Dataset ' + ds.name + ' created · initial sync started', 'info');
     state.selectedTicket = null;
+    state.dsSearch = '';
+    state.dsStatus = '';
+    state.dsValid = '';
     renderDataGov();
-    if (ds.validationMode === 'Human approval') setTimeout(function () { openAssignModal(ds.id); }, 60);
+    startInitialSync(ds.id);
   });
+}
+
+/* First load of a freshly registered dataset: Initializing -> Online (sync ok)
+   or Bug (source unreachable), with a ticket raised on failure. */
+function startInitialSync(dsId) {
+  setTimeout(function () { finishInitialSync(dsId); }, 6000);
+}
+function finishInitialSync(dsId) {
+  var ds = getDs(dsId);
+  if (!ds || ds.status !== 'initializing') return;
+  ds.timeline = ds.timeline || [];
+  var now = new Date().toISOString();
+  var ok = !!ds.source && ds.source !== 'Not configured';
+  if (ok) {
+    ds.status = 'online';
+    ds.lastUpdated = now;
+    ds.timeline.push({ time: now, actor: 'System', text: 'Initial sync completed — dataset is now Online and available to consumers' });
+    toast('Initial sync completed · ' + ds.name + ' is online');
+  } else {
+    ds.status = 'bug';
+    ds.timeline.push({ time: now, actor: 'System', text: 'Initial sync failed — no reachable source connection' });
+    var t = {
+      id: nextTicketId(),
+      title: 'Initial sync failed — ' + ds.name + ' could not be loaded',
+      dsId: ds.id, priority: 'High', assignee: ds.owner.name, status: 'Open', creator: 'System',
+      createdAt: now, updatedAt: now, resolutionNote: '',
+      timeline: [
+        { time: now, actor: 'System', text: 'Initial sync failed for ' + ds.id + ' — source connection is not configured / unreachable' },
+        { time: now, actor: 'System', text: 'Ticket created and auto-assigned to ' + ds.owner.name + ' (dataset owner PIC)' }
+      ],
+      comments: []
+    };
+    DATA.tickets.unshift(t);
+    toast('Initial sync failed for ' + ds.name + ' — ticket ' + t.id + ' raised', 'error');
+  }
+  if (state.route === 'dsdetail' && state.detail.dsId === dsId) renderDetailPage();
+  else if (state.route === 'datagov') renderDataGov();
 }
 
 /* ---- Validation rule modal ---- */
@@ -2538,11 +2583,19 @@ function openAssignModal(dsId) {
     return '<label><input type="checkbox" name="apv-person" value="' + esc(p.name) + '"' + (preNames.indexOf(p.name) >= 0 ? ' checked' : '') + '>' +
       avatar(p.name, p.color, 20) + '<span>' + esc(p.name) + '</span></label>';
   }).join('');
+  // Opened from a dataset: the dataset is already known, so it is shown read-only
+  // instead of asking the user to pick it again.
+  var dsField = pre
+    ? '<div class="form-item"><label class="form-label">Dataset</label>' +
+        '<div class="apv-ds-fixed">' + ic('db', 14) + '<div><div class="apv-ds-name">' + esc(pre.name) +
+        '<span class="panel-count" style="margin-left:8px">' + esc(pre.id) + '</span></div>' +
+        '<div class="apv-ds-sub">Data PIC who assigns: <b>' + esc(pre.owner.name) + '</b> · ' + esc(typeShort(pre.type)) + ' · ' + esc(pre.freq) + '</div></div></div></div>'
+    : '<div class="form-item"><label class="form-label">Dataset <span class="req">*</span></label>' + selectWrap('id="apv-ds"', dsOpts, DATA.dataSources[0].id) +
+        '<div id="apv-pic" style="font-size:11.5px;color:var(--color-grey-7);margin-top:6px"></div></div>';
   var body =
     '<div class="apv-note" style="margin-bottom:16px">' + ic('userCheck', 14) +
       '<span>Only the <b>dataset PIC</b> assigns approvers. Each approver must sign off inside the SLA before validation completes; if the deadline passes a ticket is raised automatically to chase them.</span></div>' +
-    '<div class="form-item"><label class="form-label">Dataset <span class="req">*</span></label>' + selectWrap('id="apv-ds"', dsOpts, pre ? pre.id : DATA.dataSources[0].id) +
-      '<div id="apv-pic" style="font-size:11.5px;color:var(--color-grey-7);margin-top:6px"></div></div>' +
+    dsField +
     '<div class="form-item"><label class="form-label">Approvers <span class="req">*</span></label><div class="apv-pick" id="apv-pick">' + pick + '</div></div>' +
     '<div class="form-grid">' +
       '<div class="form-item"><label class="form-label">Sign-off deadline (SLA)</label>' + selectWrap('id="apv-sla"', slaOpts, '24') + '</div>' +
@@ -2560,7 +2613,7 @@ function openAssignModal(dsId) {
     var el = $('#apv-pic');
     if (el && d) el.innerHTML = 'Data PIC who assigns: <b>' + esc(d.owner.name) + '</b> · current method: ' + esc(d.validationMode);
   }
-  picLine();
+  if (!pre) picLine();
   var m = currentModal;
   m.addEventListener('change', function (e) {
     if (e.target && e.target.id === 'apv-ds') picLine();
@@ -2568,7 +2621,7 @@ function openAssignModal(dsId) {
   m.addEventListener('click', function (e) {
     var a = e.target.closest('[data-action="apv-submit"]');
     if (!a) return;
-    var dsSel = $('#apv-ds').value;
+    var dsSel = pre ? pre.id : $('#apv-ds').value;
     var names = $all('input[name="apv-person"]', m).filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
     if (!names.length) { toast('Select at least one approver', 'error'); return; }
     var sla = parseInt($('#apv-sla').value, 10) || 24;
@@ -2778,7 +2831,6 @@ function handleAction(a) {
   var id = a.getAttribute('data-id');
   switch (act) {
     case 'view-ds': openDetail(id); break;
-    case 'edit-ds': openDataSourceModal(id); break;
     case 'detail-tab': state.detail.tab = a.getAttribute('data-tab'); renderDetailPage(); break;
     case 'run-validation': runValidation(id); break;
     case 'save-config': saveConfig(id); break;
@@ -2787,7 +2839,7 @@ function handleAction(a) {
     case 'edit-rule': openRuleModal(id, null); break;
     case 'del-rule': deleteRule(id); break;
     case 'toggle-rule': toggleRule(id, a); break;
-    case 'select-ticket': selectTicket(id); break;
+    case 'select-ticket': selectTicket(id); openTicketDrawer(id); break;
     case 'toggle-add-menu': toggleAddMenu(); break;
     case 'new-dataset': closeAddMenu(); openNewDatasetModal(); break;
     case 'new-rule': closeAddMenu(); openRuleModal(null, null); break;
@@ -2936,22 +2988,34 @@ function runValidation(dsId) {
 
 function saveConfig(dsId) {
   var ds = getDs(dsId);
+  if (!ds) return;
   ds.timeline = ds.timeline || [];
-  var oldName = ds.owner.name;
-  var pic = $('#cfg-pic').value;
-  var p = findPerson(pic);
   var now = new Date().toISOString();
+  var newName = $('#cfg-name').value.trim();
+  if (!newName) { toast('Dataset name cannot be empty', 'error'); return; }
+  var newType = $('#cfg-type').value;
+  var newSource = $('#cfg-source').value.trim() || 'Not configured';
+  var newSourceUrl = /^https?:\/\//i.test(newSource) ? newSource : '';
+  var oldOwner = ds.owner.name;
+  var p = findPerson($('#cfg-pic').value);
   var newFreq = $('#cfg-freq').value;
   var newVersion = $('#cfg-version').value.trim() || ds.meta.version;
   var newSla = $('#cfg-sla').value;
   var newRetention = $('#cfg-retention').value;
   var newSensitivity = $('#cfg-sensitivity').value;
-  if (oldName !== p.name) ds.timeline.push({ time: now, actor: 'Huaian', text: 'Owner PIC changed: ' + oldName + ' → ' + p.name });
+  if (ds.name !== newName) ds.timeline.push({ time: now, actor: 'Huaian', text: 'Name changed: ' + ds.name + ' → ' + newName });
+  if (ds.type !== newType) ds.timeline.push({ time: now, actor: 'Huaian', text: 'Type changed: ' + ds.type + ' → ' + newType });
+  if (ds.source !== newSource) ds.timeline.push({ time: now, actor: 'Huaian', text: 'Source connection changed: ' + ds.source + ' → ' + newSource });
+  if (oldOwner !== p.name) ds.timeline.push({ time: now, actor: 'Huaian', text: 'Owner PIC changed: ' + oldOwner + ' → ' + p.name });
   if (ds.freq !== newFreq) ds.timeline.push({ time: now, actor: 'Huaian', text: 'Update frequency changed: ' + ds.freq + ' → ' + newFreq });
   if (ds.meta.version !== newVersion) ds.timeline.push({ time: now, actor: 'Huaian', text: 'Data version changed: ' + ds.meta.version + ' → ' + newVersion });
-  if (ds.meta.sla !== newSla) ds.timeline.push({ time: now, actor: 'Huaian', text: 'SLA changed: ' + ds.meta.sla + ' → ' + newSla });
+  if (ds.meta.sla !== newSla) ds.timeline.push({ time: now, actor: 'Huaian', text: 'Freshness SLA changed: ' + ds.meta.sla + ' → ' + newSla });
   if (ds.meta.retention !== newRetention) ds.timeline.push({ time: now, actor: 'Huaian', text: 'Retention changed: ' + ds.meta.retention + ' → ' + newRetention });
   if (ds.meta.sensitivity !== newSensitivity) ds.timeline.push({ time: now, actor: 'Huaian', text: 'Sensitivity changed: ' + ds.meta.sensitivity + ' → ' + newSensitivity });
+  ds.name = newName;
+  ds.type = newType;
+  ds.source = newSource;
+  ds.sourceUrl = newSourceUrl || ds.sourceUrl;
   ds.owner = { name: p.name, color: p.color };
   ds.freq = newFreq;
   ds.meta.version = newVersion;

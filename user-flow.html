@@ -198,7 +198,7 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
           <span class="step-num">3</span>
           <div>
             <div class="step-title">Open a source detail</div>
-            <div class="step-desc">Four tabs to understand the dataset end to end — validation is either rule-based or signed off by assigned approvers.</div>
+            <div class="step-desc">Four tabs to understand the dataset — Overview is read-only; validation is either rule-based or signed off by assigned approvers.</div>
             <div class="tags"><span class="tag t-blue">Overview</span><span class="tag t-blue">Validation</span><span class="tag t-blue">Run History</span><span class="tag t-blue">Config</span></div>
           </div>
         </div>
@@ -209,8 +209,8 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
           <span class="step-num">4</span>
           <div>
             <div class="step-title">Act on it</div>
-            <div class="step-desc">Edit metadata / rules, run a rule validation, or assign approvers with an SLA when the dataset uses human approval.</div>
-            <div class="tags"><span class="tag t-brand">Edit source</span><span class="tag t-brand">Run Validation</span><span class="tag t-brand">Assign approvers</span></div>
+            <div class="step-desc">Configure metadata in Config, run a rule validation, or assign approvers with an SLA when the dataset uses human approval.</div>
+            <div class="tags"><span class="tag t-brand">Config</span><span class="tag t-brand">Run Validation</span><span class="tag t-brand">Assign approvers</span></div>
           </div>
         </div>
 
@@ -303,11 +303,12 @@ h1{font-size:24px;font-weight:700;margin:6px 0 4px}
     <div class="sf-title">Status flows</div>
     <div class="sf-row">
       <span class="sf-label">Data Source Status</span>
+      <span class="tag t-blue">Initializing</span><span class="sf-sep">→</span>
       <span class="tag t-green">Online</span><span class="sf-sep">→</span>
       <span class="tag t-orange">Degraded</span><span class="sf-sep">→</span>
       <span class="tag t-grey">Offline</span>
       <span class="tag t-red">Bug</span>
-      <span class="sf-note">— Bug is a parallel error state; delay / failure auto-opens a ticket</span>
+      <span class="sf-note">— new datasets start Initializing; a failed first sync goes straight to Bug and opens a ticket</span>
     </div>
     <div class="sf-row">
       <span class="sf-label">Validation (calculation)</span>
